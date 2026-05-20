@@ -29,10 +29,10 @@ latest_posts:
   limit: 3
 ---
 
-My long-term goal is to understand how **physically grounded algorithms in the brain** can inspire **artificial intelligence**. I approach this problem through the lens of **neural dynamics**, viewing intelligent systems as dynamical processes.
+My long-term goal is to understand how physically grounded algorithms in the brain can inspire artificial intelligence. I approach this problem through the lens of neural dynamics, viewing intelligent systems as dynamical processes.
 
-Within this framework, I study how recurrent and associative dynamics give rise to memory, representation, and generalization, with a particular focus on **attractor dynamics** in **Hopfield-style models**.
+Within this framework, I study how recurrent and associative dynamics give rise to memory, representation, and generalization, with a particular focus on attractor dynamics in Hopfield-style models.
 
-I also investigate how such dynamical systems can be effectively trained and implemented, including optimization in recurrent neural networks and **biologically plausible learning mechanisms**.
+I also investigate how such dynamical systems can be effectively trained and implemented, including optimization in recurrent neural networks and biologically plausible learning mechanisms.
 
-More recently, I have been extending this perspective to **action generation in interactive environments**, including control and robotic manipulation, where internal dynamics directly shape behavior.
+More recently, I have been extending this perspective to action generation in interactive environments, including control and robotic manipulation, where internal dynamics directly shape behavior.
