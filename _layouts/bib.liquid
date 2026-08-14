@@ -26,21 +26,23 @@
         {% endif %}
       {% endif %}
       {% if entry.preview %}
-        {% if entry.preview contains '://' %}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
-        {% else %}
-          {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-          {%
-            include figure.liquid
-            loading="eager"
-            path=entry_path
-            sizes = "200px"
-            class="preview z-depth-1 rounded"
-            zoomable=true
-            avoid_scaling=true
-            alt=entry.preview
-          %}
-        {% endif %}
+        <div class="publication-preview-frame publication-preview-frame--{{ entry.key }}">
+          {% if entry.preview contains '://' %}
+            <img class="preview" src="{{ entry.preview }}" alt="Figure preview for {{ entry.title | escape }}" loading="lazy">
+          {% else %}
+            {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+            {%
+              include figure.liquid
+              loading="lazy"
+              path=entry_path
+              sizes = "(max-width: 575px) 90vw, 200px"
+              class="preview"
+              zoomable=true
+              avoid_scaling=true
+              alt=entry.title
+            %}
+          {% endif %}
+        </div>
       {% endif %}
     </div>
   {% endif %}

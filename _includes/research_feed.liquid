@@ -44,7 +44,12 @@
             </span>
           {% endif %}
         </span>
-        <span class="research-card__media">
+        <span
+          class="research-card__media"
+          {% if story.cover_position %}
+            style="--research-cover-position: {{ story.cover_position }};"
+          {% endif %}
+        >
           <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">
         </span>
         <span class="research-card__footer">

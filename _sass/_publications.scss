@@ -43,6 +43,56 @@
         display: inline-block;
       }
 
+      .publication-preview-frame {
+        --publication-preview-position: center;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.6rem;
+        background: #fff;
+        box-shadow: 0 0.35rem 1rem rgba(23, 25, 33, 0.1);
+
+        figure,
+        picture {
+          display: block;
+          width: 100%;
+          height: 100%;
+          margin: 0;
+        }
+
+        img.preview {
+          display: block;
+          width: 100%;
+          height: 100%;
+          border-radius: 0;
+          object-position: var(--publication-preview-position);
+          object-fit: cover;
+        }
+
+        &--jung2026continuous {
+          --publication-preview-position: 50% 42%;
+        }
+
+        &--jung2026augcot {
+          --publication-preview-position: 56% 50%;
+        }
+
+        &--jung2026dynamics {
+          --publication-preview-position: 56% 50%;
+        }
+
+        &--jung2026hopfield,
+        &--jung2025robust {
+          --publication-preview-position: 50% 44%;
+        }
+
+        &--jung2025noise,
+        &--jung2025latent {
+          --publication-preview-position: 50% 50%;
+        }
+      }
+
       .abbr {
         margin-bottom: 0.5rem;
 
