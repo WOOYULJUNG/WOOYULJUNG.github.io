@@ -30,10 +30,10 @@ latest_posts:
   limit: 3
 ---
 
-My long-term goal is to understand how physically grounded algorithms in the brain can inspire artificial intelligence. I approach this problem through the lens of neural dynamics, viewing intelligent systems as dynamical processes.
+I am currently an M.S. student in Artificial Intelligence at Seoul National University, advised by Prof. Byoung-Tak Zhang. I received my B.S. in Electronic Engineering from Hanyang University.
 
-Within this framework, I study how recurrent and associative dynamics give rise to memory, representation, and generalization, with a particular focus on attractor dynamics in Hopfield-style models.
+My research aims to apply principles from computational neuroscience to machine learning, with the goal of developing models that generalize beyond their training regimes. I am particularly interested in recurrent neural dynamics, attractor mechanisms, and the geometry of memory representations.
 
-I also investigate how such dynamical systems can be effectively trained and implemented, including optimization in recurrent neural networks and biologically plausible learning mechanisms.
+Within this framework, I study how recurrent and associative dynamics give rise to memory, representation, and generalization, with a particular focus on Hopfield-style models. I also investigate how recurrent models can be trained to preserve and update information over long time horizons.
 
-More recently, I have been extending this perspective to action generation in interactive environments, including control and robotic manipulation, where internal dynamics directly shape behavior.
+I also apply this dynamical perspective to action generation in interactive environments, including control and robotic manipulation, where internal dynamics directly shape behavior.
