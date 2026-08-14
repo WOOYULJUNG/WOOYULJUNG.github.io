@@ -149,3 +149,65 @@
       visual: /assets/img/research_feed/nihr-latent-refinement-figure.webp
       visual_alt: Paper plots comparing reconstruction fidelity and linear probing accuracy under Gaussian input corruption
       visual_note: Figure 4 · NIHR maintains stronger reconstruction and representation quality under corruption.
+
+- id: modern-hopfield
+  bibkey: jung2025latent
+  title: Modern Hopfield Networks with Latent-Space Retrieval
+  short_title: Retrieve memories where meaning lives
+  status: KSC · Best Paper
+  year: 2025
+  cover: /assets/img/research_feed/modern-hopfield-cover.webp
+  cover_alt: Paper presentation figure showing a noisy input encoded for latent Modern Hopfield retrieval and decoded as a clean recall
+  cover_note: Method overview · Noisy input → latent retrieval → recalled pattern
+  hook: Associate corrupted inputs in a compact latent space, then decode the recovered pattern.
+  paper_url: /assets/pdf/KSC2025_LMHN.pdf
+  beats:
+    - label: Question
+      title: Why memorize pixels when meaning is lower-dimensional?
+      text: Modern Hopfield networks scale associative recall, but direct pattern-level retrieval still limits abstraction and efficient memory use.
+      visual: /assets/img/research_feed/modern-hopfield-question.webp
+      visual_alt: Paper equation defining the smooth log-sum-exp energy of a Modern Hopfield Network
+      visual_note: Equation 1 · Modern Hopfield recall minimizes a smooth energy over stored memories.
+    - label: Idea
+      title: Move associative retrieval into latent space
+      text: LMHN jointly trains the encoder, decoder, and memory, then iteratively refines noisy latent codes with attention-based attractor updates.
+      visual: /assets/img/research_feed/modern-hopfield-idea.webp
+      visual_alt: Paper equation defining iterative Modern Hopfield retrieval in the learned latent space
+      visual_note: Equation 2 · Latent retrieval dynamics move a corrupted code toward a stored attractor.
+    - label: Finding
+      title: Energy falls as noisy memories become clear
+      text: Repeated latent Hopfield updates turn corrupted digits into recognizable stored patterns while the measured retrieval energy decreases.
+      visual: /assets/img/research_feed/modern-hopfield-finding.webp
+      visual_alt: Paper presentation result showing decreasing Modern Hopfield energy and noisy digits being recovered over ten retrieval iterations
+      visual_note: Result visualization · Recall sharpens over ten Hopfield iterations as energy descends.
+
+- id: low-rank-recurrent
+  bibkey: jung2025robust
+  title: Robust Generalization in Classification through Low-rank Recurrent Dynamics
+  short_title: Let hidden features settle before classifying
+  status: KSC
+  year: 2025
+  cover: /assets/img/research_feed/low-rank-recurrent-cover.webp
+  cover_alt: Paper figure showing a recurrent dynamical module inserted between two residual layers
+  cover_note: Figure 1 · Recurrent refinement between residual layers from the paper
+  hook: Make intermediate features settle onto stable low-dimensional structure before the next layer.
+  paper_url: /assets/pdf/KSC2025_RRR.pdf
+  beats:
+    - label: Question
+      title: Can robustness come from dynamics instead of more data?
+      text: Adversarial training and heavy augmentation are costly and task-specific; the alternative is to regularize how hidden features evolve.
+      visual: /assets/img/research_feed/low-rank-recurrent-question.webp
+      visual_alt: Paper equation defining continuous-time evolution of the latent state
+      visual_note: Equation 1 · A latent feature is allowed to evolve continuously before being propagated forward.
+    - label: Idea
+      title: Insert a low-rank recurrent refinement step
+      text: A continuous-time recurrent module between residual blocks constrains intermediate features toward stable, low-dimensional attractor states.
+      visual: /assets/img/research_feed/low-rank-recurrent-cover.webp
+      visual_alt: Paper figure showing a recurrent dynamical module inserted between two residual layers
+      visual_note: Figure 1 · The recurrent module refines one layer's representation before the next receives it.
+    - label: Finding
+      title: Small rank gives the strongest robustness
+      text: On MNIST-C, rank r=1 reaches 74.09 ± 2.01%—2.30 points over baseline—and intermediate insertion layers are strongest overall.
+      visual: /assets/img/research_feed/low-rank-recurrent-finding.webp
+      visual_alt: Paper plots showing MNIST-C accuracy across recurrent-module depth and recurrent rank
+      visual_note: Figure 2 · Six-seed results favor intermediate layers and a low recurrent rank.

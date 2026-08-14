@@ -50,7 +50,7 @@
     activeOpener = opener;
     modal.hidden = false;
     document.body.classList.add("research-story-open");
-    goToFrame(modal, 0, "auto");
+    goToFrame(modal, 0, "instant");
     window.requestAnimationFrame(() => {
       modal.classList.add("is-open");
       modal.querySelector("[data-story-close]").focus();
@@ -139,6 +139,6 @@
   });
 
   window.addEventListener("resize", () => {
-    if (activeModal) goToFrame(activeModal, currentFrame(getStoryParts(activeModal).track, getStoryParts(activeModal).slides.length), "auto");
+    if (activeModal) goToFrame(activeModal, currentFrame(getStoryParts(activeModal).track, getStoryParts(activeModal).slides.length), "instant");
   });
 })();
