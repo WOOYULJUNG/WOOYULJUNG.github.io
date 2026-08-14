@@ -5,11 +5,12 @@
   status: Under Review
   year: 2026
   cover: /assets/img/research_feed/rp-lru-cover.webp
-  cover_alt: Luminous memory states preserved along a continuous attractor surface
+  cover_alt: Paper figure comparing decaying diagonal recurrence with a continuous attractor subspace in RP-LRU
+  cover_note: Figure 1 · Conceptual comparison from the paper
   figure: /assets/img/research_feed/rp-lru-attractor-figure.webp
-  figure_alt: Comparison of decaying diagonal recurrence and the preserved RP-LRU attractor subspace
+  figure_alt: Paper figure showing recurrent state geometry, perturbation response, and eigenvalue formation in RP-LRU
   hook: Teach a recurrent model which directions to preserve—and which to forget.
-  figure_note: Selected unit eigenvalues preserve a continuous memory subspace while the remaining directions contract.
+  figure_note: Figure 3 · RP-LRU preserves the task subspace while orthogonal perturbations contract.
   beats:
     - label: Question
       title: Why can accurate recall still fail later?
@@ -28,11 +29,12 @@
   status: Under Review
   year: 2026
   cover: /assets/img/research_feed/augcot-cover.webp
-  cover_alt: A robot action path that enters a reasoning loop only at uncertainty peaks
+  cover_alt: AugCoT paper figure showing the action-aware uncertainty gating pipeline
+  cover_note: Figure 1 · AugCoT overview from the paper
   figure: /assets/img/research_feed/augcot-gating-figure.webp
-  figure_alt: AugCoT pipeline using action-aware uncertainty to decide when to invoke chain-of-thought reasoning
+  figure_alt: AugCoT paper figure comparing action-aware uncertainty and entropy triggers across a robot trajectory
   hook: Let a robot reason at decision-critical moments, not at every control step.
-  figure_note: Action-aware uncertainty measures whether likely action tokens imply meaningfully different robot motions.
+  figure_note: Figure 3 · Action-aware uncertainty activates reasoning around decision-critical moments.
   beats:
     - label: Question
       title: Should a robot think before every action?
@@ -51,11 +53,12 @@
   status: Under Review
   year: 2026
   cover: /assets/img/research_feed/esn-dynamics-cover.webp
-  cover_alt: A robotic trajectory flowing through a luminous low-dimensional reservoir manifold
+  cover_alt: Paper figure relating reservoir state geometry and residual action decoding to the maximum Lyapunov exponent
+  cover_note: Figure 2 · State geometry and action decoding from the paper
   figure: /assets/img/research_feed/esn-state-geometry-figure.webp
-  figure_alt: Reservoir state geometry and action decoding near the maximum Lyapunov stability boundary
+  figure_alt: Paper plots of maximum Lyapunov exponents and robotic task success rates across reservoir sizes
   hook: A fixed recurrent reservoir becomes expressive near the stable side of chaos.
-  figure_note: Near a zero maximum Lyapunov exponent, state trajectories stay structured while residual directions preserve action information.
+  figure_note: Figure 1 · High-performing reservoirs concentrate near the stable side of the zero-Lyapunov boundary.
   beats:
     - label: Question
       title: Can a fixed reservoir control from pixels?
@@ -74,11 +77,12 @@
   status: ICLR NFAM
   year: 2026
   cover: /assets/img/research_feed/finite-hopfield-cover.webp
-  cover_alt: Neural states descending through a sequence of luminous energy basins
+  cover_alt: Paper figure comparing baseline and Jacobian-regularized finite-step energy landscapes and trajectories
+  cover_note: Figure 2 · Finite-step energy geometry from the paper
   figure: /assets/img/research_feed/finite-hopfield-energy-figure.webp
-  figure_alt: Finite-step energy descent and local perturbation growth with and without Jacobian quantile regularization
+  figure_alt: Paper plots of energy descent and perturbation growth with and without Jacobian quantile regularization
   hook: Read network depth as a finite sequence of explicit energy-descent steps.
-  figure_note: Jacobian quantile regularization suppresses rare expansive updates while retaining clean accuracy.
+  figure_note: Figure 1 · Energy decreases over finite steps while JacQ suppresses local perturbation growth.
   paper_url: https://openreview.net/pdf?id=bH0myuWvhJ
   beats:
     - label: Question
@@ -98,11 +102,12 @@
   status: NeurIPS NeurReps
   year: 2025
   cover: /assets/img/research_feed/nihr-cover.webp
-  cover_alt: Multicolored latent particles evolving from a diffuse cloud into a smooth attractor manifold
+  cover_alt: Paper figure showing PCA projections of latent representations over successive Hopfield refinement steps
+  cover_note: Figure 1 · Latent refinement trajectory from the paper
   figure: /assets/img/research_feed/nihr-latent-refinement-figure.webp
-  figure_alt: PCA projections showing latent representations becoming structured over Hopfield refinement steps
+  figure_alt: Paper plots comparing reconstruction fidelity and linear probing accuracy under Gaussian input corruption
   hook: Use noisy Hopfield updates to actively shape the geometry of representation space.
-  figure_note: Iteration count and inverse temperature move the representation between discrete clusters and smoother continuous structure.
+  figure_note: Figure 4 · NIHR maintains stronger reconstruction and representation quality under corruption.
   paper_url: https://openreview.net/pdf/faf2c8b4e4b3cb2983953129211f6c4c019852cb.pdf
   beats:
     - label: Question

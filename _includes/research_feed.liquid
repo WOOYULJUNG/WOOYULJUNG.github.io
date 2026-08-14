@@ -6,7 +6,7 @@
     <div>
       <p class="research-feed__eyebrow">Research, at a glance</p>
       <h2 id="research-feed-title-{{ feed_variant }}">{{ feed_heading }}</h2>
-      <p class="research-feed__intro">Swipe the covers. Tap one for the question, idea, and finding.</p>
+      <p class="research-feed__intro">Paper title first. Swipe through the question, idea, and finding.</p>
     </div>
     {% if include.show_all %}
       <a class="research-feed__all" href="{{ '/publications/' | relative_url }}">View all publications <span aria-hidden="true">→</span></a>
@@ -25,19 +25,20 @@
         data-story-open="{{ story.id }}"
         aria-label="Open research story: {{ story.title | escape }}"
       >
-        <span class="research-card__media">
-          <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">
-        </span>
-        <span class="research-card__shade" aria-hidden="true"></span>
         <span class="research-card__topline">
-          <span class="research-card__index">0{{ forloop.index }}</span>
+          <span class="research-card__index">0{{ forloop.index }} · {{ story.year }}</span>
           <span class="research-card__status research-card__status--{{ status_class }}">{{ story.status }}</span>
         </span>
         <span class="research-card__copy">
-          <span class="research-card__year">{{ story.year }}</span>
-          <span class="research-card__title">{{ story.short_title }}</span>
+          <span class="research-card__title">{{ story.title }}</span>
           <span class="research-card__hook">{{ story.hook }}</span>
-          <span class="research-card__cta">Open story <span aria-hidden="true">↗</span></span>
+        </span>
+        <span class="research-card__media">
+          <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">
+        </span>
+        <span class="research-card__footer">
+          <span class="research-card__source">{{ story.cover_note }}</span>
+          <span class="research-card__cta">Open <span aria-hidden="true">↗</span></span>
         </span>
       </button>
     {% endfor %}
@@ -58,7 +59,7 @@
       <header class="research-story__header">
         <div>
           <span>{{ story.status }}</span>
-          <strong id="research-story-title-{{ story.id }}">{{ story.short_title }}</strong>
+          <strong id="research-story-title-{{ story.id }}">{{ story.title }}</strong>
         </div>
         <button class="research-story__close" type="button" data-story-close aria-label="Close story">
           <span aria-hidden="true">×</span>
@@ -72,14 +73,16 @@
 
         <div class="research-story__slides" data-story-track tabindex="0">
           <article class="research-story__slide research-story__slide--cover" data-story-slide>
-            <img src="{{ story.cover | relative_url }}" alt="">
-            <span class="research-story__cover-shade" aria-hidden="true"></span>
             <div class="research-story__cover-copy">
               <span class="research-story__kicker">Research story · 01</span>
               <h3>{{ story.title }}</h3>
               <p>{{ story.hook }}</p>
-              <span class="research-story__swipe">Swipe for the idea <span aria-hidden="true">→</span></span>
             </div>
+            <figure class="research-story__cover-figure">
+              <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}">
+              <figcaption>{{ story.cover_note }}</figcaption>
+            </figure>
+            <span class="research-story__swipe">Swipe for the idea <span aria-hidden="true">→</span></span>
           </article>
 
           {% for beat in story.beats %}
@@ -94,10 +97,6 @@
                   <img src="{{ story.figure | relative_url }}" alt="{{ story.figure_alt }}" loading="lazy">
                   <figcaption>{{ story.figure_note }}</figcaption>
                 </figure>
-              {% else %}
-                <div class="research-story__signal research-story__signal--{{ beat.label | downcase }}" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
               {% endif %}
             </article>
           {% endfor %}
