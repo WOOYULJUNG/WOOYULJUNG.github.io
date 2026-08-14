@@ -1,37 +1,47 @@
 cv:
   name: Wooyul Jung
-  label: MS Student in Artificial Intelligence
+  headline: MS Student in Artificial Intelligence
   email: wjddnduf5730@snu.ac.kr
   location: Seoul, South Korea
-  image: ""
-  summary: MS student at Seoul National University advised by Prof. Byoung-Tak Zhang. Research on neural dynamics, associative memory, and attractor-based machine learning.
+  website: https://wooyuljung.github.io
 
   social_networks:
     - network: GitHub
       username: WOOYULJUNG
 
+  custom_connections:
+    - placeholder: Google Scholar
+      url: https://scholar.google.com/citations?user=fvwzgQMAAAAJ
+      fontawesome_icon: graduation-cap
+
   sections:
+    Research Interests:
+      - label: Neural Dynamics and Associative Memory
+        details: Attractor dynamics, Hopfield-style models, recurrent computation, energy-based learning, and representation geometry
+      - label: Neural Dynamics for Control and Motor Behavior
+        details: Working memory, adaptive reasoning, visuomotor policies, and robotic manipulation
+
     Education:
       - institution: Seoul National University
         location: Seoul, South Korea
         area: Artificial Intelligence
-        studyType: MS
+        degree: MS
         start_date: 2025-05
         end_date: present
         highlights:
           - "Advisor: Prof. Byoung-Tak Zhang"
-          - "Coursework: Representation Learning, Topics in Applied Mathematics (RL)"
+          - "Coursework: Representation Learning, Topics in Applied Mathematics (Reinforcement Learning)"
 
       - institution: Hanyang University
         location: Seoul, South Korea
         area: Electronic Engineering
-        studyType: BS
+        degree: BS
         start_date: 2019-05
         end_date: 2025-05
         highlights:
           - "Coursework: Introduction to Information Theory, Learning and Inference, Digital Signal Processing"
 
-    Experience:
+    Research Experience:
       - company: University of Toronto
         position: Visiting Research Student
         location: Toronto, Canada
@@ -39,12 +49,12 @@ cv:
         end_date: present
 
       - company: LG Electronics Toronto AI Lab
-        position: Researcher (Industry-Academia Project)
+        position: Researcher, Industry-Academia Project
         location: Toronto, Canada
         start_date: 2026-01
         end_date: present
         highlights:
-          - "Project: Uncertainty-Based CoT Selection in VLA"
+          - "Project: Action-aware uncertainty gating for adaptive reasoning in vision-language-action models"
 
       - company: Neuro-Inspired AI Lab, Hanyang University
         position: Undergraduate Research Intern
@@ -53,25 +63,107 @@ cv:
         end_date: 2024-12
         highlights:
           - "Advisor: Prof. Kijung Yoon"
-          - "Project: Neural Connectivity Inference using GNNs on Head Direction Cells"
+          - "Project: Neural connectivity inference using graph neural networks on head-direction cells"
 
-    Teaching:
+    Publications:
+      - title: Learning Continuous Attractor Subspaces for Recurrent Memory
+        authors:
+          - "**Wooyul Jung**"
+          - et al.
+        journal: Under Review
+        date: 2026
+
+      - title: "AugCoT: Action-Aware Uncertainty Gating for Efficient Chain-of-Thought Reasoning in Vision-Language-Action Models"
+        authors:
+          - "**Wooyul Jung**"
+          - et al.
+        journal: Under Review
+        date: 2026
+
+      - title: Recurrent Dynamics and State Geometry of Echo State Networks in Robotic Imitation Learning
+        authors:
+          - "**Wooyul Jung**"
+          - et al.
+        journal: Under Review
+        date: 2026
+
+      - title: Deep Neural Networks as Finite-step Hopfield Dynamics
+        authors:
+          - "**Wooyul Jung**"
+          - Hochan Bang
+          - Hee Bin Yoo
+          - Byoung-Tak Zhang
+        url: https://openreview.net/forum?id=bH0myuWvhJ
+        journal: ICLR Workshop on New Frontiers in Associative Memories (NFAM)
+        date: 2026
+
+      - title: Echo State Networks for Efficient Imitation Learning in Robotic Manipulation
+        authors:
+          - Y. Joo
+          - S. Choi
+          - "**Wooyul Jung**"
+          - Byoung-Tak Zhang
+        url: https://openreview.net/forum?id=DV369yuzdK
+        journal: AAAI Workshop on NeuroAI
+        date: 2026
+
+      - title: Shaping Latent Geometry with Noise-Injected Hopfield Dynamics
+        authors:
+          - "**Wooyul Jung**"
+          - Youngseok Joo
+          - Dohyun Yu
+          - Suhyung Choi
+          - Byoung-Tak Zhang
+        url: https://openreview.net/forum?id=faf2c8b4e4b3cb2983953129211f6c4c019852cb
+        journal: NeurIPS Workshop on Symmetry and Geometry in Neural Representations (NeurReps)
+        date: 2025
+
+      - title: Modern Hopfield Networks with Latent-Space Retrieval
+        authors:
+          - "**Wooyul Jung**"
+          - Y. Joo
+          - D. Yu
+          - Byoung-Tak Zhang
+        journal: Korea Software Congress (Best Paper Award, Top 1%)
+        date: 2025
+
+      - title: Robust Generalization in Classification through Low-rank Recurrent Dynamics
+        authors:
+          - "**Wooyul Jung***"
+          - H. Bang*
+          - Byoung-Tak Zhang
+        journal: Korea Software Congress (* Equal contribution)
+        date: 2025
+
+      - title: Hierarchical Joint Graph Learning and Multivariate Time Series Forecasting
+        authors:
+          - J. Kim
+          - H. Lee
+          - S. Yu
+          - U. Hwang
+          - "**Wooyul Jung**"
+          - K. Yoon
+        url: https://arxiv.org/abs/2311.12630
+        journal: NeurIPS Workshop on Temporal Graph Learning (TGL)
+        date: 2023
+
+    Teaching Experience:
       - company: Seoul National University
         position: Teaching Assistant — Artificial Neural Networks (M3309.002300)
         location: Seoul, South Korea
         start_date: 2025-09
         end_date: 2025-12
 
-    Awards:
-      - title: Best Paper Award (Top 1%)
+    Awards & Honors:
+      - name: Best Paper Award (Top 1%)
         date: 2025-12
-        awarder: Korea Software Congress (KSC 2025)
+        location: Korea Software Congress (KSC 2025)
         summary: Awarded for "Modern Hopfield Networks with Latent-Space Retrieval"
 
-      - title: Thesis Competition Honorable Mention
+      - name: Thesis Competition Honorable Mention
         date: 2025-06
-        awarder: Interdisciplinary Program in AI, Seoul National University
+        location: Interdisciplinary Program in AI, Seoul National University
 
-      - title: Outstanding Capstone Project Award
+      - name: Outstanding Capstone Project Award
         date: 2024-12
-        awarder: College of Engineering, Hanyang University
+        location: College of Engineering, Hanyang University

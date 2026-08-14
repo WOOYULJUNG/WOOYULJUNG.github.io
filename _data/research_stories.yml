@@ -1,0 +1,116 @@
+- id: rp-lru
+  bibkey: jung2026continuous
+  title: Learning Continuous Attractor Subspaces for Recurrent Memory
+  short_title: Memory that does not fade
+  status: Under Review
+  year: 2026
+  cover: /assets/img/research_feed/rp-lru-cover.webp
+  cover_alt: Luminous memory states preserved along a continuous attractor surface
+  figure: /assets/img/research_feed/rp-lru-attractor-figure.webp
+  figure_alt: Comparison of decaying diagonal recurrence and the preserved RP-LRU attractor subspace
+  hook: Teach a recurrent model which directions to preserve—and which to forget.
+  figure_note: Selected unit eigenvalues preserve a continuous memory subspace while the remaining directions contract.
+  beats:
+    - label: Question
+      title: Why can accurate recall still fail later?
+      text: A recurrent model can look correct at training delays even while its hidden state keeps drifting or decaying.
+    - label: Idea
+      title: Turn useful directions into an attractor
+      text: Retention Plasticity tests which recurrent coordinates matter for delayed recall, pushes those eigenvalues to one, and shortens the rest.
+    - label: Finding
+      title: Stable far beyond the training range
+      text: RP-LRU retains analog values across delays twenty times longer than training while off-subspace perturbations contract.
+
+- id: augcot
+  bibkey: jung2026augcot
+  title: "AugCoT: Action-Aware Uncertainty Gating for Efficient Chain-of-Thought Reasoning in Vision-Language-Action Models"
+  short_title: Think only when action is uncertain
+  status: Under Review
+  year: 2026
+  cover: /assets/img/research_feed/augcot-cover.webp
+  cover_alt: A robot action path that enters a reasoning loop only at uncertainty peaks
+  figure: /assets/img/research_feed/augcot-gating-figure.webp
+  figure_alt: AugCoT pipeline using action-aware uncertainty to decide when to invoke chain-of-thought reasoning
+  hook: Let a robot reason at decision-critical moments, not at every control step.
+  figure_note: Action-aware uncertainty measures whether likely action tokens imply meaningfully different robot motions.
+  beats:
+    - label: Question
+      title: Should a robot think before every action?
+      text: Chain-of-thought can help with ambiguity, but invoking it at every step adds latency and can distract from simple actions.
+    - label: Idea
+      title: Gate reasoning with action geometry
+      text: AugCoT triggers reasoning only when likely action tokens correspond to meaningfully different motions, without extra training.
+    - label: Finding
+      title: More selective, much faster reasoning
+      text: The gate identifies decision-critical moments and cuts inference latency by more than 75% while preserving or improving task success.
+
+- id: esn-dynamics
+  bibkey: jung2026dynamics
+  title: Recurrent Dynamics and State Geometry of Echo State Networks in Robotic Imitation Learning
+  short_title: Useful dynamics live near stability
+  status: Under Review
+  year: 2026
+  cover: /assets/img/research_feed/esn-dynamics-cover.webp
+  cover_alt: A robotic trajectory flowing through a luminous low-dimensional reservoir manifold
+  figure: /assets/img/research_feed/esn-state-geometry-figure.webp
+  figure_alt: Reservoir state geometry and action decoding near the maximum Lyapunov stability boundary
+  hook: A fixed recurrent reservoir becomes expressive near the stable side of chaos.
+  figure_note: Near a zero maximum Lyapunov exponent, state trajectories stay structured while residual directions preserve action information.
+  beats:
+    - label: Question
+      title: Can a fixed reservoir control from pixels?
+      text: Echo State Networks avoid backpropagation through time, but their useful operating regime in rich visuomotor manipulation is unclear.
+    - label: Idea
+      title: Read performance through dynamics
+      text: The study sweeps reservoir scale and spectral radius, then measures maximum Lyapunov exponents and the geometry of rollout states.
+    - label: Finding
+      title: Best near the stability boundary
+      text: High-performing policies cluster near zero Lyapunov exponent, where trajectories remain low-dimensional and action variation stays decodable.
+
+- id: finite-hopfield
+  bibkey: jung2026hopfield
+  title: Deep Neural Networks as Finite-step Hopfield Dynamics
+  short_title: A forward pass is energy descent
+  status: ICLR NFAM
+  year: 2026
+  cover: /assets/img/research_feed/finite-hopfield-cover.webp
+  cover_alt: Neural states descending through a sequence of luminous energy basins
+  figure: /assets/img/research_feed/finite-hopfield-energy-figure.webp
+  figure_alt: Finite-step energy descent and local perturbation growth with and without Jacobian quantile regularization
+  hook: Read network depth as a finite sequence of explicit energy-descent steps.
+  figure_note: Jacobian quantile regularization suppresses rare expansive updates while retaining clean accuracy.
+  paper_url: https://openreview.net/pdf?id=bH0myuWvhJ
+  beats:
+    - label: Question
+      title: Are deep layers static maps or dynamics?
+      text: Standard networks are usually described as compositions, leaving their connection to energy-based computation implicit.
+    - label: Idea
+      title: One layer, one descent step
+      text: Each layer update can be written as a Hopfield-style gradient step, so depth becomes finite-time evolution on an energy landscape.
+    - label: Finding
+      title: Control expansion, improve robustness
+      text: A Jacobian quantile penalty encourages consistent energy descent and improves robustness to additive perturbations.
+
+- id: nihr
+  bibkey: jung2025noise
+  title: Shaping Latent Geometry with Noise-Injected Hopfield Dynamics
+  short_title: Sculpt latent space with dynamics
+  status: NeurIPS NeurReps
+  year: 2025
+  cover: /assets/img/research_feed/nihr-cover.webp
+  cover_alt: Multicolored latent particles evolving from a diffuse cloud into a smooth attractor manifold
+  figure: /assets/img/research_feed/nihr-latent-refinement-figure.webp
+  figure_alt: PCA projections showing latent representations becoming structured over Hopfield refinement steps
+  hook: Use noisy Hopfield updates to actively shape the geometry of representation space.
+  figure_note: Iteration count and inverse temperature move the representation between discrete clusters and smoother continuous structure.
+  paper_url: https://openreview.net/pdf/faf2c8b4e4b3cb2983953129211f6c4c019852cb.pdf
+  beats:
+    - label: Question
+      title: Why leave latent geometry to chance?
+      text: Useful structure often emerges incidentally or requires an auxiliary objective that competes with the main task.
+    - label: Idea
+      title: Refine representations with noisy retrieval
+      text: NIHR inserts differentiable, noise-injected Hopfield updates between layers and shapes the attractor landscape directly.
+    - label: Finding
+      title: Cleaner structure, stronger robustness
+      text: The refined latents become more separable and remain more reliable under image corruptions without an auxiliary loss.
