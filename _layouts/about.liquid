@@ -41,10 +41,6 @@ layout: default
 
     <div class="clearfix">{{ content }}</div>
 
-    {% if page.research_feed %}
-      {% include research_feed.liquid variant="home" heading="Research Stories" show_all=true %}
-    {% endif %}
-
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <section class="about-section about-news">
@@ -53,6 +49,10 @@ layout: default
         </h2>
         {% include news.liquid limit=true %}
       </section>
+    {% endif %}
+
+    {% if page.research_feed %}
+      {% include research_feed.liquid variant="stacked" heading="Research Stories" show_all=true minimal_header=true hide_hint=true %}
     {% endif %}
 
     <!-- Latest posts -->

@@ -4,9 +4,13 @@
 <section class="research-feed research-feed--{{ feed_variant }}" aria-labelledby="research-feed-title-{{ feed_variant }}">
   <header class="research-feed__header">
     <div>
-      <p class="research-feed__eyebrow">Research, at a glance</p>
+      {% unless include.minimal_header %}
+        <p class="research-feed__eyebrow">Research, at a glance</p>
+      {% endunless %}
       <h2 id="research-feed-title-{{ feed_variant }}">{{ feed_heading }}</h2>
-      <p class="research-feed__intro">Paper title first. Swipe through the question, idea, and finding.</p>
+      {% unless include.minimal_header %}
+        <p class="research-feed__intro">Paper title first. Swipe through the question, idea, and finding.</p>
+      {% endunless %}
     </div>
     {% if include.show_all %}
       <a class="research-feed__all" href="{{ '/publications/' | relative_url }}">View all publications <span aria-hidden="true">→</span></a>
@@ -50,7 +54,9 @@
       </button>
     {% endfor %}
   </div>
-  <p class="research-feed__hint"><span aria-hidden="true">←</span> Swipe to explore <span aria-hidden="true">→</span></p>
+  {% unless include.hide_hint %}
+    <p class="research-feed__hint"><span aria-hidden="true">←</span> Swipe to explore <span aria-hidden="true">→</span></p>
+  {% endunless %}
 </section>
 
 {% for story in site.data.research_stories %}
