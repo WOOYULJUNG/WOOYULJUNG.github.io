@@ -7,20 +7,26 @@
   cover: /assets/img/research_feed/rp-lru-cover.webp
   cover_alt: Paper figure comparing decaying diagonal recurrence with a continuous attractor subspace in RP-LRU
   cover_note: Figure 1 · Conceptual comparison from the paper
-  figure: /assets/img/research_feed/rp-lru-attractor-figure.webp
-  figure_alt: Paper figure showing recurrent state geometry, perturbation response, and eigenvalue formation in RP-LRU
   hook: Teach a recurrent model which directions to preserve—and which to forget.
-  figure_note: Figure 3 · RP-LRU preserves the task subspace while orthogonal perturbations contract.
   beats:
     - label: Question
       title: Why can accurate recall still fail later?
       text: A recurrent model can look correct at training delays even while its hidden state keeps drifting or decaying.
+      visual: /assets/img/research_feed/rp-lru-question.webp
+      visual_alt: Paper figure defining delayed integration and spatial localization tasks
+      visual_note: Figure 2 · The paper tests memory after long input-free delays and repeated updates.
     - label: Idea
       title: Turn useful directions into an attractor
       text: Retention Plasticity tests which recurrent coordinates matter for delayed recall, pushes those eigenvalues to one, and shortens the rest.
+      visual: /assets/img/research_feed/rp-lru-cover.webp
+      visual_alt: Paper figure comparing standard diagonal recurrence with the RP-LRU continuous attractor subspace
+      visual_note: Figure 1 · Selected unit eigenvalues preserve the stored value while other directions decay.
     - label: Finding
       title: Stable far beyond the training range
       text: RP-LRU retains analog values across delays twenty times longer than training while off-subspace perturbations contract.
+      visual: /assets/img/research_feed/rp-lru-attractor-figure.webp
+      visual_alt: Paper figure showing recurrent state geometry, perturbation response, and eigenvalue formation in RP-LRU
+      visual_note: Figure 3 · RP-LRU preserves the task subspace while orthogonal perturbations contract.
 
 - id: augcot
   bibkey: jung2026augcot
@@ -31,20 +37,26 @@
   cover: /assets/img/research_feed/augcot-cover.webp
   cover_alt: AugCoT paper figure showing the action-aware uncertainty gating pipeline
   cover_note: Figure 1 · AugCoT overview from the paper
-  figure: /assets/img/research_feed/augcot-gating-figure.webp
-  figure_alt: AugCoT paper figure comparing action-aware uncertainty and entropy triggers across a robot trajectory
   hook: Let a robot reason at decision-critical moments, not at every control step.
-  figure_note: Figure 3 · Action-aware uncertainty activates reasoning around decision-critical moments.
   beats:
     - label: Question
       title: Should a robot think before every action?
       text: Chain-of-thought can help with ambiguity, but invoking it at every step adds latency and can distract from simple actions.
+      visual: /assets/img/research_feed/augcot-question.webp
+      visual_alt: Paper equations defining action-aware uncertainty from ordered action-token distributions
+      visual_note: Equations 2–3 · Uncertainty grows when probable action tokens imply meaningfully different motions.
     - label: Idea
       title: Gate reasoning with action geometry
       text: AugCoT triggers reasoning only when likely action tokens correspond to meaningfully different motions, without extra training.
+      visual: /assets/img/research_feed/augcot-cover.webp
+      visual_alt: AugCoT paper figure showing the action-aware uncertainty gating pipeline
+      visual_note: Figure 1 · The gate routes only uncertain control steps through chain-of-thought reasoning.
     - label: Finding
       title: More selective, much faster reasoning
       text: The gate identifies decision-critical moments and cuts inference latency by more than 75% while preserving or improving task success.
+      visual: /assets/img/research_feed/augcot-gating-figure.webp
+      visual_alt: AugCoT paper figure comparing action-aware uncertainty and entropy triggers across a robot trajectory
+      visual_note: Figure 3 · Action-aware uncertainty activates reasoning around decision-critical moments.
 
 - id: esn-dynamics
   bibkey: jung2026dynamics
@@ -55,20 +67,26 @@
   cover: /assets/img/research_feed/esn-dynamics-cover.webp
   cover_alt: Paper figure relating reservoir state geometry and residual action decoding to the maximum Lyapunov exponent
   cover_note: Figure 2 · State geometry and action decoding from the paper
-  figure: /assets/img/research_feed/esn-state-geometry-figure.webp
-  figure_alt: Paper plots of maximum Lyapunov exponents and robotic task success rates across reservoir sizes
   hook: A fixed recurrent reservoir becomes expressive near the stable side of chaos.
-  figure_note: Figure 1 · High-performing reservoirs concentrate near the stable side of the zero-Lyapunov boundary.
   beats:
     - label: Question
       title: Can a fixed reservoir control from pixels?
       text: Echo State Networks avoid backpropagation through time, but their useful operating regime in rich visuomotor manipulation is unclear.
+      visual: /assets/img/research_feed/esn-question.webp
+      visual_alt: Paper equations and architecture description for the fixed recurrent reservoir used in robotic imitation learning
+      visual_note: Equation 1 · A fixed leaky reservoir transforms visual features while only the action readout is trained.
     - label: Idea
       title: Read performance through dynamics
       text: The study sweeps reservoir scale and spectral radius, then measures maximum Lyapunov exponents and the geometry of rollout states.
+      visual: /assets/img/research_feed/esn-dynamics-cover.webp
+      visual_alt: Paper figure relating reservoir state geometry and residual action decoding to the maximum Lyapunov exponent
+      visual_note: Figure 2 · Global and residual state geometry are measured along the stability axis.
     - label: Finding
       title: Best near the stability boundary
       text: High-performing policies cluster near zero Lyapunov exponent, where trajectories remain low-dimensional and action variation stays decodable.
+      visual: /assets/img/research_feed/esn-state-geometry-figure.webp
+      visual_alt: Paper plots of maximum Lyapunov exponents and robotic task success rates across reservoir sizes
+      visual_note: Figure 1 · High-performing reservoirs concentrate near the stable side of the zero-Lyapunov boundary.
 
 - id: finite-hopfield
   bibkey: jung2026hopfield
@@ -79,21 +97,27 @@
   cover: /assets/img/research_feed/finite-hopfield-cover.webp
   cover_alt: Paper figure comparing baseline and Jacobian-regularized finite-step energy landscapes and trajectories
   cover_note: Figure 2 · Finite-step energy geometry from the paper
-  figure: /assets/img/research_feed/finite-hopfield-energy-figure.webp
-  figure_alt: Paper plots of energy descent and perturbation growth with and without Jacobian quantile regularization
   hook: Read network depth as a finite sequence of explicit energy-descent steps.
-  figure_note: Figure 1 · Energy decreases over finite steps while JacQ suppresses local perturbation growth.
   paper_url: https://openreview.net/pdf?id=bH0myuWvhJ
   beats:
     - label: Question
       title: Are deep layers static maps or dynamics?
       text: Standard networks are usually described as compositions, leaving their connection to energy-based computation implicit.
+      visual: /assets/img/research_feed/finite-hopfield-question.webp
+      visual_alt: Paper derivation expressing a neural layer as a finite gradient-descent step on an energy function
+      visual_note: Equations 1–4 · A layer map becomes one explicit step of finite-time energy descent.
     - label: Idea
       title: One layer, one descent step
       text: Each layer update can be written as a Hopfield-style gradient step, so depth becomes finite-time evolution on an energy landscape.
+      visual: /assets/img/research_feed/finite-hopfield-cover.webp
+      visual_alt: Paper figure comparing baseline and Jacobian-regularized finite-step energy landscapes and trajectories
+      visual_note: Figure 2 · Forward depth traces trajectories across the induced energy landscape.
     - label: Finding
       title: Control expansion, improve robustness
       text: A Jacobian quantile penalty encourages consistent energy descent and improves robustness to additive perturbations.
+      visual: /assets/img/research_feed/finite-hopfield-energy-figure.webp
+      visual_alt: Paper plots of energy descent and perturbation growth with and without Jacobian quantile regularization
+      visual_note: Figure 1 · Energy decreases over finite steps while JacQ suppresses local perturbation growth.
 
 - id: nihr
   bibkey: jung2025noise
@@ -104,18 +128,24 @@
   cover: /assets/img/research_feed/nihr-cover.webp
   cover_alt: Paper figure showing PCA projections of latent representations over successive Hopfield refinement steps
   cover_note: Figure 1 · Latent refinement trajectory from the paper
-  figure: /assets/img/research_feed/nihr-latent-refinement-figure.webp
-  figure_alt: Paper plots comparing reconstruction fidelity and linear probing accuracy under Gaussian input corruption
   hook: Use noisy Hopfield updates to actively shape the geometry of representation space.
-  figure_note: Figure 4 · NIHR maintains stronger reconstruction and representation quality under corruption.
   paper_url: https://openreview.net/pdf/faf2c8b4e4b3cb2983953129211f6c4c019852cb.pdf
   beats:
     - label: Question
       title: Why leave latent geometry to chance?
       text: Useful structure often emerges incidentally or requires an auxiliary objective that competes with the main task.
+      visual: /assets/img/research_feed/nihr-question.webp
+      visual_alt: Paper equations for noise injection, Hopfield retrieval, and the associated energy function
+      visual_note: Equations 1–2 · Noise-perturbed retrieval explores nearby attractors while descending Hopfield energy.
     - label: Idea
       title: Refine representations with noisy retrieval
       text: NIHR inserts differentiable, noise-injected Hopfield updates between layers and shapes the attractor landscape directly.
+      visual: /assets/img/research_feed/nihr-cover.webp
+      visual_alt: Paper figure showing PCA projections of latent representations over successive Hopfield refinement steps
+      visual_note: Figure 1 · Successive retrieval steps reorganize diffuse latents into structured attractors.
     - label: Finding
       title: Cleaner structure, stronger robustness
       text: The refined latents become more separable and remain more reliable under image corruptions without an auxiliary loss.
+      visual: /assets/img/research_feed/nihr-latent-refinement-figure.webp
+      visual_alt: Paper plots comparing reconstruction fidelity and linear probing accuracy under Gaussian input corruption
+      visual_note: Figure 4 · NIHR maintains stronger reconstruction and representation quality under corruption.

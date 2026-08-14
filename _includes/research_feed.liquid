@@ -92,12 +92,10 @@
                 <h3>{{ beat.title }}</h3>
                 <p>{{ beat.text }}</p>
               </div>
-              {% if beat.label == 'Idea' %}
-                <figure class="research-story__figure">
-                  <img src="{{ story.figure | relative_url }}" alt="{{ story.figure_alt }}" loading="lazy">
-                  <figcaption>{{ story.figure_note }}</figcaption>
-                </figure>
-              {% endif %}
+              <figure class="research-story__figure">
+                <img src="{{ beat.visual | relative_url }}" alt="{{ beat.visual_alt }}" loading="lazy">
+                <figcaption>{{ beat.visual_note }}</figcaption>
+              </figure>
             </article>
           {% endfor %}
         </div>
