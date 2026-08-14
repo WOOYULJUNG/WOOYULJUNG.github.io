@@ -8,6 +8,10 @@
   cover_alt: Paper figure comparing decaying diagonal recurrence with a continuous attractor subspace in RP-LRU
   cover_note: Figure 1 · Conceptual comparison from the paper
   hook: Teach a recurrent model which directions to preserve—and which to forget.
+  keywords:
+    - Recurrent Memory
+    - Continuous Attractors
+    - Long Horizons
   beats:
     - label: Question
       title: Why can accurate recall still fail later?
@@ -38,6 +42,10 @@
   cover_alt: AugCoT paper figure showing the action-aware uncertainty gating pipeline
   cover_note: Figure 1 · AugCoT overview from the paper
   hook: Let a robot reason at decision-critical moments, not at every control step.
+  keywords:
+    - Vision-Language-Action
+    - Uncertainty Gating
+    - Chain-of-Thought
   beats:
     - label: Question
       title: Should a robot think before every action?
@@ -68,6 +76,10 @@
   cover_alt: Paper figure relating reservoir state geometry and residual action decoding to the maximum Lyapunov exponent
   cover_note: Figure 2 · State geometry and action decoding from the paper
   hook: A fixed recurrent reservoir becomes expressive near the stable side of chaos.
+  keywords:
+    - Echo State Networks
+    - Robotic Imitation
+    - Lyapunov Stability
   beats:
     - label: Question
       title: Can a fixed reservoir control from pixels?
@@ -99,6 +111,10 @@
   cover_note: Figure 2 · Finite-step energy geometry from the paper
   hook: Read network depth as a finite sequence of explicit energy-descent steps.
   paper_url: https://openreview.net/pdf?id=bH0myuWvhJ
+  keywords:
+    - Hopfield Dynamics
+    - Energy-Based Models
+    - Robustness
   beats:
     - label: Question
       title: Are deep layers static maps or dynamics?
@@ -130,6 +146,10 @@
   cover_note: Figure 1 · Latent refinement trajectory from the paper
   hook: Use noisy Hopfield updates to actively shape the geometry of representation space.
   paper_url: https://openreview.net/pdf/faf2c8b4e4b3cb2983953129211f6c4c019852cb.pdf
+  keywords:
+    - Latent Geometry
+    - Hopfield Retrieval
+    - Representation Learning
   beats:
     - label: Question
       title: Why leave latent geometry to chance?
@@ -161,6 +181,10 @@
   cover_note: Method overview · Noisy input → latent retrieval → recalled pattern
   hook: Associate corrupted inputs in a compact latent space, then decode the recovered pattern.
   paper_url: /assets/pdf/KSC2025_LMHN.pdf
+  keywords:
+    - Associative Memory
+    - Latent Retrieval
+    - Modern Hopfield
   beats:
     - label: Question
       title: Why memorize pixels when meaning is lower-dimensional?
@@ -192,6 +216,10 @@
   cover_note: Figure 1 · Recurrent refinement between residual layers from the paper
   hook: Make intermediate features settle onto stable low-dimensional structure before the next layer.
   paper_url: /assets/pdf/KSC2025_RRR.pdf
+  keywords:
+    - Low-Rank RNNs
+    - Robust Generalization
+    - Latent Dynamics
   beats:
     - label: Question
       title: Can robustness come from dynamics instead of more data?

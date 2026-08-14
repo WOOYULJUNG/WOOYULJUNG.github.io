@@ -218,6 +218,26 @@
     -webkit-line-clamp: 3;
   }
 
+  &__keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.65rem;
+
+    span {
+      padding: 0.25rem 0.45rem;
+      border: 1px solid #d8d4ca;
+      border-radius: 999px;
+      background: #fff;
+      color: #57555d;
+      font-size: 0.53rem;
+      font-weight: 600;
+      letter-spacing: 0.035em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+  }
+
   &__footer {
     display: flex;
     align-items: center;
@@ -428,6 +448,26 @@ body.research-story-open {
       color: #626169;
       font-size: 0.9rem;
       line-height: 1.48;
+    }
+  }
+
+  &__keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    margin-top: 0.85rem;
+
+    span {
+      padding: 0.32rem 0.56rem;
+      border: 1px solid #d7d3c9;
+      border-radius: 999px;
+      background: #fff;
+      color: #55535b;
+      font-size: 0.6rem;
+      font-weight: 650;
+      letter-spacing: 0.035em;
+      line-height: 1;
+      white-space: nowrap;
     }
   }
 

@@ -32,6 +32,13 @@
         <span class="research-card__copy">
           <span class="research-card__title">{{ story.title }}</span>
           <span class="research-card__hook">{{ story.hook }}</span>
+          {% if story.keywords %}
+            <span class="research-card__keywords" role="list" aria-label="Research keywords">
+              {% for keyword in story.keywords %}
+                <span role="listitem">{{ keyword }}</span>
+              {% endfor %}
+            </span>
+          {% endif %}
         </span>
         <span class="research-card__media">
           <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">
@@ -77,6 +84,13 @@
               <span class="research-story__kicker">Research story · 01</span>
               <h3>{{ story.title }}</h3>
               <p>{{ story.hook }}</p>
+              {% if story.keywords %}
+                <div class="research-story__keywords" role="list" aria-label="Research keywords">
+                  {% for keyword in story.keywords %}
+                    <span role="listitem">{{ keyword }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
             </div>
             <figure class="research-story__cover-figure">
               <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}">
