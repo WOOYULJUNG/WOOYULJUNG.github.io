@@ -32,8 +32,6 @@ latest_posts:
 
 I am currently an M.S. student in Artificial Intelligence at Seoul National University, advised by Prof. Byoung-Tak Zhang. I received my B.S. in Electronic Engineering from Hanyang University.
 
-My research aims to apply principles from computational neuroscience to machine learning, with the goal of developing models that generalize beyond their training regimes. I am particularly interested in recurrent neural dynamics, attractor mechanisms, and the geometry of memory representations.
+My research aims to understand the computational principles underlying neural systems through the lenses of representation geometry, energy landscapes, and dynamical systems. I am particularly interested in how internal representations emerge and evolve to support memory, reasoning, and adaptive behavior, and in identifying principles shared between biological and artificial neural systems. Ultimately, I aim to translate these insights into the design of new learning architectures and computational mechanisms.
 
-Within this framework, I study how recurrent and associative dynamics give rise to memory, representation, and generalization, with a particular focus on Hopfield-style models. I also investigate how recurrent models can be trained to preserve and update information over long time horizons.
-
-I also apply this dynamical perspective to action generation in interactive environments, including control and robotic manipulation, where internal dynamics directly shape behavior.
+Concretely, I study Hopfield-style associative memories and recurrent networks with attractor dynamics, asking how they store, preserve, and update information over long time horizons. I also bring this dynamical perspective to action generation in interactive settings such as robotic manipulation, where internal dynamics directly shape behavior.
