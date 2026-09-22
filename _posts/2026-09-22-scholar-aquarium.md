@@ -17,9 +17,9 @@ Mostly, though, I built it because I felt something was missing in how researche
 
 ## How it works
 
-The screenshot above is my own aquarium. Every fish is one piece of research content: a **paper** (blue), an **ongoing research** project (coral), or a **post** (violet). The same items appear as cards in the research feed on the right, and selecting a fish or a card opens the same detail, so you can move between the tank and the feed without losing your place.
+The screenshot above is my own aquarium. Every fish is one piece of research content: a **paper** (blue), an **ongoing research** project (coral), or a **post** (violet). The same items appear as cards in the research feed on the right, and selecting a fish or a card opens the same detail, so you can move between the tank and the feed without losing your place. The right pane also has a **Saved** view for the papers, posts, and researchers you have bookmarked, so your own work and the work you are following sit side by side.
 
-Beyond your own tank, **Explore** is a mosaic of researchers and research content that you can search and scroll, and from there you can step into someone else's aquarium and read it the same way you read your own. **Library** keeps the researchers you follow and the papers you save. **Groups** are shared tanks: for a lab, a reading group, a cohort, or simply people who are chasing the same idea, where everyone's fish swim in one place and the conversation can start from the work itself.
+Around your tank there are four more places to go. **Feed** is the shared stream of what your friends and groups are posting. **Explore** is a square mosaic of researchers and papers that you can search and scroll, with three ways in: _For you_, built from your interests and connections; _Global new_, the newest papers in the catalog; and _Trending_, papers on a keyword ranked by citations. From any tile you can step into someone else's aquarium and read it the same way you read your own. **Friends** is where you connect with people, with suggestions drawn from shared groups and shared interests. And **Groups** are shared tanks: for a lab, a reading group, a cohort, or simply people who are chasing the same idea. Everyone's fish swim in one place, each group has its own chat, and the conversation can start from the work itself.
 
 ## Try it
 
