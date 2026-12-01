@@ -1,73 +1,64 @@
+// Research section on the homepage: one row per paper, figure first.
+
 .research-list {
   .research-item {
-    display: flex;
-    gap: 1.5rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--global-divider-color);
-
-    &:last-of-type {
-      border-bottom: 1px solid var(--global-divider-color);
-    }
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: 1.75rem;
+    align-items: start;
+    margin-top: 2.25rem;
   }
 
   .research-item__figure {
-    flex: 0 0 220px;
     margin: 0;
 
     img {
       display: block;
       width: 100%;
       height: auto;
-      background: #fff;
     }
   }
 
-  .research-item__body {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
   .research-item__title {
-    margin: 0 0 0.2rem;
-    font-size: 1.05rem;
+    margin: 0;
+    font-size: 1.1rem;
     font-weight: 500;
     line-height: 1.35;
   }
 
   .research-item__venue {
-    margin: 0 0 0.6rem;
-    font-size: 0.85rem;
+    margin: 0.25rem 0 0.75rem;
+    font-size: 0.875rem;
+    font-style: italic;
     color: var(--global-text-color-light);
   }
 
   .research-item__text {
-    margin: 0 0 0.4rem;
-    font-size: 0.92rem;
-    line-height: 1.55;
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
   }
 
-  .research-item__label {
+  .research-item__runin {
     font-weight: 500;
   }
 
-  .research-item__links {
-    margin: 0.5rem 0 0;
-    font-size: 0.85rem;
-
-    a + a {
-      margin-left: 1rem;
-    }
+  .research-item__link {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
   }
 
-  @media (max-width: 576px) {
+  @media (max-width: 768px) {
     .research-item {
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .research-item__figure {
-      flex-basis: auto;
-      max-width: 360px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
     }
   }
+}
+
+// Paper figures have white backgrounds; keep them on a white plate in dark mode.
+html[data-theme="dark"] .research-list .research-item__figure img {
+  padding: 0.5rem;
+  background: #fff;
+  border-radius: 2px;
 }
