@@ -56,9 +56,9 @@
       {% else %}
         {% assign pub_link = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
       {% endif %}
-      <div class="title"><a href="{{ pub_link }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a></div>
+      <div class="title"><a href="{{ pub_link }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>{% if entry.award %}<span class="title-award">{{ entry.award | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}</div>
     {% else %}
-      <div class="title">{{ entry.title }}</div>
+      <div class="title">{{ entry.title }}{% if entry.award %}<span class="title-award">{{ entry.award | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}</div>
     {% endif %}
     <!-- Author -->
     <div class="author">
@@ -197,11 +197,6 @@
     <div class="periodical">
       {{ entry.note | strip }}
     </div>
-    {% if entry.award %}
-      <div class="periodical award-note">
-        {{ entry.award | markdownify | remove: '<p>' | remove: '</p>' }}
-      </div>
-    {% endif %}
 
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = false %}
