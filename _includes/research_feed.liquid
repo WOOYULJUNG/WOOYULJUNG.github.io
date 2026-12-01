@@ -92,7 +92,7 @@
         <div class="research-story__slides" data-story-track tabindex="0">
           <article class="research-story__slide research-story__slide--cover" data-story-slide>
             <div class="research-story__cover-copy">
-              <span class="research-story__kicker">Research story · 01</span>
+              <span class="research-story__kicker">Overview · 01</span>
               <h3>{{ story.title }}</h3>
               <p>{{ story.hook }}</p>
               {% if story.keywords %}
@@ -107,7 +107,7 @@
               <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}">
               <figcaption>{{ story.cover_note }}</figcaption>
             </figure>
-            <span class="research-story__swipe">Swipe for the idea <span aria-hidden="true">→</span></span>
+            <span class="research-story__swipe">Method <span aria-hidden="true">→</span></span>
           </article>
 
           {% for beat in story.beats %}

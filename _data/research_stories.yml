@@ -1,214 +1,114 @@
-- id: augcot
-  bibkey: kweon2026auccot
-  title: "AUC-CoT: Action-Uncertainty-Conditioned Chain-of-Thought Reasoning for Vision-Language-Action Models"
-  short_title: Think only when action is uncertain
-  status: CoRL UncertainWM
-  year: 2026
-  cover: /assets/img/research_feed/augcot-cover.webp
-  cover_position: 56% 50%
-  cover_alt: AUC-CoT paper figure showing the action-aware uncertainty gating pipeline
-  cover_note: Figure 1 · AUC-CoT overview from the paper
-  hook: Let a robot reason at decision-critical moments, not at every control step.
-  paper_url: https://openreview.net/pdf?id=ea7R0rba6j
-  keywords:
-    - Vision-Language-Action
-    - Uncertainty Gating
-    - Chain-of-Thought
-  beats:
-    - label: Question
-      title: Should a robot think before every action?
-      text: Chain-of-thought can help with ambiguity, but invoking it at every step adds latency and can distract from simple actions.
-      visual: /assets/img/research_feed/augcot-question.webp
-      visual_alt: Paper equations defining action-aware uncertainty from ordered action-token distributions
-      visual_note: Equations 2–3 · Uncertainty grows when probable action tokens imply meaningfully different motions.
-    - label: Idea
-      title: Gate reasoning with action geometry
-      text: AUC-CoT triggers reasoning only when likely action tokens correspond to meaningfully different motions, without extra training.
-      visual: /assets/img/research_feed/augcot-cover.webp
-      visual_alt: AUC-CoT paper figure showing the action-aware uncertainty gating pipeline
-      visual_note: Figure 1 · The gate routes only uncertain control steps through chain-of-thought reasoning.
-    - label: Finding
-      title: More selective, much faster reasoning
-      text: The gate identifies decision-critical moments and cuts inference latency by more than 79% while preserving or improving task success.
-      visual: /assets/img/research_feed/augcot-gating-figure.webp
-      visual_alt: AUC-CoT paper figure comparing action-aware uncertainty and entropy triggers across a robot trajectory
-      visual_note: Figure 3 · Action-aware uncertainty activates reasoning around decision-critical moments.
-
 - id: esn-dynamics
   bibkey: joo2026dynamics
   title: Recurrent Dynamics and State Geometry of Echo State Networks in Robotic Imitation Learning
-  short_title: Useful dynamics live near stability
   status: NeurIPS NeurReps
   year: 2026
   cover: /assets/img/research_feed/esn-dynamics-cover.webp
   cover_position: 56% 50%
   cover_alt: Paper figure relating reservoir state geometry and residual action decoding to the maximum Lyapunov exponent
-  cover_note: Figure 2 · State geometry and action decoding from the paper
-  hook: A fixed recurrent reservoir becomes expressive near the stable side of chaos.
+  cover_note: Figure 2 · Reservoir state geometry and residual action decoding.
+  hook: We relate the recurrent dynamics and state geometry of echo-state-network visuomotor policies to their task success.
   keywords:
     - Echo State Networks
-    - Robotic Imitation
-    - Lyapunov Stability
+    - Lyapunov Exponent
+    - Imitation Learning
   beats:
-    - label: Question
-      title: Can a fixed reservoir control from pixels?
-      text: Echo State Networks avoid backpropagation through time, but their useful operating regime in rich visuomotor manipulation is unclear.
+    - label: Method
+      title: Sweeping the reservoir dynamics
+      text: The policy passes visual features through a fixed random reservoir and trains only a linear readout to predict actions. We vary the reservoir size and spectral radius and estimate the maximum Lyapunov exponent of each configuration.
       visual: /assets/img/research_feed/esn-question.webp
-      visual_alt: Paper equations and architecture description for the fixed recurrent reservoir used in robotic imitation learning
-      visual_note: Equation 1 · A fixed leaky reservoir transforms visual features while only the action readout is trained.
-    - label: Idea
-      title: Read performance through dynamics
-      text: The study sweeps reservoir scale and spectral radius, then measures maximum Lyapunov exponents and the geometry of rollout states.
-      visual: /assets/img/research_feed/esn-dynamics-cover.webp
-      visual_alt: Paper figure relating reservoir state geometry and residual action decoding to the maximum Lyapunov exponent
-      visual_note: Figure 2 · Global and residual state geometry are measured along the stability axis.
-    - label: Finding
-      title: Best near the stability boundary
-      text: High-performing policies cluster near zero Lyapunov exponent, where trajectories remain low-dimensional and action variation stays decodable.
+      visual_alt: Paper equation for the leaky reservoir update and the trained action readout
+      visual_note: Equation 1 · Leaky reservoir update; only the action readout is trained.
+    - label: Result
+      title: Successful reservoirs lie near the stability boundary
+      text: High-performing reservoirs have maximum Lyapunov exponents close to zero. In this regime the state trajectories stay low-dimensional, and action variation across episodes can be decoded linearly from the residual directions.
       visual: /assets/img/research_feed/esn-state-geometry-figure.webp
-      visual_alt: Paper plots of maximum Lyapunov exponents and robotic task success rates across reservoir sizes
-      visual_note: Figure 1 · High-performing reservoirs concentrate near the stable side of the zero-Lyapunov boundary.
+      visual_alt: Paper plots of maximum Lyapunov exponents and task success rates across reservoir sizes
+      visual_note: Figure 1 · Maximum Lyapunov exponent and task success across reservoir sizes.
 
 - id: finite-hopfield
   bibkey: jung2026hopfield
   title: Deep Neural Networks as Finite-step Hopfield Dynamics
-  short_title: A forward pass is energy descent
   status: ICLR NFAM
   year: 2026
   cover: /assets/img/research_feed/finite-hopfield-cover.webp
   cover_position: 50% 44%
-  cover_alt: Paper figure comparing baseline and Jacobian-regularized finite-step energy landscapes and trajectories
-  cover_note: Figure 2 · Finite-step energy geometry from the paper
-  hook: Read network depth as a finite sequence of explicit energy-descent steps.
+  cover_alt: Paper figure comparing energy landscapes and hidden-state trajectories with and without Jacobian regularization
+  cover_note: Figure 2 · Energy landscape and hidden-state trajectories with and without Jacobian regularization.
+  hook: Each layer of a deep network can be written as one gradient step on a Hopfield-style energy, so a forward pass is a finite sequence of energy-descent steps.
   paper_url: https://openreview.net/pdf?id=bH0myuWvhJ
   keywords:
-    - Hopfield Dynamics
+    - Hopfield Networks
     - Energy-Based Models
     - Robustness
   beats:
-    - label: Question
-      title: Are deep layers static maps or dynamics?
-      text: Standard networks are usually described as compositions, leaving their connection to energy-based computation implicit.
+    - label: Method
+      title: A layer as an energy-descent step
+      text: The layer map T(v) = Mᵀσ(Mv) is a gradient step on E(v) = ½‖v‖² − Φ(Mv). In a weight-shared network, whether the energy keeps decreasing along the forward pass depends on the spectral norm of the Jacobian of T.
       visual: /assets/img/research_feed/finite-hopfield-question.webp
-      visual_alt: Paper derivation expressing a neural layer as a finite gradient-descent step on an energy function
-      visual_note: Equations 1–4 · A layer map becomes one explicit step of finite-time energy descent.
-    - label: Idea
-      title: One layer, one descent step
-      text: Each layer update can be written as a Hopfield-style gradient step, so depth becomes finite-time evolution on an energy landscape.
-      visual: /assets/img/research_feed/finite-hopfield-cover.webp
-      visual_alt: Paper figure comparing baseline and Jacobian-regularized finite-step energy landscapes and trajectories
-      visual_note: Figure 2 · Forward depth traces trajectories across the induced energy landscape.
-    - label: Finding
-      title: Control expansion, improve robustness
-      text: A Jacobian quantile penalty encourages consistent energy descent and improves robustness to additive perturbations.
+      visual_alt: Paper derivation writing a layer map as a gradient step on an energy function
+      visual_note: Equations 1–4 · A layer map written as one gradient step on an energy.
+    - label: Result
+      title: Jacobian quantile regularization
+      text: A Jacobian quantile regularizer suppresses rare expansive updates during training. On MNIST it makes energy descent more consistent and improves accuracy under additive noise while keeping clean accuracy.
       visual: /assets/img/research_feed/finite-hopfield-energy-figure.webp
-      visual_alt: Paper plots of energy descent and perturbation growth with and without Jacobian quantile regularization
-      visual_note: Figure 1 · Energy decreases over finite steps while JacQ suppresses local perturbation growth.
+      visual_alt: Paper plots of energy along the forward steps and of perturbation growth with and without Jacobian quantile regularization
+      visual_note: Figure 1 · Energy along the forward steps and growth of small perturbations.
 
 - id: nihr
   bibkey: jung2025noise
   title: Shaping Latent Geometry with Noise-Injected Hopfield Dynamics
-  short_title: Sculpt latent space with dynamics
   status: NeurIPS NeurReps
   year: 2025
   cover: /assets/img/research_feed/nihr-cover.webp
   cover_position: 50% 50%
-  cover_alt: Paper figure showing PCA projections of latent representations over successive Hopfield refinement steps
-  cover_note: Figure 1 · Latent refinement trajectory from the paper
-  hook: Use noisy Hopfield updates to actively shape the geometry of representation space.
+  cover_alt: Paper figure showing PCA projections of latents after increasing numbers of Hopfield refinement iterations
+  cover_note: Figure 1 · Latents after increasing numbers of refinement iterations (PCA).
+  hook: A Hopfield retrieval layer with Gaussian noise in its updates, used to shape the geometry of latent representations.
   paper_url: https://openreview.net/pdf/faf2c8b4e4b3cb2983953129211f6c4c019852cb.pdf
   keywords:
+    - Hopfield Networks
     - Latent Geometry
-    - Hopfield Retrieval
-    - Representation Learning
+    - Robustness
   beats:
-    - label: Question
-      title: Why leave latent geometry to chance?
-      text: Useful structure often emerges incidentally or requires an auxiliary objective that competes with the main task.
+    - label: Method
+      title: Noise-injected Hopfield retrieval
+      text: The NIHR layer refines a latent vector with modern Hopfield updates and adds Gaussian noise at each update. The number of iterations and the inverse temperature move the latent space between discrete attractors and continuous manifolds.
       visual: /assets/img/research_feed/nihr-question.webp
-      visual_alt: Paper equations for noise injection, Hopfield retrieval, and the associated energy function
-      visual_note: Equations 1–2 · Noise-perturbed retrieval explores nearby attractors while descending Hopfield energy.
-    - label: Idea
-      title: Refine representations with noisy retrieval
-      text: NIHR inserts differentiable, noise-injected Hopfield updates between layers and shapes the attractor landscape directly.
-      visual: /assets/img/research_feed/nihr-cover.webp
-      visual_alt: Paper figure showing PCA projections of latent representations over successive Hopfield refinement steps
-      visual_note: Figure 1 · Successive retrieval steps reorganize diffuse latents into structured attractors.
-    - label: Finding
-      title: Cleaner structure, stronger robustness
-      text: The refined latents become more separable and remain more reliable under image corruptions without an auxiliary loss.
+      visual_alt: Paper equations for the noise-injected Hopfield update and the Hopfield energy
+      visual_note: Equations 1–2 · Noise-injected update and the Hopfield energy.
+    - label: Result
+      title: Robustness to input corruption
+      text: In autoencoders and classifiers, NIHR improves reconstruction quality and linear-probe accuracy under Gaussian input corruption.
       visual: /assets/img/research_feed/nihr-latent-refinement-figure.webp
-      visual_alt: Paper plots comparing reconstruction fidelity and linear probing accuracy under Gaussian input corruption
-      visual_note: Figure 4 · NIHR maintains stronger reconstruction and representation quality under corruption.
+      visual_alt: Paper plots of SSIM and linear-probe accuracy under Gaussian input corruption
+      visual_note: Figure 4 · SSIM and linear-probe accuracy under Gaussian input corruption.
 
 - id: modern-hopfield
   bibkey: jung2025latent
   title: Modern Hopfield Networks with Latent-Space Retrieval
-  short_title: Retrieve memories where meaning lives
   status: KSC · Best Paper
   year: 2025
   cover: /assets/img/research_feed/modern-hopfield-cover.webp
   cover_position: 50% 50%
-  cover_alt: Paper presentation figure showing a noisy input encoded for latent Modern Hopfield retrieval and decoded as a clean recall
-  cover_note: Method overview · Noisy input → latent retrieval → recalled pattern
-  hook: Associate corrupted inputs in a compact latent space, then decode the recovered pattern.
+  cover_alt: Presentation figure showing a corrupted input encoded, refined by latent Hopfield retrieval and decoded
+  cover_note: Overview · A corrupted input is encoded, refined by latent Hopfield retrieval and decoded.
+  hook: An autoencoder with modern Hopfield retrieval in its latent space, trained end to end for associative recall from corrupted inputs.
   paper_url: /assets/pdf/KSC2025_LMHN.pdf
   keywords:
     - Associative Memory
-    - Latent Retrieval
-    - Modern Hopfield
+    - Modern Hopfield Networks
+    - Autoencoders
   beats:
-    - label: Question
-      title: Why memorize pixels when meaning is lower-dimensional?
-      text: Modern Hopfield networks scale associative recall, but direct pattern-level retrieval still limits abstraction and efficient memory use.
-      visual: /assets/img/research_feed/modern-hopfield-question.webp
-      visual_alt: Paper equation defining the smooth log-sum-exp energy of a Modern Hopfield Network
-      visual_note: Equation 1 · Modern Hopfield recall minimizes a smooth energy over stored memories.
-    - label: Idea
-      title: Move associative retrieval into latent space
-      text: LMHN jointly trains the encoder, decoder, and memory, then iteratively refines noisy latent codes with attention-based attractor updates.
+    - label: Method
+      title: Hopfield retrieval in the latent space
+      text: Modern Hopfield networks usually store and retrieve patterns in pixel space. LMHN trains the encoder, decoder and memory together and runs the Hopfield update on latent codes.
       visual: /assets/img/research_feed/modern-hopfield-idea.webp
-      visual_alt: Paper equation defining iterative Modern Hopfield retrieval in the learned latent space
-      visual_note: Equation 2 · Latent retrieval dynamics move a corrupted code toward a stored attractor.
-    - label: Finding
-      title: Energy falls as noisy memories become clear
-      text: Repeated latent Hopfield updates turn corrupted digits into recognizable stored patterns while the measured retrieval energy decreases.
+      visual_alt: Paper equation for the modern Hopfield update in the learned latent space
+      visual_note: Equation 2 · Modern Hopfield update in the learned latent space.
+    - label: Result
+      title: Higher recall capacity
+      text: On MNIST and CIFAR-10, LMHN recalls more stored patterns than autoencoders and Hopfield-based baselines. Over the retrieval iterations, corrupted digits converge to stored patterns while the energy decreases.
       visual: /assets/img/research_feed/modern-hopfield-finding.webp
-      visual_alt: Paper presentation result showing decreasing Modern Hopfield energy and noisy digits being recovered over ten retrieval iterations
-      visual_note: Result visualization · Recall sharpens over ten Hopfield iterations as energy descends.
-
-- id: low-rank-recurrent
-  bibkey: jung2025robust
-  title: Robust Generalization in Classification through Low-rank Recurrent Dynamics
-  short_title: Let hidden features settle before classifying
-  status: KSC
-  year: 2025
-  cover: /assets/img/research_feed/low-rank-recurrent-cover.webp
-  cover_position: 50% 44%
-  cover_alt: Paper figure showing a recurrent dynamical module inserted between two residual layers
-  cover_note: Figure 1 · Recurrent refinement between residual layers from the paper
-  hook: Make intermediate features settle onto stable low-dimensional structure before the next layer.
-  paper_url: /assets/pdf/KSC2025_RRR.pdf
-  keywords:
-    - Low-Rank RNNs
-    - Robust Generalization
-    - Latent Dynamics
-  beats:
-    - label: Question
-      title: Can robustness come from dynamics instead of more data?
-      text: Adversarial training and heavy augmentation are costly and task-specific; the alternative is to regularize how hidden features evolve.
-      visual: /assets/img/research_feed/low-rank-recurrent-question.webp
-      visual_alt: Paper equation defining continuous-time evolution of the latent state
-      visual_note: Equation 1 · A latent feature is allowed to evolve continuously before being propagated forward.
-    - label: Idea
-      title: Insert a low-rank recurrent refinement step
-      text: A continuous-time recurrent module between residual blocks constrains intermediate features toward stable, low-dimensional attractor states.
-      visual: /assets/img/research_feed/low-rank-recurrent-cover.webp
-      visual_alt: Paper figure showing a recurrent dynamical module inserted between two residual layers
-      visual_note: Figure 1 · The recurrent module refines one layer's representation before the next receives it.
-    - label: Finding
-      title: Small rank gives the strongest robustness
-      text: On MNIST-C, rank r=1 reaches 74.09 ± 2.01%—2.30 points over baseline—and intermediate insertion layers are strongest overall.
-      visual: /assets/img/research_feed/low-rank-recurrent-finding.webp
-      visual_alt: Paper plots showing MNIST-C accuracy across recurrent-module depth and recurrent rank
-      visual_note: Figure 2 · Six-seed results favor intermediate layers and a low recurrent rank.
+      visual_alt: Presentation result showing the energy decreasing and noisy digits being recovered over ten retrieval iterations
+      visual_note: Energy and recalled digits over ten retrieval iterations.
