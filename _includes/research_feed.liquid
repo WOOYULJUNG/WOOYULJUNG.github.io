@@ -10,77 +10,44 @@
 
   <div class="research-feed__grid">
     {% for story in site.data.research_stories %}
-      <button class="research-card" type="button" data-story-open="{{ story.id }}" aria-label="Show method and result: {{ story.title | escape }}">
-        <span class="research-card__media">
-          <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">
-        </span>
-        <span class="research-card__title">{{ story.title }}</span>
-        <span class="research-card__venue">{{ story.venue }}</span>
-        <span class="research-card__hook">{{ story.hook }}</span>
-        <span class="research-card__more">Show method and result</span>
-      </button>
+      <article class="research-post" aria-label="{{ story.title | escape }}" data-carousel>
+        <div class="research-post__track" data-carousel-track tabindex="0">
+          <section class="research-post__slide research-post__slide--cover" data-carousel-slide>
+            <figure class="research-post__figure">
+              <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">
+            </figure>
+            <h3 class="research-post__title">{{ story.title }}</h3>
+            <p class="research-post__venue">{{ story.venue }}</p>
+            <p class="research-post__text">{{ story.hook }}</p>
+          </section>
+
+          {% for beat in story.beats %}
+            <section class="research-post__slide{% unless beat.visual %} research-post__slide--text{% endunless %}" data-carousel-slide>
+              <p class="research-post__label">{{ beat.label }}</p>
+              <h4 class="research-post__heading">{{ beat.title }}</h4>
+              <p class="research-post__text">{{ beat.text }}</p>
+              {% if beat.visual %}
+                <figure class="research-post__figure">
+                  <img src="{{ beat.visual | relative_url }}" alt="{{ beat.visual_alt }}" loading="lazy">
+                </figure>
+              {% endif %}
+              {% if forloop.last and story.paper_url %}
+                <a class="research-post__link" href="{{ story.paper_url | relative_url }}" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
+              {% endif %}
+            </section>
+          {% endfor %}
+        </div>
+
+        <button class="research-post__arrow research-post__arrow--prev" type="button" data-carousel-prev aria-label="Previous slide">‹</button>
+        <button class="research-post__arrow research-post__arrow--next" type="button" data-carousel-next aria-label="Next slide">›</button>
+
+        <div class="research-post__dots" aria-hidden="true">
+          <span class="is-active"></span>
+          {% for beat in story.beats %}<span></span>{% endfor %}
+        </div>
+      </article>
     {% endfor %}
   </div>
 </section>
-
-{% for story in site.data.research_stories %}
-  <div class="research-story" data-story-modal="{{ story.id }}" hidden>
-    <button class="research-story__backdrop" type="button" data-story-close aria-label="Close" tabindex="-1"></button>
-    <section class="research-story__dialog" role="dialog" aria-modal="true" aria-labelledby="research-story-title-{{ story.id }}" tabindex="-1">
-      <header class="research-story__header">
-        <div>
-          <strong id="research-story-title-{{ story.id }}">{{ story.title }}</strong>
-          <span>{{ story.venue }}</span>
-        </div>
-        <button class="research-story__close" type="button" data-story-close aria-label="Close">
-          <span aria-hidden="true">×</span>
-        </button>
-      </header>
-
-      <div class="research-story__slides" data-story-track tabindex="0">
-        <article class="research-story__slide" data-story-slide>
-          <div class="research-story__copy">
-            <span class="research-story__label">Overview</span>
-            <p>{{ story.hook }}</p>
-          </div>
-          <figure class="research-story__figure">
-            <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}">
-            <figcaption>{{ story.cover_note }}</figcaption>
-          </figure>
-        </article>
-
-        {% for beat in story.beats %}
-          <article class="research-story__slide" data-story-slide>
-            <div class="research-story__copy">
-              <span class="research-story__label">{{ beat.label }}</span>
-              <h3>{{ beat.title }}</h3>
-              <p>{{ beat.text }}</p>
-            </div>
-            <figure class="research-story__figure">
-              <img src="{{ beat.visual | relative_url }}" alt="{{ beat.visual_alt }}" loading="lazy">
-              <figcaption>{{ beat.visual_note }}</figcaption>
-            </figure>
-          </article>
-        {% endfor %}
-      </div>
-
-      <footer class="research-story__footer">
-        <div class="research-story__nav">
-          <button type="button" data-story-prev aria-label="Previous">‹</button>
-          <div class="research-story__dots" role="group" aria-label="Slides">
-            <button class="is-active" type="button" data-story-dot="0" aria-label="Overview"></button>
-            {% for beat in story.beats %}
-              <button type="button" data-story-dot="{{ forloop.index }}" aria-label="{{ beat.label }}"></button>
-            {% endfor %}
-          </div>
-          <button type="button" data-story-next aria-label="Next">›</button>
-        </div>
-        {% if story.paper_url %}
-          <a href="{{ story.paper_url | relative_url }}" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
-        {% endif %}
-      </footer>
-    </section>
-  </div>
-{% endfor %}
 
 <script src="{{ '/assets/js/research-feed.js' | relative_url }}" defer></script>

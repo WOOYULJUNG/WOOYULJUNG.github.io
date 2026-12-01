@@ -17,9 +17,6 @@
     - label: Method
       title: Sweeping the reservoir dynamics
       text: The policy passes visual features through a fixed random reservoir and trains only a linear readout to predict actions. We vary the reservoir size and spectral radius and estimate the maximum Lyapunov exponent of each configuration.
-      visual: /assets/img/research_feed/esn-question.webp
-      visual_alt: Paper equation for the leaky reservoir update and the trained action readout
-      visual_note: Equation 1 · Leaky reservoir update; only the action readout is trained.
     - label: Result
       title: Successful reservoirs lie near the stability boundary
       text: High-performing reservoirs have maximum Lyapunov exponents close to zero. In this regime the state trajectories stay low-dimensional, and action variation across episodes can be decoded linearly from the residual directions.
@@ -47,9 +44,6 @@
     - label: Method
       title: A layer as an energy-descent step
       text: The layer map T(v) = Mᵀσ(Mv) is a gradient step on E(v) = ½‖v‖² − Φ(Mv). In a weight-shared network, whether the energy keeps decreasing along the forward pass depends on the spectral norm of the Jacobian of T.
-      visual: /assets/img/research_feed/finite-hopfield-question.webp
-      visual_alt: Paper derivation writing a layer map as a gradient step on an energy function
-      visual_note: Equations 1–4 · A layer map written as one gradient step on an energy.
     - label: Result
       title: Jacobian quantile regularization
       text: A Jacobian quantile regularizer suppresses rare expansive updates during training. On MNIST it makes energy descent more consistent and improves accuracy under additive noise while keeping clean accuracy.
@@ -77,9 +71,6 @@
     - label: Method
       title: Noise-injected Hopfield retrieval
       text: The NIHR layer refines a latent vector with modern Hopfield updates and adds Gaussian noise at each update. The number of iterations and the inverse temperature move the latent space between discrete attractors and continuous manifolds.
-      visual: /assets/img/research_feed/nihr-question.webp
-      visual_alt: Paper equations for the noise-injected Hopfield update and the Hopfield energy
-      visual_note: Equations 1–2 · Noise-injected update and the Hopfield energy.
     - label: Result
       title: Robustness to input corruption
       text: In autoencoders and classifiers, NIHR improves reconstruction quality and linear-probe accuracy under Gaussian input corruption.
@@ -107,9 +98,6 @@
     - label: Method
       title: Hopfield retrieval in the latent space
       text: Modern Hopfield networks usually store and retrieve patterns in pixel space. LMHN trains the encoder, decoder and memory together and runs the Hopfield update on latent codes.
-      visual: /assets/img/research_feed/modern-hopfield-idea.webp
-      visual_alt: Paper equation for the modern Hopfield update in the learned latent space
-      visual_note: Equation 2 · Modern Hopfield update in the learned latent space.
     - label: Result
       title: Higher recall capacity
       text: On MNIST and CIFAR-10, LMHN recalls more stored patterns than autoencoders and Hopfield-based baselines. Over the retrieval iterations, corrupted digits converge to stored patterns while the energy decreases.
