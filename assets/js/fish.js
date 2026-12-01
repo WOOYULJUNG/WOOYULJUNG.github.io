@@ -61,13 +61,14 @@
     const navbar = document.querySelector("#navbar");
     const leftEdge = content ? content.getBoundingClientRect().left : 0;
     const navBottom = navbar ? navbar.getBoundingClientRect().bottom : 56;
-    const groupWidth = 140; // fish plus bubble
+    const groupWidth = 160; // fish tail to bubble edge
     if (leftEdge >= groupWidth + 20) {
-      f.x = (leftEdge - groupWidth) / 2 + 22;
+      // bubble ends about 20px before the content column
+      f.x = Math.max(32, leftEdge - 147);
       f.y = f.baseY = Math.max(150, H * 0.3);
       f.dir = 1;
     } else {
-      f.x = W - 40;
+      f.x = W - 70;
       f.y = f.baseY = navBottom + 60;
       f.dir = -1;
     }
