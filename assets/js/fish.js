@@ -1,7 +1,7 @@
 // A few simple fish that swim behind the page content.
 // The layer is fixed to the viewport, so it stays in place while scrolling.
-// On the homepage, one fish carries a "Welcome" bubble once per visit and
-// the bubble pops after a few seconds.
+// On the homepage, one fish carries a "Welcome" bubble that pops after a few
+// seconds.
 (() => {
   if (window.__fishInitialized) return;
   window.__fishInitialized = true;
@@ -48,19 +48,12 @@
   });
   fish.forEach((f) => (f.baseY = f.y));
 
-  // Welcome bubble: homepage only, once per browser session.
+  // Welcome bubble: on every load of the homepage.
   const HOLD_MS = 6000;
   const POP_MS = 320;
   let welcome = null;
   const isHome = !!document.querySelector(".about-page");
-  let seen = false;
-  try {
-    seen = window.sessionStorage.getItem("fishWelcomeSeen") === "1";
-    window.sessionStorage.setItem("fishWelcomeSeen", "1");
-  } catch (e) {
-    seen = false;
-  }
-  if (isHome && !seen) {
+  if (isHome) {
     const f = fish[0];
     f.x = Math.max(36, W * 0.035);
     f.y = f.baseY = Math.max(150, H * 0.3);
