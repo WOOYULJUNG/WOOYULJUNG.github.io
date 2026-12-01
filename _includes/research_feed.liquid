@@ -10,8 +10,9 @@
 
   <div class="research-feed__grid">
     {% for story in site.data.research_stories %}
-      <article class="research-post" aria-label="{{ story.title | escape }}" data-carousel>
-        <div class="research-post__track" data-carousel-track tabindex="0">
+      <article class="research-post" aria-label="{{ story.title | escape }}" data-carousel style="view-transition-name: post-{{ story.id }}">
+        <button class="research-post__close" type="button" data-carousel-close aria-label="Shrink card">×</button>
+        <div class="research-post__track" data-carousel-track tabindex="0" aria-label="Click or press Enter to enlarge">
           <section class="research-post__slide research-post__slide--cover" data-carousel-slide>
             <figure class="research-post__figure">
               <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">

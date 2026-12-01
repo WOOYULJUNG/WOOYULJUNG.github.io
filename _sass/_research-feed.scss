@@ -23,7 +23,8 @@
 
 .research-feed__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 17.5rem));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
   gap: 1rem;
 }
 
@@ -34,6 +35,35 @@
   border: 1px solid var(--global-divider-color);
   border-radius: 6px;
   background: var(--global-bg-color);
+  cursor: zoom-in;
+}
+
+.research-post.is-expanded {
+  grid-column: span 2;
+  grid-row: span 2;
+  cursor: auto;
+}
+
+.research-post__close {
+  position: absolute;
+  z-index: 2;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 50%;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.research-post.is-expanded .research-post__close {
+  display: block;
 }
 
 .research-post__track {
@@ -205,15 +235,63 @@
   background: var(--global-text-color-light);
 }
 
+/* Enlarged card: same slides, larger type. */
+.research-post.is-expanded .research-post__slide {
+  padding: 1.5rem 1.5rem 2.2rem;
+}
+
+.research-post.is-expanded .research-post__title {
+  font-size: 1.2rem;
+}
+
+.research-post.is-expanded .research-post__venue,
+.research-post.is-expanded .research-post__label {
+  font-size: 0.9rem;
+}
+
+.research-post.is-expanded .research-post__heading {
+  font-size: 1.15rem;
+}
+
+.research-post.is-expanded .research-post__text,
+.research-post.is-expanded .research-post__slide--text .research-post__text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.research-post.is-expanded .research-post__equation {
+  font-size: 1rem;
+}
+
+.research-post.is-expanded .research-post__link {
+  font-size: 0.9rem;
+}
+
+::view-transition-group(*) {
+  animation-duration: 260ms;
+}
+
 @media (hover: none) {
   .research-post__arrow {
     display: none;
   }
 }
 
+@media (max-width: 768px) {
+  .research-feed__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 576px) {
   .research-feed__grid {
-    grid-template-columns: minmax(0, 20rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .research-post.is-expanded {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: 3 / 4;
   }
 }
 

@@ -7,8 +7,8 @@ subtitle: >
 
 profile:
   align: right
-  image: wooyul-profile-picture2.jpg
-  image_circular: false
+  image: wooyul-profile-circle.jpg
+  image_circular: true
   more_info: >
     <p>Seoul National University</p>
     <p>Seoul, South Korea</p>

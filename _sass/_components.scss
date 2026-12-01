@@ -94,11 +94,46 @@ ul.task-list input[type="checkbox"] {
 
 @media (min-width: 576px) {
   .profile {
-    width: 30%;
+    width: 11rem;
+    max-width: 40%;
+    margin-top: 0.3rem;
+    text-align: center;
+
+    img {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    figure {
+      margin-bottom: 0.5rem;
+    }
+
+    .more-info {
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.5;
+
+      p {
+        display: block;
+      }
+    }
 
     .address {
       p {
         display: block;
+      }
+    }
+
+    @media (max-width: 576px) {
+      float: none !important;
+      width: 100%;
+      max-width: none;
+      margin: 0 0 1.25rem;
+
+      figure {
+        width: 9rem;
+        margin: 0 auto 0.5rem;
       }
     }
   }
