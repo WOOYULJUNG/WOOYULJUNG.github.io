@@ -55,10 +55,24 @@
   const isHome = !!document.querySelector(".about-page");
   if (isHome) {
     const f = fish[0];
-    f.x = Math.max(36, W * 0.035);
-    f.y = f.baseY = Math.max(150, H * 0.3);
-    f.dir = 1;
-    f.facing = 1;
+    // Start in the empty space left of the content column. Without such a
+    // margin, start right of the page title, just below the navbar, facing left.
+    const content = document.querySelector(".post") || document.querySelector(".container");
+    const navbar = document.querySelector("#navbar");
+    const leftEdge = content ? content.getBoundingClientRect().left : 0;
+    const navBottom = navbar ? navbar.getBoundingClientRect().bottom : 56;
+    const groupWidth = 140; // fish plus bubble
+    if (leftEdge >= groupWidth + 20) {
+      f.x = (leftEdge - groupWidth) / 2 + 22;
+      f.y = f.baseY = Math.max(150, H * 0.3);
+      f.dir = 1;
+    } else {
+      f.x = W - 40;
+      f.y = f.baseY = navBottom + 60;
+      f.dir = -1;
+    }
+    f.facing = f.dir;
+    f.bob = 4;
     f.size = 30;
     f.color = palette[0];
     welcome = { fish: f, start: performance.now(), popAt: null, particles: [] };
