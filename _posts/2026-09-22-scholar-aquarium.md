@@ -5,6 +5,7 @@ date: 2026-09-22 00:00:00+0900
 description: A small site I made where papers become fish.
 tags: scholar-aquarium side-project
 categories: projects
+published: false
 ---
 
 I made a small website called [Scholar Aquarium](https://scholaraquarium.com). Your papers become fish, and your profile becomes an aquarium.
