@@ -1,16 +1,14 @@
 ---
 ---
 
-@inproceedings{kweon2026auccot,
-  title     = {{AUC-CoT}: Action-Uncertainty-Conditioned Chain-of-Thought Reasoning for Vision-Language-Action Models},
-  author    = {Kweon*, Sehee and Jung*, Wooyul and Kim*, Geunhee and Kang, Donghwa and Mun, Jiwon and Pesaranghader, Ali and Olson, Alexander W. and Park, Frank C. and Zhang, Byoung-Tak},
-  booktitle = {CoRL Workshop on Modeling Uncertainty in Robotic World Models (UncertainWM)},
+@inproceedings{jung2026equilibrium,
+  title     = {Equilibrium-Point Control for Visuomotor Imitation Learning},
+  author    = {Jung, Wooyul and Joo, Youngseok and Lee, Minsu and Zhang, Byoung-Tak},
+  booktitle = {Korea Software Congress (KSC)},
   year      = {2026},
-  abbr      = {CoRL UncertainWM},
-  abstract  = {We propose a training-free framework for token-based vision-language-action models that invokes chain-of-thought reasoning only when an action-uncertainty metric, which accounts for distances between action bins, exceeds a threshold; on LIBERO it preserves or improves task success while cutting inference latency by more than 79\%.},
-  pdf       = {https://openreview.net/pdf?id=ea7R0rba6j},
-  preview   = {augcot-cover.webp},
-  selected  = {true}
+  month     = {Dec},
+  abbr      = {KSC},
+  abstract  = {We propose a compact visuomotor policy that predicts equilibrium points from images and a sinusoidal clock and converts them into continuous joint targets through fixed first-order dynamics, keeping commands continuous across action-chunk boundaries.}
 }
 
 @inproceedings{joo2026dynamics,
@@ -18,9 +16,23 @@
   author    = {Joo, Youngseok and Jung, Wooyul and Choi, Suhyung and Lee, Minsu and Zhang, Byoung-Tak},
   booktitle = {NeurIPS Workshop on Symmetry and Geometry in Neural Representations (NeurReps), Extended Abstract Track},
   year      = {2026},
+  month     = {Dec},
   abbr      = {NeurIPS NeurReps},
   abstract  = {We study an echo-state-network visuomotor policy and find that high-performing reservoirs operate near a stability boundary, where low-dimensional state geometry preserves trial-specific action information.},
   preview   = {esn-dynamics-cover.webp},
+  selected  = {true}
+}
+
+@inproceedings{kweon2026auccot,
+  title     = {{AUC-CoT}: Action-Uncertainty-Conditioned Chain-of-Thought Reasoning for Vision-Language-Action Models},
+  author    = {Kweon*, Sehee and Jung*, Wooyul and Kim*, Geunhee and Kang, Donghwa and Mun, Jiwon and Pesaranghader, Ali and Olson, Alexander W. and Park, Frank C. and Zhang, Byoung-Tak},
+  booktitle = {CoRL Workshop on Modeling Uncertainty in Robotic World Models (UncertainWM)},
+  year      = {2026},
+  month     = {Nov},
+  abbr      = {CoRL UncertainWM},
+  abstract  = {We propose a training-free framework for token-based vision-language-action models that invokes chain-of-thought reasoning only when an action-uncertainty metric, which accounts for distances between action bins, exceeds a threshold; on LIBERO it preserves or improves task success while cutting inference latency by more than 79\%.},
+  pdf       = {https://openreview.net/pdf?id=ea7R0rba6j},
+  preview   = {augcot-cover.webp},
   selected  = {true}
 }
 
@@ -29,18 +41,10 @@
   author    = {Joo, Youngseok and Jung, Wooyul and Choi, Suhyung and Lee, Minsu and Zhang, Byoung-Tak},
   booktitle = {RSS Workshop on Neuromorphic Robotic Systems (NeuRoSys)},
   year      = {2026},
+  month     = {Jul},
   abbr      = {RSS NeuRoSys},
   abstract  = {We relate the maximum Lyapunov exponent and reservoir state geometry of an echo-state-network visuomotor policy to its performance, and instantiate the same policy with spiking neurons for energy-efficient neuromorphic robotic systems.},
   pdf       = {https://openreview.net/pdf?id=X9k7KW153X}
-}
-
-@inproceedings{jung2026equilibrium,
-  title     = {Equilibrium-Point Control for Visuomotor Imitation Learning},
-  author    = {Jung, Wooyul and Joo, Youngseok and Lee, Minsu and Zhang, Byoung-Tak},
-  booktitle = {Korea Software Congress (KSC)},
-  year      = {2026},
-  abbr      = {KSC},
-  abstract  = {We propose a compact visuomotor policy that predicts equilibrium points from images and a sinusoidal clock and converts them into continuous joint targets through fixed first-order dynamics, keeping commands continuous across action-chunk boundaries.}
 }
 
 @inproceedings{jung2026hopfield,
@@ -48,6 +52,7 @@
   author    = {Jung, Wooyul and Bang, Hochan and Yoo, Hee Bin and Zhang, Byoung-Tak},
   booktitle = {ICLR Workshop on New Frontiers in Associative Memories (NFAM)},
   year      = {2026},
+  month     = {Apr},
   abbr      = {ICLR NFAM},
   abstract  = {We establish a formal connection between the forward pass of deep neural networks and finite-step retrieval dynamics in modern Hopfield networks, providing a unified energy-based view of deep representation learning.},
   pdf       = {https://openreview.net/pdf?id=bH0myuWvhJ},
@@ -61,22 +66,10 @@
   author    = {Joo, Youngseok and Choi, Suhyung and Jung, Wooyul and Zhang, Byoung-Tak},
   booktitle = {AAAI Workshop on NeuroAI},
   year      = {2026},
+  month     = {Jan},
   abbr      = {AAAI NeuroAI},
   abstract  = {We propose using echo state networks (ESNs) as efficient recurrent modules for imitation learning in robotic manipulation, demonstrating that reservoir computing dynamics can match or exceed trained RNNs with a fraction of the parameters.},
   pdf       = {https://openreview.net/pdf?id=DV369yuzdK},
-  selected  = {true}
-}
-
-@inproceedings{jung2025noise,
-  title     = {Shaping Latent Geometry with Noise-Injected Hopfield Dynamics},
-  author    = {Jung, Wooyul and Joo, Youngseok and Yu, Dohyun and Choi, Suhyung and Zhang, Byoung-Tak},
-  booktitle = {NeurIPS Workshop on Symmetry and Geometry in Neural Representations (NeurReps)},
-  year      = {2025},
-  abbr      = {NeurIPS NeurReps},
-  abstract  = {We show that injecting structured noise into Hopfield retrieval dynamics systematically reshapes the geometry of learned representations, inducing disentanglement and symmetry-aligned latent structure aligned with downstream task requirements.},
-  pdf       = {https://openreview.net/pdf/faf2c8b4e4b3cb2983953129211f6c4c019852cb.pdf},
-  poster    = {NeurIPS2025_poster.pdf},
-  preview   = {nihr-cover.webp},
   selected  = {true}
 }
 
@@ -85,6 +78,7 @@
   author    = {Jung, Wooyul and Joo, Youngseok and Yu, Dohyun and Zhang, Byoung-Tak},
   booktitle = {Korea Software Congress (KSC)},
   year      = {2025},
+  month     = {Dec},
   abbr      = {KSC},
   award     = {Best Paper Award (Top 1\%)},
   abstract  = {We integrate modern Hopfield dynamics into an autoencoder's latent space and jointly train the encoder, decoder, and memory, improving associative recall capacity and retrieval under corrupted inputs.},
@@ -99,6 +93,7 @@
   author    = {Jung*, Wooyul and Bang*, Hochan and Zhang, Byoung-Tak},
   booktitle = {Korea Software Congress (KSC)},
   year      = {2025},
+  month     = {Dec},
   abbr      = {KSC},
   abstract  = {We demonstrate that constraining recurrent weight matrices to low-rank structure induces regularized attractor landscapes that improve out-of-distribution generalization in classification tasks.},
   pdf       = {KSC2025_RRR.pdf},
@@ -111,7 +106,22 @@
   author    = {Yu, Dohyun and Jung, Wooyul and Zhang, Byoung-Tak},
   booktitle = {Korea Software Congress (KSC)},
   year      = {2025},
+  month     = {Dec},
   abbr      = {KSC}
+}
+
+@inproceedings{jung2025noise,
+  title     = {Shaping Latent Geometry with Noise-Injected Hopfield Dynamics},
+  author    = {Jung, Wooyul and Joo, Youngseok and Yu, Dohyun and Choi, Suhyung and Zhang, Byoung-Tak},
+  booktitle = {NeurIPS Workshop on Symmetry and Geometry in Neural Representations (NeurReps)},
+  year      = {2025},
+  month     = {Dec},
+  abbr      = {NeurIPS NeurReps},
+  abstract  = {We show that injecting structured noise into Hopfield retrieval dynamics systematically reshapes the geometry of learned representations, inducing disentanglement and symmetry-aligned latent structure aligned with downstream task requirements.},
+  pdf       = {https://openreview.net/pdf/faf2c8b4e4b3cb2983953129211f6c4c019852cb.pdf},
+  poster    = {NeurIPS2025_poster.pdf},
+  preview   = {nihr-cover.webp},
+  selected  = {true}
 }
 
 @inproceedings{kim2023hierarchical,
@@ -119,6 +129,7 @@
   author    = {Kim, J. and Lee, H. and Yu, S. and Hwang, U. and Jung, Wooyul and Yoon, K.},
   booktitle = {NeurIPS Workshop on Temporal Graph Learning (TGL)},
   year      = {2023},
+  month     = {Dec},
   abbr      = {NeurIPS TGL},
   abstract  = {We propose a hierarchical graph learning framework that jointly infers multi-scale relational structure from multivariate time series for improved forecasting performance.},
   pdf       = {https://arxiv.org/pdf/2311.12630}
