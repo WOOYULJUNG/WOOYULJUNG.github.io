@@ -1,0 +1,26 @@
+<section class="about-section research-list">
+  <h2>
+    <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Research</a>
+  </h2>
+  {% for story in site.data.research_stories %}
+    <article class="research-item" id="research-{{ story.id }}">
+      <figure class="research-item__figure">
+        <img src="{{ story.cover | relative_url }}" alt="{{ story.cover_alt }}" loading="lazy">
+      </figure>
+      <div class="research-item__body">
+        <h3 class="research-item__title">{{ story.title }}</h3>
+        <p class="research-item__venue">{{ story.venue }}</p>
+        <p class="research-item__text">{{ story.hook }}</p>
+        {% for beat in story.beats %}
+          <p class="research-item__text"><span class="research-item__label">{{ beat.label }}.</span> {{ beat.text }}</p>
+        {% endfor %}
+        <p class="research-item__links">
+          {% if story.paper_url %}
+            <a href="{{ story.paper_url | relative_url }}" target="_blank" rel="noopener noreferrer">Paper</a>
+          {% endif %}
+          <a href="{{ '/publications/#' | append: story.bibkey | relative_url }}">Details</a>
+        </p>
+      </div>
+    </article>
+  {% endfor %}
+</section>
