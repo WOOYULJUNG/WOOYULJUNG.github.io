@@ -26,6 +26,12 @@
               <p class="research-post__label">{{ beat.label }}</p>
               <h4 class="research-post__heading">{{ beat.title }}</h4>
               <p class="research-post__text">{{ beat.text }}</p>
+              {% if beat.equation %}
+                <div class="research-post__equation">{{ beat.equation }}</div>
+              {% endif %}
+              {% if beat.text_after %}
+                <p class="research-post__text">{{ beat.text_after }}</p>
+              {% endif %}
               {% if beat.visual %}
                 <figure class="research-post__figure">
                   <img src="{{ beat.visual | relative_url }}" alt="{{ beat.visual_alt }}" loading="lazy">

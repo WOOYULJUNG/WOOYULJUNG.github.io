@@ -16,10 +16,12 @@
   beats:
     - label: Method
       title: Sweeping the reservoir dynamics
-      text: The policy passes visual features through a fixed random reservoir and trains only a linear readout to predict actions. We vary the reservoir size and spectral radius and estimate the maximum Lyapunov exponent of each configuration.
+      text: 'A fixed random reservoir integrates the visual features $u_t$, and only the linear readout $\hat y_t = W_{\mathrm{out}} x_t + b_{\mathrm{out}}$ is trained.'
+      equation: '$$\begin{aligned} x_{t+1} &= (1-\alpha)\,x_t \\ &\quad + \alpha f(W_{\mathrm{in}} u_t + W x_t + b) \end{aligned}$$'
+      text_after: 'We sweep the reservoir size and the spectral radius $\rho$ of $W$, and estimate the maximum Lyapunov exponent $\lambda_{\max}$ of each configuration.'
     - label: Result
       title: Successful reservoirs lie near the stability boundary
-      text: High-performing reservoirs have maximum Lyapunov exponents close to zero. In this regime the state trajectories stay low-dimensional, and action variation across episodes can be decoded linearly from the residual directions.
+      text: 'The most successful reservoirs lie on the stable side of $\lambda_{\max} = 0$. There the state trajectories stay low-dimensional, and action variation across episodes can be decoded linearly from the residual directions.'
       visual: /assets/img/research_feed/esn-state-geometry-figure.webp
       visual_alt: Paper plots of maximum Lyapunov exponents and task success rates across reservoir sizes
       visual_note: Figure 1 · Maximum Lyapunov exponent and task success across reservoir sizes.
@@ -43,7 +45,9 @@
   beats:
     - label: Method
       title: A layer as an energy-descent step
-      text: The layer map T(v) = Mᵀσ(Mv) is a gradient step on E(v) = ½‖v‖² − Φ(Mv). In a weight-shared network, whether the energy keeps decreasing along the forward pass depends on the spectral norm of the Jacobian of T.
+      text: 'A weight-tied layer $T(v) = M^\top \sigma(Mv)$ with $\sigma = \nabla \Phi$ is one gradient step on a Hopfield-style energy:'
+      equation: '$$\begin{aligned} T(v) &= v - \nabla E(v), \\ E(v) &= \tfrac{1}{2}\lVert v \rVert^2 - \Phi(Mv) \end{aligned}$$'
+      text_after: 'Whether $E$ keeps decreasing along the forward pass depends on the spectral norm of the Jacobian $\partial T / \partial v$.'
     - label: Result
       title: Jacobian quantile regularization
       text: A Jacobian quantile regularizer suppresses rare expansive updates during training. On MNIST it makes energy descent more consistent and improves accuracy under additive noise while keeping clean accuracy.
@@ -70,7 +74,9 @@
   beats:
     - label: Method
       title: Noise-injected Hopfield retrieval
-      text: The NIHR layer refines a latent vector with modern Hopfield updates and adds Gaussian noise at each update. The number of iterations and the inverse temperature move the latent space between discrete attractors and continuous manifolds.
+      text: 'The NIHR layer adds Gaussian noise $\xi_t \sim \mathcal{N}(0, \sigma^2 I)$ to the latent, normalizes it to $\hat z_t$, and retrieves from a memory matrix $C$:'
+      equation: '$$z_{t+1} = C \,\mathrm{softmax}\big(\beta\, C^\top \hat z_t\big)$$'
+      text_after: 'The number of updates and the inverse temperature $\beta$ move the latent space between discrete attractors and continuous manifolds.'
     - label: Result
       title: Robustness to input corruption
       text: In autoencoders and classifiers, NIHR improves reconstruction quality and linear-probe accuracy under Gaussian input corruption.
@@ -97,7 +103,9 @@
   beats:
     - label: Method
       title: Hopfield retrieval in the latent space
-      text: Modern Hopfield networks usually store and retrieve patterns in pixel space. LMHN trains the encoder, decoder and memory together and runs the Hopfield update on latent codes.
+      text: 'The encoder output $z_0$ is refined by modern Hopfield updates over learned memories $m_1, \dots, m_P$, with weights $\alpha_i(z_t) \propto e^{\beta z_t^\top m_i}$:'
+      equation: '$$z_{t+1} = \sum_{i=1}^{P} \alpha_i(z_t)\, m_i + \xi_t$$'
+      text_after: 'The decoder reconstructs the image from the final state, and the encoder, decoder and memories are trained together.'
     - label: Result
       title: Higher recall capacity
       text: On MNIST and CIFAR-10, LMHN recalls more stored patterns than autoencoders and Hopfield-based baselines. Over the retrieval iterations, corrupted digits converge to stored patterns while the energy decreases.

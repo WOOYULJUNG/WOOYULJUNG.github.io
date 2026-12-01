@@ -133,6 +133,16 @@
   margin-top: 0;
 }
 
+.research-post__equation {
+  margin: 0.45rem 0 0.1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+}
+
+.research-post__equation mjx-container[display="true"] {
+  margin: 0.25em 0 !important;
+}
+
 .research-post__link {
   margin-top: 0.4rem;
   font-size: 0.75rem;
