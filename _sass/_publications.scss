@@ -247,3 +247,13 @@
 .citation-number {
   color: var(--global-theme-color);
 }
+
+// Titles link to the paper when a PDF exists.
+.publications .title a {
+  color: inherit;
+}
+
+.publications .title a:hover {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
