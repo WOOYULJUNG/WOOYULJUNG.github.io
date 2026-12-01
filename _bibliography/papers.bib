@@ -1,37 +1,47 @@
 ---
 ---
 
-@article{jung2026augcot,
-  title     = {{AugCoT}: Action-Aware Uncertainty Gating for Efficient Chain-of-Thought Reasoning in Vision-Language-Action Models},
-  author    = {Jung, Wooyul and others},
-  journal   = {Under Review},
+@inproceedings{kweon2026auccot,
+  title     = {{AUC-CoT}: Action-Uncertainty-Conditioned Chain-of-Thought Reasoning for Vision-Language-Action Models},
+  author    = {Kweon, Sehee and Jung, Wooyul and Kim, Geunhee and Kang, Donghwa and Mun, Jiwon and Pesaranghader, Ali and Olson, Alexander W. and Park, Frank C. and Zhang, Byoung-Tak},
+  booktitle = {CoRL Workshop on Modeling Uncertainty in Robotic World Models (UncertainWM)},
   year      = {2026},
-  abbr      = {Under Review},
-  abstract  = {We introduce a training-free uncertainty gate that invokes chain-of-thought reasoning only at decision-critical moments in vision-language-action control, improving the success--efficiency trade-off while reducing unnecessary reasoning and inference latency.},
+  abbr      = {CoRL UncertainWM},
+  note      = {* Equal contribution},
+  abstract  = {We propose a training-free framework for token-based vision-language-action models that invokes chain-of-thought reasoning only when an action-uncertainty metric, which accounts for distances between action bins, exceeds a threshold; on LIBERO it preserves or improves task success while cutting inference latency by more than 79\%.},
+  pdf       = {https://openreview.net/pdf?id=ea7R0rba6j},
   preview   = {augcot-cover.webp},
   selected  = {true}
 }
 
-@article{jung2026continuous,
-  title     = {Learning Continuous Attractor Subspaces for Recurrent Memory},
-  author    = {Jung, Wooyul and others},
-  journal   = {Under Review},
-  year      = {2026},
-  abbr      = {Under Review},
-  abstract  = {We introduce Retention Plasticity, which organizes recurrent timescales to form a continuous attractor subspace that preserves analog states across delays while irrelevant state components decay.},
-  preview   = {rp-lru-cover.webp},
-  selected  = {true}
-}
-
-@article{jung2026dynamics,
+@inproceedings{joo2026dynamics,
   title     = {Recurrent Dynamics and State Geometry of Echo State Networks in Robotic Imitation Learning},
-  author    = {Jung, Wooyul and others},
-  journal   = {Under Review},
+  author    = {Joo, Youngseok and Jung, Wooyul and Choi, Suhyung and Lee, Minsu and Zhang, Byoung-Tak},
+  booktitle = {NeurIPS Workshop on Symmetry and Geometry in Neural Representations (NeurReps), Extended Abstract Track},
   year      = {2026},
-  abbr      = {Under Review},
+  abbr      = {NeurIPS NeurReps},
   abstract  = {We study an echo-state-network visuomotor policy and find that high-performing reservoirs operate near a stability boundary, where low-dimensional state geometry preserves trial-specific action information.},
   preview   = {esn-dynamics-cover.webp},
   selected  = {true}
+}
+
+@inproceedings{joo2026reservoir,
+  title     = {Reservoir Computing for Imitation Learning, Toward Neuromorphic Robotic Systems},
+  author    = {Joo, Youngseok and Jung, Wooyul and Choi, Suhyung and Lee, Minsu and Zhang, Byoung-Tak},
+  booktitle = {RSS Workshop on Neuromorphic Robotic Systems (NeuRoSys)},
+  year      = {2026},
+  abbr      = {RSS NeuRoSys},
+  abstract  = {We relate the maximum Lyapunov exponent and reservoir state geometry of an echo-state-network visuomotor policy to its performance, and instantiate the same policy with spiking neurons for energy-efficient neuromorphic robotic systems.},
+  pdf       = {https://openreview.net/pdf?id=X9k7KW153X}
+}
+
+@inproceedings{jung2026equilibrium,
+  title     = {Equilibrium-Point Control for Visuomotor Imitation Learning},
+  author    = {Jung, Wooyul and Joo, Youngseok and Lee, Minsu and Zhang, Byoung-Tak},
+  booktitle = {Korea Software Congress (KSC)},
+  year      = {2026},
+  abbr      = {KSC},
+  abstract  = {We propose a compact visuomotor policy that predicts equilibrium points from images and a sinusoidal clock and converts them into continuous joint targets through fixed first-order dynamics, keeping commands continuous across action-chunk boundaries.}
 }
 
 @inproceedings{jung2026hopfield,
@@ -49,7 +59,7 @@
 
 @inproceedings{joo2026echo,
   title     = {Echo State Networks for Efficient Imitation Learning in Robotic Manipulation},
-  author    = {Joo, Y. and Choi, S. and Jung, Wooyul and Zhang, Byoung-Tak},
+  author    = {Joo, Youngseok and Choi, Suhyung and Jung, Wooyul and Zhang, Byoung-Tak},
   booktitle = {AAAI Workshop on NeuroAI},
   year      = {2026},
   abbr      = {AAAI NeuroAI},
@@ -96,6 +106,14 @@
   pdf       = {KSC2025_RRR.pdf},
   preview   = {low-rank-recurrent-cover.webp},
   selected  = {true}
+}
+
+@inproceedings{yu2025foveated,
+  title     = {Improving Resource Efficiency with Foveated Vision in RL},
+  author    = {Yu, Dohyun and Jung, Wooyul and Zhang, Byoung-Tak},
+  booktitle = {Korea Software Congress (KSC)},
+  year      = {2025},
+  abbr      = {KSC}
 }
 
 @inproceedings{kim2023hierarchical,
