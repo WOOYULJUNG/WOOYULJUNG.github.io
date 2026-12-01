@@ -48,7 +48,7 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-12{% endif %}">
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
@@ -191,11 +191,6 @@
     {% if entry.award %}
       <div class="periodical award-note">
         {{ entry.award | markdownify | remove: '<p>' | remove: '</p>' }}
-      </div>
-    {% endif %}
-    {% if entry.abstract %}
-      <div class="abstract-note">
-        {{ entry.abstract }}
       </div>
     {% endif %}
 
