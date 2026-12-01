@@ -59,6 +59,10 @@
     color: var(--global-text-color);
   }
 
+  .navbar-brand.title {
+    font-weight: 400;
+  }
+
   .navbar-nav .nav-item .nav-link {
     color: var(--global-text-color);
 
