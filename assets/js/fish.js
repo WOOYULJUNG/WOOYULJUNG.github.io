@@ -1,7 +1,7 @@
 // A few simple fish that swim behind the page content.
 // The layer is fixed to the viewport, so it stays in place while scrolling.
-// On the homepage, one fish carries a "Welcome" bubble that pops after a few
-// seconds.
+// On the homepage, one fish carries a greeting bubble ("Welcome" or "Have a
+// great day") that pops after a few seconds.
 (() => {
   if (window.__fishInitialized) return;
   window.__fishInitialized = true;
@@ -48,33 +48,50 @@
   });
   fish.forEach((f) => (f.baseY = f.y));
 
-  // Welcome bubble: on every load of the homepage.
+  // Greeting bubble: on every load of the homepage, with a random message.
   const HOLD_MS = 6000;
   const POP_MS = 320;
+  const BUBBLE_FONT = "500 13px Roboto, 'Helvetica Neue', Arial, sans-serif";
+  const message = Math.random() < 0.5 ? "Welcome" : "Have a great day";
   let welcome = null;
+  let bubbleOffset = 0;
   const isHome = !!document.querySelector(".about-page");
   if (isHome) {
     const f = fish[0];
-    // Start in the empty space left of the content column. Without such a
-    // margin, start right of the page title, just below the navbar, facing left.
+    f.size = 30;
+    // Bubble half-width from the message.
+    ctx.font = BUBBLE_FONT;
+    const rx = ctx.measureText(message).width / 2 + 16;
+    f.speed = 3;
+    const drift = (f.speed * HOLD_MS) / 1000; // distance swum before the pop
+    const behind = f.size * 0.97; // tail side
+    const mouth = f.size * 0.55;
     const content = document.querySelector(".post") || document.querySelector(".container");
     const navbar = document.querySelector("#navbar");
     const leftEdge = content ? content.getBoundingClientRect().left : 0;
     const navBottom = navbar ? navbar.getBoundingClientRect().bottom : 56;
-    const groupWidth = 160; // fish tail to bubble edge
-    if (leftEdge >= groupWidth + 20) {
-      // bubble ends about 20px before the content column
-      f.x = Math.max(32, leftEdge - 147);
+    // Bubble beside the mouth, or above the head when the margin is narrow.
+    const layouts = [rx * 0.75 + 6, -rx * 0.3].map((offset) => {
+      const left = Math.max(behind, rx - offset - mouth);
+      const right = mouth + offset + rx + drift;
+      return { offset, left, right };
+    });
+    const fit = layouts.find((l) => leftEdge >= l.left + l.right + 24);
+    if (fit) {
+      // centre fish and bubble in the empty space left of the content column
+      f.x = (leftEdge - (fit.left + fit.right)) / 2 + fit.left;
       f.y = f.baseY = Math.max(150, H * 0.3);
       f.dir = 1;
+      bubbleOffset = fit.offset;
     } else {
-      f.x = W - 70;
+      // no room on the left: right of the page title, below the navbar
+      f.x = W - behind - 12;
       f.y = f.baseY = navBottom + 60;
       f.dir = -1;
+      bubbleOffset = layouts[0].offset;
     }
     f.facing = f.dir;
     f.bob = 4;
-    f.size = 30;
     f.color = palette[0];
     welcome = { fish: f, start: performance.now(), popAt: null, particles: [] };
   }
@@ -124,12 +141,12 @@
   const drawBubble = (f, scale, alpha) => {
     const side = f.facing >= 0 ? 1 : -1;
     ctx.save();
-    ctx.font = "500 13px Roboto, 'Helvetica Neue', Arial, sans-serif";
-    const rx = ctx.measureText("Welcome").width / 2 + 16;
+    ctx.font = BUBBLE_FONT;
+    const rx = ctx.measureText(message).width / 2 + 16;
     const ry = 16;
     const mouthX = f.x + side * f.size * 0.55;
     const mouthY = f.y - f.size * 0.2;
-    const cx = mouthX + side * (rx * 0.75 + 6);
+    const cx = mouthX + side * bubbleOffset;
     const cy = mouthY - ry - 18;
 
     ctx.globalAlpha = alpha;
@@ -157,7 +174,7 @@
     ctx.fillStyle = "#2b2b35";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("Welcome", cx, cy + 0.5);
+    ctx.fillText(message, cx, cy + 0.5);
     ctx.restore();
     return { cx, cy, w: rx * 2, h: ry * 2 };
   };
