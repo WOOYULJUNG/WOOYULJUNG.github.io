@@ -94,13 +94,13 @@ ul.task-list input[type="checkbox"] {
 
 @media (min-width: 576px) {
   .profile {
-    width: 11rem;
+    width: 10rem;
     max-width: 40%;
     margin-top: 0.3rem;
     text-align: center;
 
     img {
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 3 / 4;
       border-radius: 50%;
       object-fit: cover;
     }
@@ -132,7 +132,7 @@ ul.task-list input[type="checkbox"] {
       margin: 0 0 1.25rem;
 
       figure {
-        width: 9rem;
+        width: 8rem;
         margin: 0 auto 0.5rem;
       }
     }

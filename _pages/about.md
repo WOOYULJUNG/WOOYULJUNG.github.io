@@ -7,7 +7,7 @@ subtitle: >
 
 profile:
   align: right
-  image: wooyul-profile-circle.jpg
+  image: wooyul-profile-oval.jpg
   image_circular: true
   more_info: >
     <p>Seoul National University</p>
