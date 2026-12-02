@@ -1,5 +1,6 @@
-// A few simple fish that swim behind the page content.
-// The layer is fixed to the viewport, so it stays in place while scrolling.
+// A few simple fish that swim behind the page, only in the empty side
+// margins left and right of the text column. The layer is fixed to the
+// viewport, so it stays in place while scrolling.
 // On the homepage, one fish carries a greeting bubble ("Welcome" or "Have a
 // great day") that pops after a few seconds.
 (() => {
@@ -15,27 +16,30 @@
   document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d");
 
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const contentEl = () => document.querySelector(".post") || document.querySelector(".container");
+
   let W = 0;
   let H = 0;
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // Side margins outside the text column where fish may swim.
+  let bands = {};
+  const computeBands = () => {
+    const el = contentEl();
+    const r = el ? el.getBoundingClientRect() : { left: 0, right: W };
+    const gap = 14;
+    const minWidth = 70;
+    const out = {};
+    if (r.left - gap - 10 >= minWidth) out.left = { min: 10, max: r.left - gap };
+    if (W - r.right - gap - 10 >= minWidth) out.right = { min: r.right + gap, max: W - 10 };
+    return out;
   };
-  resize();
-  window.addEventListener("resize", resize);
 
-  const rand = (a, b) => a + Math.random() * (b - a);
-  const count = W < 576 ? 2 : 4;
-
-  const fish = Array.from({ length: count }, (_, i) => {
+  const fish = [0, 1, 2, 3].map((i) => {
     const dir = Math.random() < 0.5 ? 1 : -1;
     return {
-      x: rand(0.05, 0.95) * W,
-      y: rand(0.15, 0.9) * H,
+      side: i % 2 === 0 ? "left" : "right",
+      x: 0,
+      y: 0,
       size: rand(22, 34),
       speed: rand(5, 10),
       dir,
@@ -43,10 +47,45 @@
       color: palette[i % palette.length],
       phase: rand(0, Math.PI * 2),
       bob: rand(6, 14),
-      baseY: 0,
+      baseY: rand(0.15, 0.9),
+      alpha: 1,
+      hidden: false,
+      placed: false,
     };
   });
-  fish.forEach((f) => (f.baseY = f.y));
+
+  const placeInBand = (f) => {
+    const band = bands[f.side] || bands.left || bands.right;
+    if (!band) {
+      f.hidden = true;
+      return;
+    }
+    f.hidden = false;
+    f.band = band;
+    const lo = band.min + f.size * 0.97;
+    const hi = Math.max(lo, band.max - f.size * 0.6);
+    if (!f.placed) {
+      f.x = rand(lo, hi);
+      f.baseY = f.baseY * H;
+      f.y = f.baseY;
+      f.placed = true;
+    } else {
+      f.x = Math.min(hi, Math.max(lo, f.x));
+    }
+  };
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bands = computeBands();
+    fish.forEach(placeInBand);
+  };
+  resize();
+  window.addEventListener("resize", resize);
 
   // Greeting bubble: on every load of the homepage, with a random message.
   const HOLD_MS = 6000;
@@ -66,10 +105,8 @@
     const drift = (f.speed * HOLD_MS) / 1000; // distance swum before the pop
     const behind = f.size * 0.97; // tail side
     const mouth = f.size * 0.55;
-    const content = document.querySelector(".post") || document.querySelector(".container");
-    const navbar = document.querySelector("#navbar");
-    const leftEdge = content ? content.getBoundingClientRect().left : 0;
-    const navBottom = navbar ? navbar.getBoundingClientRect().bottom : 56;
+    const el = contentEl();
+    const leftEdge = el ? el.getBoundingClientRect().left : 0;
     // Bubble beside the mouth, or above the head when the margin is narrow.
     const layouts = [rx * 0.75 + 6, -rx * 0.3].map((offset) => {
       const left = Math.max(behind, rx - offset - mouth);
@@ -77,23 +114,20 @@
       return { offset, left, right };
     });
     const fit = layouts.find((l) => leftEdge >= l.left + l.right + 24);
+    // Only where there is a side margin; no greeting on phones.
     if (fit) {
       // centre fish and bubble in the empty space left of the content column
       f.x = (leftEdge - (fit.left + fit.right)) / 2 + fit.left;
       f.y = f.baseY = Math.max(150, H * 0.3);
       f.dir = 1;
+      f.facing = 1;
+      f.bob = 4;
+      f.color = palette[0];
+      f.hidden = false;
+      f.placed = true;
       bubbleOffset = fit.offset;
-    } else {
-      // no room on the left: right of the page title, below the navbar
-      f.x = W - behind - 12;
-      f.y = f.baseY = navBottom + 60;
-      f.dir = -1;
-      bubbleOffset = layouts[0].offset;
+      welcome = { fish: f, start: performance.now(), popAt: null, particles: [] };
     }
-    f.facing = f.dir;
-    f.bob = 4;
-    f.color = palette[0];
-    welcome = { fish: f, start: performance.now(), popAt: null, particles: [] };
   }
 
   const drawFish = (f, t) => {
@@ -102,7 +136,7 @@
     ctx.save();
     ctx.translate(f.x, f.y);
     ctx.scale(f.facing, 1);
-    ctx.globalAlpha = 0.8;
+    ctx.globalAlpha = 0.8 * f.alpha;
 
     // tail
     ctx.save();
@@ -146,7 +180,8 @@
     const ry = 16;
     const mouthX = f.x + side * f.size * 0.55;
     const mouthY = f.y - f.size * 0.2;
-    const cx = mouthX + side * bubbleOffset;
+    // keep the bubble on screen
+    const cx = Math.min(W - rx - 8, Math.max(rx + 8, mouthX + side * bubbleOffset));
     const cy = mouthY - ry - 18;
 
     ctx.globalAlpha = alpha;
@@ -228,12 +263,17 @@
     ctx.clearRect(0, 0, W, H);
 
     fish.forEach((f) => {
+      if (f.hidden) return;
+      const holding = welcome && welcome.fish === f && welcome.popAt === null;
       if (!reduceMotion) {
         f.x += f.dir * f.speed * dt;
         f.y = f.baseY + Math.sin(t * 0.35 + f.phase) * f.bob;
-        const margin = f.size;
-        if (f.x > W - margin && f.dir > 0) f.dir = -1;
-        if (f.x < margin && f.dir < 0) f.dir = 1;
+        if (f.band && !holding) {
+          const lo = f.band.min + f.size * 0.97;
+          const hi = Math.max(lo, f.band.max - f.size * 0.6);
+          if (f.x > hi && f.dir > 0) f.dir = -1;
+          if (f.x < lo && f.dir < 0) f.dir = 1;
+        }
         // turn smoothly instead of flipping at once
         f.facing += (f.dir - f.facing) * Math.min(1, dt * 2);
         if (f.baseY > H * 0.92 || f.baseY < H * 0.1) f.baseY = rand(0.15, 0.9) * H;

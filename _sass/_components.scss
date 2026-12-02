@@ -97,44 +97,78 @@ ul.task-list input[type="checkbox"] {
     width: 13rem;
     max-width: 40%;
     margin-top: 0.3rem;
-    text-align: center;
+  }
+}
 
-    img {
-      aspect-ratio: 3 / 4;
-      border-radius: 50%;
-      object-fit: cover;
+.profile {
+  text-align: center;
+
+  img {
+    aspect-ratio: 3 / 4;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  figure {
+    margin-bottom: 0.5rem;
+  }
+
+  .more-info {
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    p {
+      display: block;
     }
+  }
+
+  .address {
+    p {
+      display: block;
+    }
+  }
+}
+
+// Phones: smaller name with the photo beside it; contact lines below the name.
+@media (max-width: 575.98px) {
+  .about-page {
+    position: relative;
+
+    .post-header {
+      margin-bottom: 0.6rem;
+      padding-right: 6.5rem;
+    }
+
+    .post-title {
+      font-size: 2rem;
+    }
+
+    .post-header .desc {
+      font-size: 0.95rem;
+    }
+  }
+
+  .profile,
+  .profile.float-right,
+  .profile.float-left {
+    float: none !important;
+    width: 100%;
+    min-height: 3.2rem;
+    margin: 0 0 1.25rem;
+    text-align: left;
 
     figure {
-      margin-bottom: 0.5rem;
+      position: absolute;
+      top: 0.3rem;
+      right: 0;
+      width: 5.5rem;
+      margin: 0;
     }
 
-    .more-info {
-      font-family: inherit;
-      font-size: 0.85rem;
-      line-height: 1.5;
-
-      p {
-        display: block;
-      }
-    }
-
-    .address {
-      p {
-        display: block;
-      }
-    }
-
-    @media (max-width: 576px) {
-      float: none !important;
-      width: 100%;
-      max-width: none;
-      margin: 0 0 1.25rem;
-
-      figure {
-        width: 10rem;
-        margin: 0 auto 0.5rem;
-      }
+    // the school is already linked in the subtitle
+    .more-info p:first-child {
+      display: none !important;
     }
   }
 }
