@@ -1,5 +1,5 @@
-// Book viewer: closed cover (Page 0) opening into a clean two-page spread,
-// with a single page-turn control bar (+ keyboard arrows and touch swipe).
+// Deterministic book viewer: closed cover (Page 0) opening into a stable two-page
+// spread with clean state switching (zero scroll-snap fighting) + touch swipe & keyboard.
 (() => {
   const root = document.querySelector("[data-card-post]");
   if (!root) return;
@@ -12,8 +12,6 @@
   const runningTitle = root.querySelector("[data-running-title]");
   if (!deck) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const track = deck.querySelector("[data-cut-track]");
   const slides = Array.from(deck.querySelectorAll("[data-cut-slide]"));
   const prevBtn = deck.querySelector("[data-cut-prev-btn]");
   const nextBtn = deck.querySelector("[data-cut-next-btn]");
@@ -32,9 +30,8 @@
     if (article) article.hidden = !isArticle;
     if (runningTitle) runningTitle.classList.toggle("is-visible", !isArticle && isOpen);
 
-    detailPanels.forEach((panel, i) => {
-      panel.classList.toggle("is-active", i === index);
-    });
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
 
     const atStart = index === 0;
     const atEnd = index === total - 1;
@@ -54,35 +51,21 @@
     }
   };
 
-  const go = (nextIndex, smooth = true) => {
+  const go = (nextIndex) => {
     if (nextIndex < 0 && cover) {
       isOpen = false;
       syncView();
       return;
     }
-    const target = Math.min(total - 1, Math.max(0, nextIndex));
-    index = target;
+    index = Math.min(total - 1, Math.max(0, nextIndex));
     isOpen = true;
     syncView();
-    window.requestAnimationFrame(() => {
-      if (track.clientWidth) {
-        track.scrollTo({
-          left: target * track.clientWidth,
-          behavior: smooth && !reduceMotion.matches ? "smooth" : "instant",
-        });
-      }
-    });
   };
 
   const openBook = () => {
     isOpen = true;
     index = 0;
     syncView();
-    window.requestAnimationFrame(() => {
-      if (track.clientWidth) {
-        track.scrollTo({ left: 0, behavior: "instant" });
-      }
-    });
   };
 
   openBtn?.addEventListener("click", (e) => {
@@ -97,7 +80,7 @@
   prevBtn?.addEventListener("click", () => go(index - 1));
   nextBtn?.addEventListener("click", () => go(index + 1));
 
-  // Keyboard navigation: Right/Enter opens cover, Left/Right turn pages.
+  // Keyboard navigation
   document.addEventListener("keydown", (event) => {
     const isArticle = modeToggle?.getAttribute("aria-pressed") === "true";
     if (isArticle) return;
@@ -120,45 +103,42 @@
     }
   });
 
-  // Sync active page after horizontal swipe settles.
-  let settleTimer = null;
-  track.addEventListener(
-    "scroll",
-    () => {
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        if (!track.clientWidth || !isOpen) return;
-        const settled = Math.round(track.scrollLeft / track.clientWidth);
-        if (settled !== index) {
-          index = Math.min(total - 1, Math.max(0, settled));
-          syncView();
-        }
-      }, 90);
+  // Clean horizontal touch swipe without scroll-snap fighting
+  let touchX = null;
+  let touchY = null;
+  deck.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  deck.addEventListener(
+    "touchend",
+    (e) => {
+      if (touchX === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      touchY = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) go(index + 1);
+        else go(index - 1);
+      }
     },
     { passive: true }
   );
 
-  // Keep slide aligned on viewport resize.
-  if (window.ResizeObserver) {
-    new ResizeObserver(() => {
-      if (isOpen && !deck.hidden && track.clientWidth) {
-        track.scrollTo({ left: index * track.clientWidth, behavior: "instant" });
-      }
-    }).observe(track);
-  }
-
-  // Toggle between Book view and vertical Read-all essay view.
+  // Toggle between Book view and vertical Read-all essay view
   modeToggle?.addEventListener("click", () => {
     const isArticle = modeToggle.getAttribute("aria-pressed") === "true";
     const nextArticle = !isArticle;
     modeToggle.setAttribute("aria-pressed", nextArticle ? "true" : "false");
     modeToggle.textContent = nextArticle ? "Book view" : "Read all";
     syncView();
-    if (!nextArticle && isOpen) {
-      window.requestAnimationFrame(() => {
-        if (track.clientWidth) track.scrollTo({ left: index * track.clientWidth, behavior: "instant" });
-      });
-    } else if (nextArticle && window.MathJax && window.MathJax.typesetPromise) {
+    if (nextArticle && window.MathJax && window.MathJax.typesetPromise) {
       window.MathJax.typesetPromise([article]).catch(() => {});
     }
   });

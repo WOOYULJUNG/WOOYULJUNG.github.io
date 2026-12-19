@@ -1142,7 +1142,7 @@
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const pw = Math.round(rect.width * dpr);
         const ph = Math.round(rect.height * dpr);
-        if (inst.canvas.width !== pw || inst.canvas.height !== ph) {
+        if (Math.abs(inst.canvas.width - pw) > 1 || Math.abs(inst.canvas.height - ph) > 1) {
           inst.canvas.width = pw;
           inst.canvas.height = ph;
         }

@@ -73,4 +73,4 @@ pagination:
   {% endif %}
 </div>
 
-<script src="{{ '/assets/js/cut-sketches.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/cut-sketches.js' | relative_url | bust_file_cache }}" defer></script>
