@@ -637,22 +637,52 @@ body.card-post-page {
   opacity: 0.85;
 }
 
-/* ---- Full-viewport open-book spread ---- */
+/* ---- Editorial open-book spread resting cleanly on the page ---- */
 
-.cut-book {
+.cut-book-wrap {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  justify-content: center;
   width: 100%;
-  max-width: 1680px;
-  height: calc(100vh - 104px);
-  min-height: 540px;
-  max-height: 820px;
+  max-width: 1040px;
   margin: auto;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 10px;
-  background: var(--global-bg-color);
+}
+
+.cut-book-wrap[hidden] {
+  display: none;
+}
+
+.cut-book {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - 150px);
+  min-height: 520px;
+  max-height: 700px;
+  border: 1px solid rgba(0, 0, 0, 0.085);
+  border-radius: 5px;
+  background: #fdfcfa;
+  box-shadow:
+    -3px 0 0 -1px #f8f6f2,
+    -4px 0 0 -1px rgba(0, 0, 0, 0.06),
+    3px 0 0 -1px #f8f6f2,
+    4px 0 0 -1px rgba(0, 0, 0, 0.06),
+    0 18px 46px rgba(0, 0, 0, 0.065),
+    0 3px 10px rgba(0, 0, 0, 0.03);
   overflow: hidden;
+}
+
+html[data-theme="dark"] .cut-book {
+  border-color: var(--global-divider-color);
+  background: var(--global-bg-color);
+  box-shadow:
+    -3px 0 0 -1px var(--global-bg-color),
+    -4px 0 0 -1px var(--global-divider-color),
+    3px 0 0 -1px var(--global-bg-color),
+    4px 0 0 -1px var(--global-divider-color),
+    0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
 .cut-book__spread {
@@ -662,6 +692,40 @@ body.card-post-page {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   min-height: 0;
+}
+
+/* Soft realistic center-spine gutter shading */
+
+.cut-book__gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 5;
+  width: 44px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.025) 36%,
+    rgba(0, 0, 0, 0.065) 49.5%,
+    rgba(0, 0, 0, 0.09) 50%,
+    rgba(0, 0, 0, 0.045) 51%,
+    rgba(0, 0, 0, 0.015) 66%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .cut-book__gutter {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.16) 44%,
+    rgba(0, 0, 0, 0.42) 50%,
+    rgba(0, 0, 0, 0.16) 56%,
+    transparent 100%
+  );
 }
 
 /* True 3D center-spine page-turn stage */
@@ -694,9 +758,13 @@ body.card-post-page {
 .cut-book__leaf-face {
   position: absolute;
   inset: 0;
-  background: var(--global-bg-color);
+  background: #fdfcfa;
   backface-visibility: hidden;
   overflow: hidden;
+}
+
+html[data-theme="dark"] .cut-book__leaf-face {
+  background: var(--global-bg-color);
 }
 
 .cut-book__leaf--forward .cut-book__leaf-face--front {
@@ -774,7 +842,6 @@ body.card-post-page {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-right: 1px solid var(--global-divider-color);
 }
 
 .cut-deck__progress {
@@ -838,8 +905,8 @@ body.card-post-page {
   animation: cutSlideFade 160ms ease;
 }
 
-.cut-book.is-gsap .cut-deck__slide.is-active,
-.cut-book.is-gsap .cut-detail__panel.is-active {
+.cut-book-wrap.is-gsap .cut-deck__slide.is-active,
+.cut-book-wrap.is-gsap .cut-detail__panel.is-active {
   animation: none;
 }
 
@@ -856,9 +923,8 @@ body.card-post-page {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 52vh;
-  margin: 0 0 1.4rem;
-  border-bottom: 1px solid var(--global-divider-color);
+  max-height: 46vh;
+  margin: 0 0 1.5rem;
   cursor: pointer;
   overflow: hidden;
 }
@@ -969,9 +1035,10 @@ body.card-post-page {
 }
 
 .cut-deck__summary {
-  color: var(--global-text-color);
-  font-size: 1rem;
-  line-height: 1.68;
+  color: var(--global-text-color-light);
+  font-family: $book-serif;
+  font-size: 0.98rem;
+  line-height: 1.72;
 }
 
 .cut-deck__summary p:last-child {
@@ -1016,14 +1083,13 @@ body.card-post-page {
   visibility: hidden;
 }
 
-/* Single quiet page-turn bar at the bottom of the open book */
+/* Quiet page-turn bar resting outside, right beneath the open book */
 
 .cut-deck__controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem clamp(1.25rem, 2.5vw, 2.25rem);
-  border-top: 1px solid var(--global-divider-color);
+  padding: 0.95rem 0.25rem 0;
 }
 
 .cut-deck__nav-btn {
@@ -1095,8 +1161,8 @@ body.card-post-page {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3.2vw, 3.25rem);
-  background: var(--global-bg-color);
+  padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.75rem, 3.2vw, 3rem);
+  background: transparent;
   overflow-y: auto;
 }
 
@@ -1265,7 +1331,7 @@ body.card-post-page {
 }
 
 .cut-refs--article {
-  max-width: 680px;
+  max-width: 630px;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
 }
@@ -1292,16 +1358,16 @@ body.card-post-page {
   color: var(--global-theme-color);
 }
 
-/* ---- Full vertical article view mode (with right-margin citations) ---- */
+/* ---- Full vertical article view mode (aligned cleanly to site 900px navbar grid) ---- */
 
 .cut-article {
   width: 100%;
-  max-width: 980px;
+  max-width: 900px;
   margin: 1rem auto 3rem;
 }
 
 .cut-article__header {
-  max-width: 680px;
+  max-width: 630px;
   margin-bottom: 2rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--global-divider-color);
@@ -1321,12 +1387,12 @@ body.card-post-page {
 }
 
 .cut-article__main-top {
-  max-width: 680px;
+  max-width: 630px;
 }
 
 .cut-article__prose-row {
   display: grid;
-  grid-template-columns: minmax(0, 680px) 240px;
+  grid-template-columns: minmax(0, 630px) 225px;
   column-gap: 2.75rem;
   align-items: start;
 }
@@ -1485,6 +1551,10 @@ body.card-post-page {
 
   .cut-book__spread {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cut-book__gutter {
+    display: none;
   }
 
   .cut-book__left {
