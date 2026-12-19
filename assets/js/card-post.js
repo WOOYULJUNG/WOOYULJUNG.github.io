@@ -95,6 +95,14 @@
     go(index - 1);
   };
 
+  const goNext = () => {
+    if (index === total - 1) {
+      window.location.href = blogUrl;
+      return;
+    }
+    go(index + 1);
+  };
+
   deck.querySelectorAll("[data-book-jump]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -103,7 +111,7 @@
     });
   });
 
-  // Click anywhere on the left half -> previous page (or /blog/ on Cover); right half -> next page
+  // Click left half -> previous page (or /blog/ on Cover); right half -> next page (or /blog/ on last page)
   deck.addEventListener("click", (event) => {
     if (isArticle) return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -117,7 +125,7 @@
     if (event.clientX < midX) {
       goPrev();
     } else {
-      go(index + 1);
+      goNext();
     }
   });
 
