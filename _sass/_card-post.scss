@@ -303,6 +303,13 @@ body.card-post-page {
   min-width: 240px;
 }
 
+.book-toc--in-book {
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
 .book-toc__heading {
   margin: 0 0 0.85rem;
   color: var(--global-text-color-light);

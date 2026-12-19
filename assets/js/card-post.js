@@ -1,11 +1,9 @@
-// Deterministic book viewer: closed cover (Page 0) opening into a stable two-page
-// spread with clean state switching (zero scroll-snap fighting) + touch swipe & keyboard.
+// Deterministic open-book viewer: opens directly onto the full-size Title + Contents
+// spread (Page 0), then flips smoothly through Pages 1..N + References without layout jumps.
 (() => {
   const root = document.querySelector("[data-card-post]");
   if (!root) return;
 
-  const cover = root.querySelector("[data-book-cover]");
-  const openBtn = root.querySelector("[data-book-open]");
   const deck = root.querySelector("[data-cut-deck]");
   const article = root.querySelector("[data-cut-article]");
   const modeButtons = Array.from(root.querySelectorAll("[data-card-mode-set]"));
@@ -19,13 +17,12 @@
   const detailPanels = Array.from(deck.querySelectorAll("[data-cut-detail]"));
 
   const total = slides.length;
-  let isOpen = !cover;
+  const contentPages = Math.max(1, total - 1);
   let isArticle = false;
   let index = 0;
 
   const syncView = () => {
-    if (cover) cover.hidden = isArticle || isOpen;
-    deck.hidden = isArticle || !isOpen;
+    deck.hidden = isArticle;
     if (article) article.hidden = !isArticle;
 
     modeButtons.forEach((btn) => {
@@ -38,16 +35,18 @@
     detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
     if (detailBox) detailBox.scrollTop = 0;
 
-    const atStart = index === 0;
-    const atEnd = index === total - 1;
     if (prevBtn) {
-      prevBtn.disabled = !cover && atStart;
-      prevBtn.innerHTML = atStart && cover ? "&larr; Cover" : "&larr; Prev";
+      prevBtn.disabled = index === 0;
+      prevBtn.innerHTML = index === 1 ? "&larr; Cover" : "&larr; Prev";
     }
-    if (nextBtn) nextBtn.disabled = atEnd;
-    if (counter) counter.textContent = `${index + 1} / ${total}`;
+    if (nextBtn) {
+      nextBtn.disabled = index === total - 1;
+    }
+    if (counter) {
+      counter.textContent = index === 0 ? "Cover" : `${index} / ${contentPages}`;
+    }
 
-    if (window.MathJax && window.MathJax.typesetPromise && isOpen && !isArticle) {
+    if (window.MathJax && window.MathJax.typesetPromise && !isArticle) {
       const activePanel = detailPanels[index];
       if (activePanel && !activePanel.dataset.mathTypeset) {
         activePanel.dataset.mathTypeset = "1";
@@ -57,31 +56,11 @@
   };
 
   const go = (nextIndex) => {
-    if (nextIndex < 0 && cover) {
-      isOpen = false;
-      syncView();
-      return;
-    }
     index = Math.min(total - 1, Math.max(0, nextIndex));
-    isOpen = true;
     syncView();
   };
 
-  const openBook = () => {
-    isOpen = true;
-    index = 0;
-    syncView();
-  };
-
-  openBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    openBook();
-  });
-  cover?.querySelector(".book-cover__card")?.addEventListener("click", (e) => {
-    if (e.target.closest("a, button")) return;
-    openBook();
-  });
-  cover?.querySelectorAll("[data-book-jump]").forEach((btn) => {
+  deck.querySelectorAll("[data-book-jump]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = Number(btn.dataset.bookJump);
       if (!Number.isNaN(target)) go(target);
@@ -95,14 +74,6 @@
   document.addEventListener("keydown", (event) => {
     if (isArticle) return;
     if (event.target.closest("input, textarea, select")) return;
-
-    if (!isOpen) {
-      if (event.key === "ArrowRight" || event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openBook();
-      }
-      return;
-    }
 
     if (event.key === "ArrowLeft") {
       event.preventDefault();
@@ -141,7 +112,7 @@
     { passive: true }
   );
 
-  // Switch cleanly between Book view and vertical Read-all essay view
+  // Switch cleanly between Book and Scroll views
   modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       isArticle = btn.dataset.cardModeSet === "article";
