@@ -1137,9 +1137,11 @@
 
       for (const inst of instances) {
         const rect = inst.canvas.getBoundingClientRect();
+        const cw = inst.canvas.clientWidth;
+        const ch = inst.canvas.clientHeight;
         if (
-          rect.width < 10 ||
-          rect.height < 10 ||
+          cw < 10 ||
+          ch < 10 ||
           rect.right <= 0 ||
           rect.left >= vw ||
           rect.bottom <= 0 ||
@@ -1148,15 +1150,15 @@
           continue;
         }
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const pw = Math.round(rect.width * dpr);
-        const ph = Math.round(rect.height * dpr);
+        const pw = Math.round(cw * dpr);
+        const ph = Math.round(ch * dpr);
         if (Math.abs(inst.canvas.width - pw) > 1 || Math.abs(inst.canvas.height - ph) > 1) {
           inst.canvas.width = pw;
           inst.canvas.height = ph;
         }
         inst.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        inst.ctx.clearRect(0, 0, rect.width, rect.height);
-        inst.draw(inst.ctx, rect.width, rect.height, dt, pal);
+        inst.ctx.clearRect(0, 0, cw, ch);
+        inst.draw(inst.ctx, cw, ch, dt, pal);
       }
     }
 

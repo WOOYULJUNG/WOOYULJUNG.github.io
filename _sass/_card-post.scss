@@ -16,45 +16,59 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   aspect-ratio: 3 / 4;
 }
 
-.blog-card__page {
+.blog-card__book {
   position: absolute;
   inset: 0;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.blog-card__backcover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   border: 1px solid var(--global-divider-color);
   border-radius: 3px 10px 10px 3px;
   background: var(--global-bg-color);
-  transform-origin: 0% 100%;
+  box-shadow: 4px 10px 24px rgba(0, 0, 0, 0.05);
+  transform: translateX(7px);
   pointer-events: none;
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms ease;
 }
 
-.blog-card__page--6 {
-  z-index: 1;
-  transform: translateX(4.8px);
+.blog-card__page {
+  position: absolute;
+  inset: 1px 0;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 2px 9px 9px 2px;
+  background: var(--global-bg-color);
+  transform-origin: 0% 50%;
+  pointer-events: none;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease;
 }
 
 .blog-card__page--5 {
-  z-index: 2;
-  transform: translateX(4px);
+  z-index: 1;
+  transform: translateX(5.5px);
 }
 
 .blog-card__page--4 {
-  z-index: 3;
-  transform: translateX(3.2px);
+  z-index: 2;
+  transform: translateX(4.4px);
 }
 
 .blog-card__page--3 {
-  z-index: 4;
-  transform: translateX(2.4px);
+  z-index: 3;
+  transform: translateX(3.3px);
 }
 
 .blog-card__page--2 {
-  z-index: 5;
-  transform: translateX(1.6px);
+  z-index: 4;
+  transform: translateX(2.2px);
 }
 
 .blog-card__page--1 {
-  z-index: 6;
-  transform: translateX(0.8px);
+  z-index: 5;
+  transform: translateX(1.1px);
 }
 
 .blog-card__cover {
@@ -67,11 +81,11 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   border-radius: 3px 10px 10px 3px;
   background: var(--global-bg-color);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-  transform-origin: 0% 100%;
+  transform-origin: 0% 50%;
   transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
-    box-shadow 320ms ease;
+    box-shadow 420ms ease;
 }
 
 /* When GSAP drives the hover timeline, disable CSS transitions so they never fight */
@@ -86,21 +100,21 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 /* Pure CSS fallback if JS/GSAP hasn't loaded */
 
 .blog-cards:not(.is-gsap) .blog-card:hover .blog-card__page--1 {
-  transform: translate(5px, -1px) rotate(1.1deg);
+  transform: translateX(1.1px) rotateY(-24deg);
 }
 
 .blog-cards:not(.is-gsap) .blog-card:hover .blog-card__page--2 {
-  transform: translate(10px, -2px) rotate(2.2deg);
+  transform: translateX(2.2px) rotateY(-17deg);
 }
 
 .blog-cards:not(.is-gsap) .blog-card:hover .blog-card__page--3 {
-  transform: translate(15px, -3px) rotate(3.3deg);
+  transform: translateX(3.3px) rotateY(-10deg);
 }
 
 .blog-cards:not(.is-gsap) .blog-card:hover .blog-card__cover {
   border-color: var(--global-text-color-light);
-  transform: translate(-2px, -3px);
-  box-shadow: 6px 14px 28px rgba(0, 0, 0, 0.07);
+  transform: rotateY(-34deg);
+  box-shadow: 12px 16px 30px rgba(0, 0, 0, 0.1);
 }
 
 .blog-card__content {
@@ -113,14 +127,14 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 
 .blog-cards:not(.is-gsap) .blog-card:hover .blog-card__content,
 .blog-cards:not(.is-gsap) .blog-card:focus-within .blog-card__content {
-  filter: blur(3px);
-  opacity: 0.32;
+  filter: blur(2.8px);
+  opacity: 0.34;
 }
 
 .blog-card__overlay {
   position: absolute;
   inset: 0;
-  z-index: 8;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -645,22 +659,113 @@ body.card-post-page {
   position: relative;
   display: grid;
   flex: 1 1 auto;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   min-height: 0;
 }
 
-.cut-book__crease {
+/* True 3D center-spine page-turn stage */
+
+.cut-book__flip-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  perspective: 2200px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cut-book__leaf {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 52.5%;
-  z-index: 4;
-  width: 48px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.12), transparent);
-  opacity: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+}
+
+.cut-book__leaf--forward {
+  left: 50%;
+}
+
+.cut-book__leaf--backward {
+  left: 0;
+}
+
+.cut-book__leaf-face {
+  position: absolute;
+  inset: 0;
+  background: var(--global-bg-color);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.cut-book__leaf--forward .cut-book__leaf-face--front {
+  border-left: 1px solid var(--global-divider-color);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.07);
+}
+
+.cut-book__leaf--forward .cut-book__leaf-face--back {
+  transform: rotateY(180deg);
+  border-right: 1px solid var(--global-divider-color);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.07);
+}
+
+.cut-book__leaf--backward .cut-book__leaf-face--front {
+  border-right: 1px solid var(--global-divider-color);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.07);
+}
+
+.cut-book__leaf--backward .cut-book__leaf-face--back {
+  transform: rotateY(180deg);
+  border-left: 1px solid var(--global-divider-color);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.07);
+}
+
+.cut-book__leaf-copy {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3.2vw, 3.25rem);
+  overflow: hidden;
+}
+
+.cut-book__leaf-copy .cut-detail__panel {
+  display: block;
+  width: 100%;
+  max-width: 56ch;
+  margin: auto;
+  animation: none !important;
+}
+
+.cut-book__leaf-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.04) 35%, transparent 70%);
   pointer-events: none;
+}
+
+.cut-book__leaf--backward .cut-book__leaf-shade,
+.cut-book__leaf--forward .cut-book__leaf-face--back .cut-book__leaf-shade {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.04) 35%, transparent 70%);
+}
+
+.cut-book__cast-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+}
+
+.cut-book__cast-shadow.is-right {
+  left: 50%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.4), transparent 55%);
+}
+
+.cut-book__cast-shadow.is-left {
+  left: 0;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.4), transparent 55%);
 }
 
 /* Left page: minimal live sketch + guiding thought */
