@@ -16,10 +16,11 @@
 
     <main class="card-post-shell" role="main" data-card-post>
       {% if cut_count > 0 %}
-        <!-- Quiet reading-mode switcher centered cleanly inside the navbar -->
+        <!-- Minimal typographic reading-mode switch aligned to the navbar -->
         <div class="card-mode-switch" role="group" aria-label="Reading mode">
           <button class="card-mode-switch__btn is-active" type="button" data-card-mode-set="book" aria-pressed="true">Book</button>
-          <button class="card-mode-switch__btn" type="button" data-card-mode-set="article" aria-pressed="false">Full</button>
+          <span class="card-mode-switch__sep" aria-hidden="true">|</span>
+          <button class="card-mode-switch__btn" type="button" data-card-mode-set="article" aria-pressed="false">Scroll</button>
         </div>
 
         <!-- Closed book cover + Table of Contents beside it -->
