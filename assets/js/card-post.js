@@ -1,4 +1,4 @@
-// Deterministic open-book viewer with true 3D spine-hinged GSAP page-turn animation.
+// Deterministic open-book viewer with subtle GSAP page transitions and ← Blog on Cover.
 (() => {
   const root = document.querySelector("[data-card-post]");
   if (!root) return;
@@ -14,7 +14,6 @@
   const counter = deck.querySelector("[data-cut-counter]");
   const detailBox = deck.querySelector("[data-cut-detail-box]");
   const detailPanels = Array.from(deck.querySelectorAll("[data-cut-detail]"));
-  const flipStage = deck.querySelector("[data-book-flip-stage]");
   const blogUrl = deck.dataset.blogUrl || "/blog/";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,16 +25,8 @@
   const params = new URLSearchParams(window.location.search);
   let isArticle = params.get("view") === "scroll";
   let index = 0;
-  let activeFlipTl = null;
 
-  const typesetPanel = (el) => {
-    if (window.MathJax && window.MathJax.typesetPromise && el && !el.dataset.mathTypeset) {
-      el.dataset.mathTypeset = "1";
-      window.MathJax.typesetPromise([el]).catch(() => {});
-    }
-  };
-
-  const applyDOMState = (leftIdx, rightIdx) => {
+  const syncView = (dir = 0) => {
     deck.hidden = isArticle;
     if (article) article.hidden = !isArticle;
 
@@ -45,9 +36,29 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
-    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === leftIdx));
-    detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === rightIdx));
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
     if (detailBox) detailBox.scrollTop = 0;
+
+    if (dir !== 0 && !isArticle && hasGsap) {
+      const { gsap } = window;
+      const activeSlide = slides[index];
+      const activePanel = detailPanels[index];
+      if (activeSlide) {
+        gsap.fromTo(
+          activeSlide,
+          { x: dir * 14, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.3, ease: "power3.out", overwrite: "auto", clearProps: "transform" }
+        );
+      }
+      if (activePanel) {
+        gsap.fromTo(
+          activePanel,
+          { x: dir * 18, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.34, delay: 0.03, ease: "power3.out", overwrite: "auto", clearProps: "transform" }
+        );
+      }
+    }
 
     if (prevBtn) {
       prevBtn.disabled = false;
@@ -62,137 +73,28 @@
       counter.textContent = index === 0 ? "Cover" : `${index} / ${contentPages}`;
     }
 
-    if (isArticle) typesetPanel(article);
-    else typesetPanel(detailPanels[rightIdx]);
-  };
-
-  const finishActiveFlip = () => {
-    if (activeFlipTl) {
-      activeFlipTl.progress(1).kill();
-      activeFlipTl = null;
-    }
-    if (flipStage) flipStage.innerHTML = "";
-  };
-
-  // True 3D book page turn hinged at the center spine (0 -> -180deg forward, 0 -> +180deg backward)
-  const animatePageTurn = (fromIdx, toIdx) => {
-    const isDesktopSpread = window.innerWidth > 960;
-    if (!hasGsap || !flipStage || !isDesktopSpread || isArticle) {
-      applyDOMState(toIdx, toIdx);
-      return;
-    }
-
-    finishActiveFlip();
-    const { gsap } = window;
-    const forward = toIdx > fromIdx;
-
-    // Build turning 3D leaf with front face, back face, and cast shadow on the spread
-    const leaf = document.createElement("div");
-    leaf.className = `cut-book__leaf ${forward ? "cut-book__leaf--forward" : "cut-book__leaf--backward"}`;
-
-    const front = document.createElement("div");
-    front.className = "cut-book__leaf-face cut-book__leaf-face--front";
-    const frontShade = document.createElement("div");
-    frontShade.className = "cut-book__leaf-shade";
-
-    const back = document.createElement("div");
-    back.className = "cut-book__leaf-face cut-book__leaf-face--back";
-    const backShade = document.createElement("div");
-    backShade.className = "cut-book__leaf-shade";
-
-    // Clone real right-page prose onto the turning leaf so the text visibly turns in 3D
-    const copyPanelToFace = (panelEl, faceEl) => {
-      if (!panelEl) return;
-      const cloneWrap = document.createElement("div");
-      cloneWrap.className = "cut-book__leaf-copy";
-      const clone = panelEl.cloneNode(true);
-      clone.classList.add("is-active");
-      clone.removeAttribute("data-cut-detail");
-      cloneWrap.appendChild(clone);
-      faceEl.appendChild(cloneWrap);
-    };
-
-    if (forward) {
-      copyPanelToFace(detailPanels[fromIdx], front);
-    } else {
-      copyPanelToFace(detailPanels[toIdx], back);
-    }
-
-    front.appendChild(frontShade);
-    back.appendChild(backShade);
-    leaf.appendChild(front);
-    leaf.appendChild(back);
-
-    const shadow = document.createElement("div");
-    shadow.className = `cut-book__cast-shadow ${forward ? "is-right" : "is-left"}`;
-
-    flipStage.appendChild(shadow);
-    flipStage.appendChild(leaf);
-
-    // Reveal the destination underneath the lifting side right away
-    if (forward) {
-      applyDOMState(fromIdx, toIdx);
-    } else {
-      applyDOMState(toIdx, fromIdx);
-    }
-
-    const targetAngle = forward ? -180 : 180;
-    let swapped = false;
-
-    const tl = gsap.timeline({
-      onUpdate: () => {
-        if (!swapped && tl.progress() >= 0.76) {
-          swapped = true;
-          applyDOMState(toIdx, toIdx);
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      if (isArticle) {
+        if (article && !article.dataset.mathTypeset) {
+          article.dataset.mathTypeset = "1";
+          window.MathJax.typesetPromise([article]).catch(() => {});
         }
-      },
-      onComplete: () => {
-        if (!swapped) applyDOMState(toIdx, toIdx);
-        flipStage.innerHTML = "";
-        activeFlipTl = null;
-      },
-    });
-
-    gsap.set(leaf, {
-      rotateY: 0,
-      transformOrigin: forward ? "0% 50%" : "100% 50%",
-      force3D: true,
-    });
-    gsap.set(frontShade, { opacity: 0 });
-    gsap.set(backShade, { opacity: 0.22 });
-    gsap.set(shadow, { opacity: 0 });
-
-    // Leaf swings smoothly 0 -> ±180deg over the spine
-    tl.to(
-      leaf,
-      {
-        rotateY: targetAngle,
-        duration: 0.62,
-        ease: "power2.inOut",
-      },
-      0
-    );
-
-    // Paper fold lighting: darkens as it lifts toward 90deg, brightens as it lands flat at 180deg
-    tl.to(frontShade, { opacity: 0.22, duration: 0.31, ease: "power1.in" }, 0);
-    tl.to(backShade, { opacity: 0, duration: 0.31, ease: "power1.out" }, 0.31);
-
-    // Underlying cast shadow intensifies mid-flip then fades cleanly as page lands
-    tl.to(shadow, { opacity: 0.16, duration: 0.24, ease: "power1.out" }, 0.04);
-    tl.to(shadow, { opacity: 0, duration: 0.3, ease: "power1.in" }, 0.32);
-
-    // Smooth handoff right as the leaf settles onto the live page
-    tl.to(leaf, { opacity: 0, duration: 0.14, ease: "power1.out" }, 0.48);
-
-    activeFlipTl = tl;
+      } else {
+        const activePanel = detailPanels[index];
+        if (activePanel && !activePanel.dataset.mathTypeset) {
+          activePanel.dataset.mathTypeset = "1";
+          window.MathJax.typesetPromise([activePanel]).catch(() => {});
+        }
+      }
+    }
   };
 
   const go = (nextIndex) => {
     const clamped = Math.min(total - 1, Math.max(0, nextIndex));
     if (clamped === index) return;
-    const prevIdx = index;
+    const dir = clamped > index ? 1 : -1;
     index = clamped;
-    animatePageTurn(prevIdx, index);
+    syncView(dir);
   };
 
   deck.querySelectorAll("[data-book-jump]").forEach((btn) => {
@@ -253,15 +155,13 @@
     { passive: true }
   );
 
-  // Mode buttons (if present)
   modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      finishActiveFlip();
       isArticle = btn.dataset.cardModeSet === "article";
-      applyDOMState(index, index);
+      syncView(0);
       window.scrollTo({ top: 0, behavior: "instant" });
     });
   });
 
-  applyDOMState(index, index);
+  syncView(0);
 })();
