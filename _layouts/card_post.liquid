@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.liquid %}
+  </head>
+
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} card-post-page">
+    {% include header.liquid %}
+
+    {% assign tags = page.tags | join: '' %}
+    {% assign cut_count = page.cuts | size %}
+
+    <main class="card-post-shell" role="main" data-card-post>
+      <div class="card-post__topbar">
+        <a class="card-post__back" href="{{ '/blog/' | relative_url }}">&larr; Blog</a>
+        <span class="card-post__running-title" data-running-title aria-hidden="true">{{ page.title }}</span>
+        {% if cut_count > 0 %}
+          <div class="card-post__actions">
+            <button class="card-post__pill" type="button" data-card-mode-toggle aria-pressed="false">
+              Read all
+            </button>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if cut_count > 0 %}
+        <!-- Closed book cover (Page 0) -->
+        <section class="book-cover" data-book-cover aria-label="Book cover">
+          <div class="book-cover__card">
+            {% if page.cover_sketch %}
+              <div class="book-cover__sketch">
+                <canvas data-sketch="{{ page.cover_sketch }}" aria-hidden="true"></canvas>
+              </div>
+            {% endif %}
+            <div class="book-cover__body">
+              <p class="book-cover__meta">{{ page.date | date: '%B %Y' }} &middot; {{ cut_count }} pages</p>
+              <h1 class="book-cover__title">{{ page.title }}</h1>
+              {% if page.description %}
+                <p class="book-cover__subtitle">{{ page.description }}</p>
+              {% endif %}
+            </div>
+            <div class="book-cover__footer">
+              <span class="book-cover__author">{{ site.first_name }} {{ site.last_name }}</span>
+              <button class="book-cover__open" type="button" data-book-open>Open &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Open two-page book spread (Pages 1..N) -->
+        <section class="cut-book" data-cut-deck hidden aria-label="Open book viewer">
+          <div class="cut-book__spread">
+            <!-- Left page: minimal live sketch + guiding line -->
+            <div class="cut-book__left">
+              <div class="cut-deck__viewport">
+                <div class="cut-deck__track" data-cut-track tabindex="0" aria-label="Swipe or press left and right arrow keys to turn pages">
+                  {% for cut in page.cuts %}
+                    <article class="cut-deck__slide" data-cut-slide>
+                      {% if cut.sketch %}
+                        <div class="cut-deck__sketch">
+                          <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
+                          {% if cut.sketch_hint %}
+                            <span class="cut-deck__hint">{{ cut.sketch_hint }}</span>
+                          {% endif %}
+                        </div>
+                      {% elsif cut.visual %}
+                        <figure class="cut-deck__figure">
+                          <img src="{{ cut.visual | relative_url }}" alt="{{ cut.visual_alt | default: cut.title | escape }}" loading="lazy">
+                        </figure>
+                      {% endif %}
+                      <div class="cut-deck__body">
+                        <h2 class="cut-deck__title">{{ cut.title }}</h2>
+                        <div class="cut-deck__summary">{{ cut.summary | markdownify }}</div>
+                      </div>
+                    </article>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right page: flowing story prose -->
+            <aside class="cut-book__right" data-cut-detail-box aria-label="Story text for current page">
+              <div class="cut-detail__panels" data-cut-detail-panels>
+                {% for cut in page.cuts %}
+                  <div class="cut-detail__panel{% if forloop.first %} is-active{% endif %}" data-cut-detail="{{ forloop.index0 }}">
+                    <div class="cut-detail__content">
+                      {{ cut.detail | markdownify }}
+                    </div>
+                    {% if forloop.last and tags != '' %}
+                      <p class="cut-detail__tags">
+                        {% for tag in page.tags %}
+                          <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">#{{ tag }}</a>{% unless forloop.last %} &nbsp;{% endunless %}
+                        {% endfor %}
+                      </p>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            </aside>
+          </div>
+
+          <!-- Single quiet page-turn bar at the bottom of the open book -->
+          <div class="cut-deck__controls">
+            <button class="cut-deck__nav-btn" type="button" data-cut-prev-btn>&larr; Cover</button>
+            <span class="cut-deck__counter" data-cut-counter>1 / {{ cut_count }}</span>
+            <button class="cut-deck__nav-btn" type="button" data-cut-next-btn>Next &rarr;</button>
+          </div>
+        </section>
+
+        <!-- Full vertical essay view -->
+        <section class="cut-article" data-cut-article hidden aria-label="Full essay view">
+          <header class="cut-article__header">
+            <h1 class="post-title">{{ page.title }}</h1>
+            {% if page.description %}
+              <p class="card-post__subtitle">{{ page.description }}</p>
+            {% endif %}
+            <p class="post-meta">
+              {{ page.date | date: '%B %d, %Y' }} &middot; {{ cut_count }} pages
+            </p>
+          </header>
+          {% for cut in page.cuts %}
+            <article class="cut-article__item">
+              <h2 class="cut-article__title">{{ cut.title }}</h2>
+              <div class="cut-article__detail">{{ cut.detail | markdownify }}</div>
+            </article>
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      {% assign trimmed_content = content | strip %}
+      {% if trimmed_content != '' %}
+        <article class="post-content card-post__afterword">
+          <div id="markdown-content">
+            {{ content }}
+          </div>
+        </article>
+      {% endif %}
+    </main>
+
+    {% include scripts.liquid %}
+    <script src="{{ '/assets/js/card-post.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/cut-sketches.js' | relative_url }}" defer></script>
+  </body>
+</html>

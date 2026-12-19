@@ -118,8 +118,8 @@ html.transition,
 html.transition *,
 html.transition *:before,
 html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease !important;
+  transition-delay: 0s !important;
 }
 
 // Copy button
