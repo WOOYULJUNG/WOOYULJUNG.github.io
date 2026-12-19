@@ -60,7 +60,7 @@
     }
 
     if (counter) {
-      counter.textContent = index === 0 ? "Cover" : `${index} / ${contentPages}`;
+      counter.textContent = index === 0 ? "" : `${index} / ${contentPages}`;
     }
 
     if (window.MathJax && window.MathJax.typesetPromise) {
