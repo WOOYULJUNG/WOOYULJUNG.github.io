@@ -28,6 +28,12 @@
     deck.hidden = isArticle || !isOpen;
     if (article) article.hidden = !isArticle;
 
+    modeButtons.forEach((btn) => {
+      const active = (btn.dataset.cardModeSet === "article") === isArticle;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
     detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
     if (detailBox) detailBox.scrollTop = 0;

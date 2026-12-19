@@ -7,32 +7,38 @@ cover_sketch: phase_cover
 tags: dynamicalism attractors hopfield-networks neuro-ai
 categories: research
 references:
-  - authors: "van Gelder, T."
+  - id: vangelder1995
+    authors: "van Gelder, T."
     year: 1995
     title: "What Might Cognition Be, If Not Computation?"
     venue: "The Journal of Philosophy, 92(7), 345–381"
     url: "https://doi.org/10.2307/2941061"
-  - authors: "Zhang, K."
+  - id: zhang1996
+    authors: "Zhang, K."
     year: 1996
     title: "Representation of Spatial Orientation by the Intrinsic Dynamics of the Head-Direction Cell Ensemble: A Theory"
     venue: "Journal of Neuroscience, 16(6), 2112–2126"
     url: "https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996"
-  - authors: "Kim, S. S., Rouault, H., Druckmann, S., & Jayaraman, V."
+  - id: kim2017
+    authors: "Kim, S. S., Rouault, H., Druckmann, S., & Jayaraman, V."
     year: 2017
     title: "Ring Attractor Dynamics in the Drosophila Central Brain"
     venue: "Science, 356(6340), 849–853"
     url: "https://doi.org/10.1126/science.aal4835"
-  - authors: "Hopfield, J. J."
+  - id: hopfield1982
+    authors: "Hopfield, J. J."
     year: 1982
     title: "Neural Networks and Physical Systems with Emergent Collective Computational Abilities"
     venue: "Proceedings of the National Academy of Sciences, 79(8), 2554–2558"
     url: "https://doi.org/10.1073/pnas.79.8.2554"
-  - authors: "LeCun, Y., Chopra, S., Hadsell, R., Ranzato, M., & Huang, F. J."
+  - id: lecun2006
+    authors: "LeCun, Y., Chopra, S., Hadsell, R., Ranzato, M., & Huang, F. J."
     year: 2006
     title: "A Tutorial on Energy-Based Learning"
     venue: "Predicting Structured Data, MIT Press"
     url: "https://yann.lecun.com/exdb/publis/pdf/lecun-06.pdf"
-  - authors: "Ramsauer, H., Schäfl, B., Lehner, J., Seidl, P., Widrich, M., et al."
+  - id: ramsauer2021
+    authors: "Ramsauer, H., Schäfl, B., Lehner, J., Seidl, P., Widrich, M., et al."
     year: 2021
     title: "Hopfield Networks Is All You Need"
     venue: "International Conference on Learning Representations (ICLR)"
@@ -42,6 +48,7 @@ cuts:
     sketch: dynamicalism
     sketch_alt: Contrast between a static one-shot input-output map and a continuous state trajectory evolving in time
     sketch_hint: click right side to drop a state
+    refs: [vangelder1995]
     summary: >
       How does a physical brain think and have conscious experience?
       Dynamicalism views the mind as a system moving continuously in time.
@@ -56,6 +63,7 @@ cuts:
     sketch: brain_ring
     sketch_alt: Ring of neurons tracking the heading direction of a rotating fruit fly
     sketch_hint: click around the ring
+    refs: [zhang1996, kim2017]
     summary: >
       If neural activity is always moving, how does anything stay stable?
       The brain relies on attractors.
@@ -69,6 +77,7 @@ cuts:
   - title: The classical Hopfield network
     sketch: hopfield
     sketch_alt: 9 symmetric binary neurons synced with a 3x3 pattern relaxing into H as energy drops
+    refs: [hopfield1982]
     summary: >
       John Hopfield showed how a simple network of symmetric connections creates stable attractors automatically.
     detail: |
@@ -82,6 +91,7 @@ cuts:
     sketch: recall
     sketch_alt: Double-well energy curve with a masked pixel cue recovering into a clean cat or house as the marble rolls downhill
     sketch_hint: click on the slope
+    refs: [hopfield1982]
     summary: >
       When memories sit at the bottom of energy valleys, the network can recall the whole pattern from a noisy or partial cue.
     detail: |
@@ -95,6 +105,7 @@ cuts:
     sketch: descent
     sketch_alt: Points descending along negative gradients across two-dimensional energy contour rings
     sketch_hint: click to drop a point
+    refs: [lecun2006, ramsauer2021]
     summary: >
       Associative recall is one case of a broader idea: inference as rolling downhill on an energy landscape.
     detail: |
