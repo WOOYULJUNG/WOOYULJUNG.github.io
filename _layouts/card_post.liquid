@@ -16,13 +16,11 @@
 
     <main class="card-post-shell" role="main" data-card-post>
       {% if cut_count > 0 %}
-        <!-- Open two-page book spread: starts already open on Cover + Contents (Page 0) -->
+        <!-- Full-page two-column reader: starts directly on Cover + Contents (Page 0) -->
         <section class="cut-book-wrap" data-cut-deck data-blog-url="{{ '/blog/' | relative_url }}" aria-label="Open book viewer">
           <div class="cut-book">
             <div class="cut-book__spread">
-              <div class="cut-book__gutter" aria-hidden="true"></div>
-              <div class="cut-book__flip-stage" data-book-flip-stage aria-hidden="true"></div>
-              <!-- Left page: Cover (Page 0), then minimal live sketch + guiding line (Pages 1..N), then References -->
+              <!-- Left column: Cover (Page 0), then minimal live sketch + guiding line (Pages 1..N), then References -->
               <div class="cut-book__left">
                 <div class="cut-deck__viewport">
                   <div class="cut-deck__track" data-cut-track tabindex="0" aria-label="Use left and right arrow keys or swipe to turn pages">
