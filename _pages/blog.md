@@ -46,7 +46,7 @@ pagination:
         <span class="blog-card__page blog-card__page--2" aria-hidden="true"></span>
         <span class="blog-card__page blog-card__page--1" aria-hidden="true"></span>
         <div class="blog-card__cover">
-          <a class="blog-card__main" href="{{ post.url | relative_url }}">
+          <div class="blog-card__content">
             {% if card_sketch != '' %}
               <div class="blog-card__sketch">
                 <canvas data-sketch="{{ card_sketch }}" aria-hidden="true"></canvas>
@@ -65,17 +65,27 @@ pagination:
                 <p class="blog-card__desc">{{ post.description }}</p>
               {% endif %}
             </div>
-          </a>
-          <div class="blog-card__footer">
-            <span>{{ site.first_name }} {{ site.last_name }}</span>
+            <div class="blog-card__footer">
+              <span>{{ site.first_name }} {{ site.last_name }}</span>
+              {% if cut_count > 0 %}
+                <span class="blog-card__touch-modes">
+                  <a href="{{ post.url | relative_url }}">Book</a>
+                  <span class="blog-card__sep" aria-hidden="true">|</span>
+                  <a href="{{ post.url | relative_url }}?view=scroll">Scroll</a>
+                </span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="blog-card__overlay">
             {% if cut_count > 0 %}
-              <span class="blog-card__modes">
-                <a class="blog-card__mode" href="{{ post.url | relative_url }}">Book</a>
-                <span class="blog-card__sep" aria-hidden="true">|</span>
-                <a class="blog-card__mode" href="{{ post.url | relative_url }}?view=scroll">Scroll</a>
-              </span>
+              <div class="blog-card__choices">
+                <a class="blog-card__choice" href="{{ post.url | relative_url }}">Book</a>
+                <span class="blog-card__choice-sep" aria-hidden="true">|</span>
+                <a class="blog-card__choice" href="{{ post.url | relative_url }}?view=scroll">Scroll</a>
+              </div>
             {% else %}
-              <a class="blog-card__mode" href="{{ post.url | relative_url }}">Read &rarr;</a>
+              <a class="blog-card__choice" href="{{ post.url | relative_url }}">Read</a>
             {% endif %}
           </div>
         </div>

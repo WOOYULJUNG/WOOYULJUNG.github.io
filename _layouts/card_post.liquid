@@ -16,13 +16,6 @@
 
     <main class="card-post-shell" role="main" data-card-post>
       {% if cut_count > 0 %}
-        <!-- Minimal typographic reading-mode switch aligned to the navbar -->
-        <div class="card-mode-switch" role="group" aria-label="Reading mode">
-          <button class="card-mode-switch__btn is-active" type="button" data-card-mode-set="book" aria-pressed="true">Book</button>
-          <span class="card-mode-switch__sep" aria-hidden="true">|</span>
-          <button class="card-mode-switch__btn" type="button" data-card-mode-set="article" aria-pressed="false">Scroll</button>
-        </div>
-
         <!-- Open two-page book spread: starts already open on Cover + Contents (Page 0) -->
         <section class="cut-book" data-cut-deck aria-label="Open book viewer">
           <div class="cut-book__spread">
