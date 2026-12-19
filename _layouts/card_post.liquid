@@ -19,6 +19,7 @@
         <!-- Open two-page book spread: starts already open on Cover + Contents (Page 0) -->
         <section class="cut-book" data-cut-deck aria-label="Open book viewer">
           <div class="cut-book__spread">
+            <span class="cut-book__crease" data-book-crease aria-hidden="true"></span>
             <!-- Left page: Cover (Page 0), then minimal live sketch + guiding line (Pages 1..N), then References -->
             <div class="cut-book__left">
               <div class="cut-deck__viewport">
@@ -236,6 +237,7 @@
     </main>
 
     {% include scripts.liquid %}
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="{{ '/assets/js/card-post.js' | relative_url | bust_file_cache }}" defer></script>
     <script src="{{ '/assets/js/cut-sketches.js' | relative_url | bust_file_cache }}" defer></script>
   </body>

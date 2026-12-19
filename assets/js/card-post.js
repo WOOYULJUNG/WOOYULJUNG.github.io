@@ -15,6 +15,11 @@
   const counter = deck.querySelector("[data-cut-counter]");
   const detailBox = deck.querySelector("[data-cut-detail-box]");
   const detailPanels = Array.from(deck.querySelectorAll("[data-cut-detail]"));
+  const crease = deck.querySelector("[data-book-crease]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && typeof window.gsap !== "undefined") {
+    deck.classList.add("is-gsap");
+  }
 
   const total = slides.length;
   const contentPages = Math.max(1, total - 1);
@@ -22,7 +27,7 @@
   let isArticle = params.get("view") === "scroll";
   let index = 0;
 
-  const syncView = () => {
+  const syncView = (dir = 0) => {
     deck.hidden = isArticle;
     if (article) article.hidden = !isArticle;
 
@@ -35,6 +40,42 @@
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
     detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
     if (detailBox) detailBox.scrollTop = 0;
+
+    if (dir !== 0 && !isArticle && !reduceMotion && typeof window.gsap !== "undefined") {
+      const { gsap } = window;
+      const activeSlide = slides[index];
+      const activePanel = detailPanels[index];
+      if (activeSlide) {
+        gsap.fromTo(
+          activeSlide,
+          { x: dir * 18, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.34, ease: "power3.out", overwrite: "auto", clearProps: "transform" }
+        );
+      }
+      if (activePanel) {
+        gsap.fromTo(
+          activePanel,
+          { x: dir * 24, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.38, delay: 0.03, ease: "power3.out", overwrite: "auto", clearProps: "transform" }
+        );
+      }
+      if (crease) {
+        gsap.fromTo(
+          crease,
+          { opacity: 0, xPercent: -50 + dir * 25 },
+          {
+            opacity: 0.16,
+            xPercent: -50,
+            duration: 0.16,
+            ease: "power2.out",
+            overwrite: "auto",
+            onComplete: () => {
+              gsap.to(crease, { opacity: 0, xPercent: -50 - dir * 25, duration: 0.2, ease: "power2.in" });
+            },
+          }
+        );
+      }
+    }
 
     if (prevBtn) {
       prevBtn.disabled = index === 0;
@@ -64,8 +105,11 @@
   };
 
   const go = (nextIndex) => {
-    index = Math.min(total - 1, Math.max(0, nextIndex));
-    syncView();
+    const clamped = Math.min(total - 1, Math.max(0, nextIndex));
+    if (clamped === index) return;
+    const dir = clamped > index ? 1 : -1;
+    index = clamped;
+    syncView(dir);
   };
 
   deck.querySelectorAll("[data-book-jump]").forEach((btn) => {

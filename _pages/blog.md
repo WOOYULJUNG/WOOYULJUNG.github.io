@@ -42,9 +42,12 @@ pagination:
       {% endif %}
 
       <article class="blog-card">
-        <span class="blog-card__page blog-card__page--3" aria-hidden="true"></span>
-        <span class="blog-card__page blog-card__page--2" aria-hidden="true"></span>
-        <span class="blog-card__page blog-card__page--1" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--6" data-page="6" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--5" data-page="5" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--4" data-page="4" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--3" data-page="3" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--2" data-page="2" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--1" data-page="1" aria-hidden="true"></span>
         <div class="blog-card__cover">
           <div class="blog-card__content">
             {% if card_sketch != '' %}
@@ -78,6 +81,7 @@ pagination:
           </div>
 
           <div class="blog-card__overlay">
+            <a class="blog-card__backdrop" href="{{ post.url | relative_url }}" aria-label="Open {{ post.title | escape }} in Book view"></a>
             {% if cut_count > 0 %}
               <div class="blog-card__choices">
                 <a class="blog-card__choice" href="{{ post.url | relative_url }}">Book</a>
@@ -98,4 +102,6 @@ pagination:
   {% endif %}
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
 <script src="{{ '/assets/js/cut-sketches.js' | relative_url | bust_file_cache }}" defer></script>
+<script src="{{ '/assets/js/blog-shelf.js' | relative_url | bust_file_cache }}" defer></script>
