@@ -853,7 +853,7 @@ body.card-post-page {
   border-bottom: 1px solid var(--global-divider-color);
 }
 
-.cut-article__item:last-child {
+.cut-article__item:last-of-type {
   border-bottom: 0;
 }
 
