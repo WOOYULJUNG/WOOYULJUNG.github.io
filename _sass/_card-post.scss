@@ -7,29 +7,107 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 .blog-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.75rem;
   margin-top: 1.75rem;
 }
 
 .blog-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+}
+
+.blog-card__page {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 3px 10px 10px 3px;
+  background: var(--global-bg-color);
+  transform-origin: 0% 50%;
+  pointer-events: none;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease;
+}
+
+.blog-card__page--3 {
+  z-index: 1;
+  transform: translateX(3px);
+  transition-delay: 85ms;
+}
+
+.blog-card__page--2 {
+  z-index: 2;
+  transform: translateX(2px);
+  transition-delay: 45ms;
+}
+
+.blog-card__page--1 {
+  z-index: 3;
+  transform: translateX(1px);
+  transition-delay: 15ms;
+}
+
+.blog-card__cover {
+  position: relative;
+  z-index: 4;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 3 / 4;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border: 1px solid var(--global-divider-color);
   border-left-width: 4px;
   border-radius: 3px 10px 10px 3px;
   background: var(--global-bg-color);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-  color: inherit;
-  text-decoration: none !important;
-  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  transform-origin: 0% 50%;
+  backface-visibility: hidden;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 380ms ease;
 }
 
-.blog-card:hover {
+.blog-card:hover .blog-card__page--3,
+.blog-card:focus-within .blog-card__page--3 {
+  transform: translateX(12px) rotateY(-4deg);
+  box-shadow: 4px 10px 22px rgba(0, 0, 0, 0.04);
+  transition-delay: 95ms;
+}
+
+.blog-card:hover .blog-card__page--2,
+.blog-card:focus-within .blog-card__page--2 {
+  transform: translateX(8px) rotateY(-9deg);
+  box-shadow: 3px 8px 18px rgba(0, 0, 0, 0.04);
+  transition-delay: 50ms;
+}
+
+.blog-card:hover .blog-card__page--1,
+.blog-card:focus-within .blog-card__page--1 {
+  transform: translateX(4px) rotateY(-13deg);
+  box-shadow: 2px 6px 14px rgba(0, 0, 0, 0.04);
+  transition-delay: 20ms;
+}
+
+.blog-card:hover .blog-card__cover,
+.blog-card:focus-within .blog-card__cover {
   border-color: var(--global-text-color-light);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+  transform: rotateY(-17deg);
+  box-shadow: 10px 14px 28px rgba(0, 0, 0, 0.08);
+  transition-delay: 0ms;
+}
+
+.blog-card__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  color: inherit;
+  text-decoration: none !important;
+}
+
+.blog-card__main:hover {
+  color: inherit;
+  text-decoration: none !important;
 }
 
 .blog-card__sketch {
@@ -116,9 +194,28 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   font-size: 0.75rem;
 }
 
-.blog-card__read {
+.blog-card__modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.blog-card__mode {
   color: var(--global-text-color);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.blog-card__mode:hover {
+  color: var(--global-theme-color);
+  border-bottom-color: var(--global-theme-color);
+}
+
+.blog-card__sep {
+  color: var(--global-divider-color);
+  font-size: 0.72rem;
 }
 
 /* ---- Full-screen shell for card_post ---- */

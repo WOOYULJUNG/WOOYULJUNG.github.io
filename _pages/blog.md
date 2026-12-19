@@ -41,30 +41,45 @@ pagination:
         {% endif %}
       {% endif %}
 
-      <a class="blog-card" href="{{ post.url | relative_url }}">
-        {% if card_sketch != '' %}
-          <div class="blog-card__sketch">
-            <canvas data-sketch="{{ card_sketch }}" aria-hidden="true"></canvas>
+      <article class="blog-card">
+        <span class="blog-card__page blog-card__page--3" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--2" aria-hidden="true"></span>
+        <span class="blog-card__page blog-card__page--1" aria-hidden="true"></span>
+        <div class="blog-card__cover">
+          <a class="blog-card__main" href="{{ post.url | relative_url }}">
+            {% if card_sketch != '' %}
+              <div class="blog-card__sketch">
+                <canvas data-sketch="{{ card_sketch }}" aria-hidden="true"></canvas>
+              </div>
+            {% elsif card_visual %}
+              <figure class="blog-card__figure">
+                <img src="{{ card_visual | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
+              </figure>
+            {% endif %}
+            <div class="blog-card__body">
+              <p class="blog-card__meta">
+                {{ post.date | date: '%B %Y' }}{% if cut_count > 0 %} &middot; {{ cut_count }} pages{% endif %}
+              </p>
+              <h2 class="blog-card__title">{{ post.title }}</h2>
+              {% if post.description %}
+                <p class="blog-card__desc">{{ post.description }}</p>
+              {% endif %}
+            </div>
+          </a>
+          <div class="blog-card__footer">
+            <span>{{ site.first_name }} {{ site.last_name }}</span>
+            {% if cut_count > 0 %}
+              <span class="blog-card__modes">
+                <a class="blog-card__mode" href="{{ post.url | relative_url }}">Book</a>
+                <span class="blog-card__sep" aria-hidden="true">|</span>
+                <a class="blog-card__mode" href="{{ post.url | relative_url }}?view=scroll">Scroll</a>
+              </span>
+            {% else %}
+              <a class="blog-card__mode" href="{{ post.url | relative_url }}">Read &rarr;</a>
+            {% endif %}
           </div>
-        {% elsif card_visual %}
-          <figure class="blog-card__figure">
-            <img src="{{ card_visual | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
-          </figure>
-        {% endif %}
-        <div class="blog-card__body">
-          <p class="blog-card__meta">
-            {{ post.date | date: '%B %Y' }}{% if cut_count > 0 %} &middot; {{ cut_count }} pages{% endif %}
-          </p>
-          <h2 class="blog-card__title">{{ post.title }}</h2>
-          {% if post.description %}
-            <p class="blog-card__desc">{{ post.description }}</p>
-          {% endif %}
         </div>
-        <div class="blog-card__footer">
-          <span>{{ site.first_name }} {{ site.last_name }}</span>
-          <span class="blog-card__read">Open &rarr;</span>
-        </div>
-      </a>
+      </article>
     {% endfor %}
   </div>
 

@@ -18,7 +18,8 @@
 
   const total = slides.length;
   const contentPages = Math.max(1, total - 1);
-  let isArticle = false;
+  const params = new URLSearchParams(window.location.search);
+  let isArticle = params.get("view") === "scroll";
   let index = 0;
 
   const syncView = () => {
@@ -46,11 +47,18 @@
       counter.textContent = index === 0 ? "Cover" : `${index} / ${contentPages}`;
     }
 
-    if (window.MathJax && window.MathJax.typesetPromise && !isArticle) {
-      const activePanel = detailPanels[index];
-      if (activePanel && !activePanel.dataset.mathTypeset) {
-        activePanel.dataset.mathTypeset = "1";
-        window.MathJax.typesetPromise([activePanel]).catch(() => {});
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      if (isArticle) {
+        if (article && !article.dataset.mathTypeset) {
+          article.dataset.mathTypeset = "1";
+          window.MathJax.typesetPromise([article]).catch(() => {});
+        }
+      } else {
+        const activePanel = detailPanels[index];
+        if (activePanel && !activePanel.dataset.mathTypeset) {
+          activePanel.dataset.mathTypeset = "1";
+          window.MathJax.typesetPromise([activePanel]).catch(() => {});
+        }
       }
     }
   };

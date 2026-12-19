@@ -13,6 +13,12 @@ references:
     title: "What Might Cognition Be, If Not Computation?"
     venue: "The Journal of Philosophy, 92(7), 345–381"
     url: "https://doi.org/10.2307/2941061"
+  - id: khona2022
+    authors: "Khona, M., & Fiete, I. R."
+    year: 2022
+    title: "Attractor and Integrator Networks in the Brain"
+    venue: "Nature Reviews Neuroscience, 23, 744–766"
+    url: "https://doi.org/10.1038/s41583-022-00642-0"
   - id: zhang1996
     authors: "Zhang, K."
     year: 1996
@@ -63,14 +69,14 @@ cuts:
     sketch: brain_ring
     sketch_alt: Ring of neurons tracking the heading direction of a rotating fruit fly
     sketch_hint: click around the ring
-    refs: [zhang1996, kim2017]
+    refs: [khona2022, zhang1996, kim2017]
     summary: >
       If neural activity is always moving, how does anything stay stable?
       The brain relies on attractors.
     detail: |
       If neural activity is constantly changing, a natural question comes up right away. How does the brain hold onto anything steadily, like a memory or a sense of direction, even when sensory input disappears or noise creeps in?
 
-      In dynamical systems, stability comes from *attractors*, regions of state space that nearby trajectories are pulled into. Some attractors are isolated points that hold distinct choices or memories. Others are continuous shapes, like a line or a ring, where activity can slide smoothly without decaying.
+      In dynamical systems, stability comes from *attractors*, regions of state space that nearby trajectories are pulled into ([Khona & Fiete, 2022](https://doi.org/10.1038/s41583-022-00642-0)). Some attractors are isolated points that hold distinct choices or memories. Others are continuous shapes, like a line or a ring, where activity can slide smoothly without decaying.
 
       A clean biological example is the head-direction system in *Drosophila* ([Zhang, 1996](https://doi.org/10.1523/JNEUROSCI.16-06-02112.1996); [Kim et al., 2017](https://doi.org/10.1126/science.aal4835)). A ring of neurons maintains a localized bump of activity that rotates around the ring as the fly turns, letting it keep track of its heading even in total darkness.
 
