@@ -3,7 +3,7 @@ layout: default
 permalink: /cv/
 title: CV
 nav: true
-nav_order: 2
+nav_order: 3
 cv_pdf: /assets/pdf/CV.pdf
 redirect: /assets/pdf/CV.pdf
 redirect_delay: 0
