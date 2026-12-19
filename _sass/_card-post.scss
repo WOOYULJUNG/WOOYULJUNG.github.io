@@ -644,11 +644,12 @@ body.card-post-page {
 /* ---- Clean full-page two-column reader (no skeuomorphic book box or paper tint) ---- */
 
 .cut-book-wrap {
+  position: relative;
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   width: 100%;
-  height: calc(100vh - 96px);
+  height: calc(100vh - 76px);
   min-height: 540px;
   margin: 0 auto;
 }
@@ -791,6 +792,7 @@ html[data-theme="dark"] .cut-book__leaf-face {
   flex-direction: column;
   min-width: 0;
   border-right: 1px solid var(--global-divider-color);
+  cursor: pointer;
 }
 
 .cut-deck__progress {
@@ -1032,14 +1034,21 @@ html[data-theme="dark"] .cut-book__leaf-face {
   visibility: hidden;
 }
 
-/* Quiet page-turn bar at the bottom of the full-page view */
+/* Subtle floating page number with zero bottom bar */
 
-.cut-deck__controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.95rem clamp(1rem, 2.8vw, 2.75rem) 0.25rem;
-  border-top: 1px solid var(--global-divider-color);
+.cut-deck__page-indicator {
+  position: fixed;
+  bottom: 0.9rem;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  color: var(--global-text-color-light);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
 }
 
 .cut-deck__nav-btn {
@@ -1114,6 +1123,7 @@ html[data-theme="dark"] .cut-book__leaf-face {
   padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.75rem, 3.2vw, 3rem);
   background: transparent;
   overflow-y: auto;
+  cursor: pointer;
 }
 
 .cut-detail__panels {

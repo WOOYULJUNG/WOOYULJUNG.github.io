@@ -1,4 +1,5 @@
-// Deterministic open-book viewer with subtle GSAP page transitions and ← Blog on Cover.
+// Deterministic full-page two-column reader: click left/right half of screen to turn pages
+// (left half on Cover returns to /blog/), plus keyboard arrows and touch swipe.
 (() => {
   const root = document.querySelector("[data-card-post]");
   if (!root) return;
@@ -9,8 +10,6 @@
   if (!deck) return;
 
   const slides = Array.from(deck.querySelectorAll("[data-cut-slide]"));
-  const prevBtn = deck.querySelector("[data-cut-prev-btn]");
-  const nextBtn = deck.querySelector("[data-cut-next-btn]");
   const counter = deck.querySelector("[data-cut-counter]");
   const detailBox = deck.querySelector("[data-cut-detail-box]");
   const detailPanels = Array.from(deck.querySelectorAll("[data-cut-detail]"));
@@ -60,15 +59,6 @@
       }
     }
 
-    if (prevBtn) {
-      prevBtn.disabled = false;
-      if (index === 0) prevBtn.innerHTML = "&larr; Blog";
-      else if (index === 1) prevBtn.innerHTML = "&larr; Cover";
-      else prevBtn.innerHTML = "&larr; Prev";
-    }
-    if (nextBtn) {
-      nextBtn.disabled = index === total - 1;
-    }
     if (counter) {
       counter.textContent = index === 0 ? "Cover" : `${index} / ${contentPages}`;
     }
@@ -97,21 +87,39 @@
     syncView(dir);
   };
 
-  deck.querySelectorAll("[data-book-jump]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = Number(btn.dataset.bookJump);
-      if (!Number.isNaN(target)) go(target);
-    });
-  });
-
-  prevBtn?.addEventListener("click", () => {
+  const goPrev = () => {
     if (index === 0) {
       window.location.href = blogUrl;
       return;
     }
     go(index - 1);
+  };
+
+  deck.querySelectorAll("[data-book-jump]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const target = Number(btn.dataset.bookJump);
+      if (!Number.isNaN(target)) go(target);
+    });
   });
-  nextBtn?.addEventListener("click", () => go(index + 1));
+
+  // Click anywhere on the left half -> previous page (or /blog/ on Cover); right half -> next page
+  deck.addEventListener("click", (event) => {
+    if (isArticle) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest("a, button, input, textarea, select, canvas, .cut-deck__sketch")) return;
+
+    const sel = window.getSelection && window.getSelection().toString();
+    if (sel && sel.trim().length > 0) return;
+
+    const rect = deck.getBoundingClientRect();
+    const midX = rect.left + rect.width * 0.5;
+    if (event.clientX < midX) {
+      goPrev();
+    } else {
+      go(index + 1);
+    }
+  });
 
   // Keyboard navigation
   document.addEventListener("keydown", (event) => {

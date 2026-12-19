@@ -5,6 +5,12 @@
 // great day") that pops after a few seconds.
 (() => {
   if (window.__fishInitialized) return;
+  if (
+    document.body.classList.contains("card-post-page") &&
+    new URLSearchParams(window.location.search).get("view") !== "scroll"
+  ) {
+    return;
+  }
   window.__fishInitialized = true;
 
   const palette = ["#7fb0e6", "#f2a07e"];
