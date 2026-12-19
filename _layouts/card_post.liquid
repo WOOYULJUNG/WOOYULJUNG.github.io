@@ -9,6 +9,7 @@
 
     {% assign tags = page.tags | join: '' %}
     {% assign cut_count = page.cuts | size %}
+    {% assign ref_count = page.references | size %}
 
     <main class="card-post-shell" role="main" data-card-post>
       <div class="card-post__topbar">
@@ -24,25 +25,41 @@
       </div>
 
       {% if cut_count > 0 %}
-        <!-- Closed book cover (Page 0) -->
-        <section class="book-cover" data-book-cover aria-label="Book cover">
-          <div class="book-cover__card">
-            {% if page.cover_sketch %}
-              <div class="book-cover__sketch">
-                <canvas data-sketch="{{ page.cover_sketch }}" aria-hidden="true"></canvas>
-              </div>
-            {% endif %}
-            <div class="book-cover__body">
-              <p class="book-cover__meta">{{ page.date | date: '%B %Y' }} &middot; {{ cut_count }} pages</p>
-              <h1 class="book-cover__title">{{ page.title }}</h1>
-              {% if page.description %}
-                <p class="book-cover__subtitle">{{ page.description }}</p>
+        <!-- Closed book cover + Table of Contents beside it -->
+        <section class="book-cover" data-book-cover aria-label="Book cover and contents">
+          <div class="book-cover__layout">
+            <div class="book-cover__card">
+              {% if page.cover_sketch %}
+                <div class="book-cover__sketch">
+                  <canvas data-sketch="{{ page.cover_sketch }}" aria-hidden="true"></canvas>
+                </div>
               {% endif %}
+              <div class="book-cover__body">
+                <p class="book-cover__meta">{{ page.date | date: '%B %Y' }} &middot; {{ cut_count }} pages</p>
+                <h1 class="book-cover__title">{{ page.title }}</h1>
+                {% if page.description %}
+                  <p class="book-cover__subtitle">{{ page.description }}</p>
+                {% endif %}
+              </div>
+              <div class="book-cover__footer">
+                <span class="book-cover__author">{{ site.first_name }} {{ site.last_name }}</span>
+                <button class="book-cover__open" type="button" data-book-open>Open &rarr;</button>
+              </div>
             </div>
-            <div class="book-cover__footer">
-              <span class="book-cover__author">{{ site.first_name }} {{ site.last_name }}</span>
-              <button class="book-cover__open" type="button" data-book-open>Open &rarr;</button>
-            </div>
+
+            <nav class="book-toc" aria-label="Table of contents">
+              <p class="book-toc__heading">Contents</p>
+              <ol class="book-toc__list">
+                {% for cut in page.cuts %}
+                  <li>
+                    <button class="book-toc__item" type="button" data-book-jump="{{ forloop.index0 }}">
+                      <span class="book-toc__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
+                      <span class="book-toc__title">{{ cut.title }}</span>
+                    </button>
+                  </li>
+                {% endfor %}
+              </ol>
+            </nav>
           </div>
         </section>
 
@@ -52,7 +69,7 @@
             <!-- Left page: minimal live sketch + guiding line -->
             <div class="cut-book__left">
               <div class="cut-deck__viewport">
-                <div class="cut-deck__track" data-cut-track tabindex="0" aria-label="Swipe or press left and right arrow keys to turn pages">
+                <div class="cut-deck__track" data-cut-track tabindex="0" aria-label="Use left and right arrow keys or swipe to turn pages">
                   {% for cut in page.cuts %}
                     <article class="cut-deck__slide{% if forloop.first %} is-active{% endif %}" data-cut-slide="{{ forloop.index0 }}">
                       {% if cut.sketch %}
@@ -85,6 +102,24 @@
                     <div class="cut-detail__content">
                       {{ cut.detail | markdownify }}
                     </div>
+                    {% if forloop.last and ref_count > 0 %}
+                      <div class="cut-refs">
+                        <p class="cut-refs__heading">References</p>
+                        <ol class="cut-refs__list">
+                          {% for ref in page.references %}
+                            <li>
+                              {{ ref.authors }} ({{ ref.year }}).
+                              {% if ref.url %}
+                                <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer"><em>{{ ref.title }}</em></a>.
+                              {% else %}
+                                <em>{{ ref.title }}</em>.
+                              {% endif %}
+                              {{ ref.venue }}.
+                            </li>
+                          {% endfor %}
+                        </ol>
+                      </div>
+                    {% endif %}
                     {% if forloop.last and tags != '' %}
                       <p class="cut-detail__tags">
                         {% for tag in page.tags %}
@@ -106,7 +141,7 @@
           </div>
         </section>
 
-        <!-- Full vertical essay view -->
+        <!-- Full vertical essay view (with compact sketches + references) -->
         <section class="cut-article" data-cut-article hidden aria-label="Full essay view">
           <header class="cut-article__header">
             <h1 class="post-title">{{ page.title }}</h1>
@@ -120,9 +155,36 @@
           {% for cut in page.cuts %}
             <article class="cut-article__item">
               <h2 class="cut-article__title">{{ cut.title }}</h2>
+              {% if cut.sketch %}
+                <div class="cut-article__sketch">
+                  <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
+                </div>
+              {% elsif cut.visual %}
+                <figure class="cut-article__figure cut-article__figure--compact">
+                  <img src="{{ cut.visual | relative_url }}" alt="{{ cut.visual_alt | default: cut.title | escape }}" loading="lazy">
+                </figure>
+              {% endif %}
               <div class="cut-article__detail">{{ cut.detail | markdownify }}</div>
             </article>
           {% endfor %}
+          {% if ref_count > 0 %}
+            <section class="cut-refs cut-refs--article" aria-label="References">
+              <h2 class="cut-refs__article-heading">References</h2>
+              <ol class="cut-refs__list">
+                {% for ref in page.references %}
+                  <li>
+                    {{ ref.authors }} ({{ ref.year }}).
+                    {% if ref.url %}
+                      <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer"><em>{{ ref.title }}</em></a>.
+                    {% else %}
+                      <em>{{ ref.title }}</em>.
+                    {% endif %}
+                    {{ ref.venue }}.
+                  </li>
+                {% endfor %}
+              </ol>
+            </section>
+          {% endif %}
         </section>
       {% endif %}
 

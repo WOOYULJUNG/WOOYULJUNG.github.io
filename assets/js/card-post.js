@@ -16,6 +16,7 @@
   const prevBtn = deck.querySelector("[data-cut-prev-btn]");
   const nextBtn = deck.querySelector("[data-cut-next-btn]");
   const counter = deck.querySelector("[data-cut-counter]");
+  const detailBox = deck.querySelector("[data-cut-detail-box]");
   const detailPanels = Array.from(deck.querySelectorAll("[data-cut-detail]"));
 
   const total = slides.length;
@@ -32,6 +33,7 @@
 
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
     detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
+    if (detailBox) detailBox.scrollTop = 0;
 
     const atStart = index === 0;
     const atEnd = index === total - 1;
@@ -75,6 +77,12 @@
   cover?.querySelector(".book-cover__card")?.addEventListener("click", (e) => {
     if (e.target.closest("a, button")) return;
     openBook();
+  });
+  cover?.querySelectorAll("[data-book-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = Number(btn.dataset.bookJump);
+      if (!Number.isNaN(target)) go(target);
+    });
   });
 
   prevBtn?.addEventListener("click", () => go(index - 1));

@@ -639,7 +639,7 @@
       ctx.font = labelFont;
       ctx.fillStyle = pal.muted;
       ctx.textAlign = "center";
-      ctx.fillText("9 symmetric neurons (Wij = Wji)", lcx, h * 0.93);
+      ctx.fillText("9 symmetric neurons (Wij = Wji)", lcx, h * 0.9);
 
       // Right: Energy E(σ) stepping strictly downward
       const ex0 = w * 0.59;
@@ -691,9 +691,9 @@
       ctx.fillStyle = settled ? pal.ink : pal.muted;
       ctx.textAlign = "center";
       ctx.fillText(
-        settled ? "settled on H  ·  click to randomize" : "random init  ·  each flip lowers E",
+        settled ? "settled on H · click to randomize" : "random init · each flip lowers E",
         (ex0 + ex1) * 0.5,
-        h * 0.93
+        h * 0.9
       );
     };
   }
@@ -1062,10 +1062,11 @@
       });
 
       // Quiet center label
-      ctx.font = "italic 14px 'Iowan Old Style', Georgia, serif";
+      ctx.font = "italic 13.5px 'Iowan Old Style', Georgia, serif";
       ctx.fillStyle = pal.ink;
       ctx.textAlign = "center";
-      ctx.fillText("dynamics", cx, cy + 6);
+      ctx.fillText("attractor", cx, cy - 2);
+      ctx.fillText("dynamics", cx, cy + 14);
 
       // Vertices + labels
       verts.forEach((v, idx) => {
