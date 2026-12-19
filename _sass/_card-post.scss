@@ -1283,7 +1283,7 @@ body.card-post-page {
 
 /* ---- Responsive ---- */
 
-@media (hover: none) {
+@media (hover: none) and (pointer: coarse) {
   .cut-deck__arrow {
     display: none;
   }
