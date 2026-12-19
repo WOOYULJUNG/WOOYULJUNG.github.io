@@ -533,6 +533,14 @@ body.card-post-page {
   color: var(--global-theme-color);
 }
 
+.book-toc__hint {
+  margin: 1.35rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
 .book-toc__num {
   flex-shrink: 0;
   color: var(--global-text-color-light);
