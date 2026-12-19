@@ -8,8 +8,7 @@
   const openBtn = root.querySelector("[data-book-open]");
   const deck = root.querySelector("[data-cut-deck]");
   const article = root.querySelector("[data-cut-article]");
-  const modeToggle = root.querySelector("[data-card-mode-toggle]");
-  const runningTitle = root.querySelector("[data-running-title]");
+  const modeButtons = Array.from(root.querySelectorAll("[data-card-mode-set]"));
   if (!deck) return;
 
   const slides = Array.from(deck.querySelectorAll("[data-cut-slide]"));
@@ -21,15 +20,13 @@
 
   const total = slides.length;
   let isOpen = !cover;
+  let isArticle = false;
   let index = 0;
 
   const syncView = () => {
-    const isArticle = modeToggle?.getAttribute("aria-pressed") === "true";
-
     if (cover) cover.hidden = isArticle || isOpen;
     deck.hidden = isArticle || !isOpen;
     if (article) article.hidden = !isArticle;
-    if (runningTitle) runningTitle.classList.toggle("is-visible", !isArticle && isOpen);
 
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
     detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
@@ -90,7 +87,6 @@
 
   // Keyboard navigation
   document.addEventListener("keydown", (event) => {
-    const isArticle = modeToggle?.getAttribute("aria-pressed") === "true";
     if (isArticle) return;
     if (event.target.closest("input, textarea, select")) return;
 
@@ -139,16 +135,16 @@
     { passive: true }
   );
 
-  // Toggle between Book view and vertical Read-all essay view
-  modeToggle?.addEventListener("click", () => {
-    const isArticle = modeToggle.getAttribute("aria-pressed") === "true";
-    const nextArticle = !isArticle;
-    modeToggle.setAttribute("aria-pressed", nextArticle ? "true" : "false");
-    modeToggle.textContent = nextArticle ? "Book view" : "Read all";
-    syncView();
-    if (nextArticle && window.MathJax && window.MathJax.typesetPromise) {
-      window.MathJax.typesetPromise([article]).catch(() => {});
-    }
+  // Switch cleanly between Book view and vertical Read-all essay view
+  modeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      isArticle = btn.dataset.cardModeSet === "article";
+      syncView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (isArticle && window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([article]).catch(() => {});
+      }
+    });
   });
 
   syncView();

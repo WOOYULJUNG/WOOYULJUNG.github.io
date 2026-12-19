@@ -12,18 +12,6 @@
     {% assign ref_count = page.references | size %}
 
     <main class="card-post-shell" role="main" data-card-post>
-      <div class="card-post__topbar">
-        <a class="card-post__back" href="{{ '/blog/' | relative_url }}">&larr; Blog</a>
-        <span class="card-post__running-title" data-running-title aria-hidden="true">{{ page.title }}</span>
-        {% if cut_count > 0 %}
-          <div class="card-post__actions">
-            <button class="card-post__pill" type="button" data-card-mode-toggle aria-pressed="false">
-              Read all
-            </button>
-          </div>
-        {% endif %}
-      </div>
-
       {% if cut_count > 0 %}
         <!-- Closed book cover + Table of Contents beside it -->
         <section class="book-cover" data-book-cover aria-label="Book cover and contents">
@@ -59,6 +47,7 @@
                   </li>
                 {% endfor %}
               </ol>
+              <button class="book-toc__mode" type="button" data-card-mode-set="article">Read all &rarr;</button>
             </nav>
           </div>
         </section>
@@ -136,7 +125,11 @@
           <!-- Single quiet page-turn bar at the bottom of the open book -->
           <div class="cut-deck__controls">
             <button class="cut-deck__nav-btn" type="button" data-cut-prev-btn>&larr; Cover</button>
-            <span class="cut-deck__counter" data-cut-counter>1 / {{ cut_count }}</span>
+            <div class="cut-deck__center">
+              <span class="cut-deck__counter" data-cut-counter>1 / {{ cut_count }}</span>
+              <span class="cut-deck__dot" aria-hidden="true">&middot;</span>
+              <button class="cut-deck__mode-link" type="button" data-card-mode-set="article">Read all</button>
+            </div>
             <button class="cut-deck__nav-btn" type="button" data-cut-next-btn>Next &rarr;</button>
           </div>
         </section>
@@ -149,7 +142,8 @@
               <p class="card-post__subtitle">{{ page.description }}</p>
             {% endif %}
             <p class="post-meta">
-              {{ page.date | date: '%B %d, %Y' }} &middot; {{ cut_count }} pages
+              {{ page.date | date: '%B %d, %Y' }} &middot; {{ cut_count }} pages &middot;
+              <button class="cut-article__mode-link" type="button" data-card-mode-set="book">Book view</button>
             </p>
           </header>
           {% for cut in page.cuts %}

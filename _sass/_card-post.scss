@@ -132,7 +132,7 @@ body.card-post-page {
   flex-direction: column;
   width: 100%;
   min-height: calc(100vh - 57px);
-  padding: 0.85rem clamp(1rem, 2.8vw, 2.75rem) 1.5rem;
+  padding: 1.25rem clamp(1rem, 2.8vw, 2.75rem) 1.5rem;
   box-sizing: border-box;
 }
 
@@ -222,8 +222,8 @@ body.card-post-page {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: calc(100vh - 135px);
-  padding: 0.5rem 0 1.5rem;
+  min-height: calc(100vh - 102px);
+  padding: 0.25rem 0 1rem;
 }
 
 .book-cover[hidden],
@@ -310,6 +310,22 @@ body.card-post-page {
   font-family: $book-serif;
   font-size: 0.98rem;
   line-height: 1.38;
+}
+
+.book-toc__mode {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.book-toc__mode:hover {
+  color: var(--global-text-color);
 }
 
 .book-cover__card:hover {
@@ -399,10 +415,10 @@ body.card-post-page {
   flex-direction: column;
   width: 100%;
   max-width: 1680px;
-  height: calc(100vh - 130px);
+  height: calc(100vh - 104px);
   min-height: 540px;
-  max-height: 780px;
-  margin: 0 auto;
+  max-height: 820px;
+  margin: auto;
   border: 1px solid var(--global-divider-color);
   border-radius: 10px;
   background: var(--global-bg-color);
@@ -669,11 +685,48 @@ body.card-post-page {
   cursor: default;
 }
 
+.cut-deck__center {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .cut-deck__counter {
   color: var(--global-text-color-light);
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
+}
+
+.cut-deck__dot {
+  color: var(--global-divider-color);
+  font-size: 0.85rem;
+}
+
+.cut-deck__mode-link,
+.cut-article__mode-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font-size: inherit;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.cut-deck__mode-link {
+  font-size: 0.8rem;
+}
+
+.cut-article__mode-link {
+  text-decoration: underline;
+  text-decoration-color: var(--global-divider-color);
+  text-underline-offset: 3px;
+}
+
+.cut-deck__mode-link:hover,
+.cut-article__mode-link:hover {
+  color: var(--global-text-color);
 }
 
 /* Right page: facing book notes */
