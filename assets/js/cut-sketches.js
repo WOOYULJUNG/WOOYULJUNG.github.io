@@ -1011,9 +1011,10 @@
     };
 
     return (ctx, w, h, _dt, pal) => {
+      const s = Math.min(1, w / 460);
       const cx = w * 0.5;
-      const cy = h * 0.53;
-      const r = Math.min(w * 0.31, h * 0.36);
+      const cy = h * (s < 1 ? 0.54 : 0.53);
+      const r = Math.min(w * (0.29 + 0.02 * s), h * (0.31 + 0.05 * s));
 
       const verts = [
         { label: "Brain", sub: "neural circuits", x: cx, y: cy - r },
@@ -1022,10 +1023,15 @@
       ];
 
       const edges = [
-        { a: 0, b: 1, text: "representations", ox: -44, oy: -4 },
-        { a: 1, b: 2, text: "energy & fields", ox: 0, oy: 18 },
-        { a: 2, b: 0, text: "attractors & flow", ox: 46, oy: -4 },
+        { a: 0, b: 1, text: "representations", ox: -44 * s, oy: -4 * s },
+        { a: 1, b: 2, text: "energy & fields", ox: 0, oy: 16 * s },
+        { a: 2, b: 0, text: "attractors & flow", ox: 46 * s, oy: -4 * s },
       ];
+
+      const edgePx = Math.max(9.5, 12 * s);
+      const titlePx = Math.max(12, 16 * s);
+      const subPx = Math.max(9, 12 * s);
+      const centerPx = Math.max(10.5, 13.5 * s);
 
       edges.forEach(({ a, b, text, ox, oy }) => {
         const va = verts[a];
@@ -1035,7 +1041,7 @@
         const len = Math.hypot(dx, dy);
         const ux = dx / len;
         const uy = dy / len;
-        const pad = 18;
+        const pad = 18 * s;
 
         const x1 = va.x + ux * pad;
         const y1 = va.y + uy * pad;
@@ -1050,29 +1056,29 @@
         ctx.stroke();
 
         const ang = Math.atan2(dy, dx);
-        drawArrowhead(ctx, x2, y2, ang, 7, pal.muted);
-        drawArrowhead(ctx, x1, y1, ang + Math.PI, 7, pal.muted);
+        drawArrowhead(ctx, x2, y2, ang, 7 * s, pal.muted);
+        drawArrowhead(ctx, x1, y1, ang + Math.PI, 7 * s, pal.muted);
 
         const mx = (va.x + vb.x) * 0.5 + ox;
         const my = (va.y + vb.y) * 0.5 + oy;
-        ctx.font = "12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        ctx.font = `${edgePx.toFixed(1)}px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
         ctx.fillStyle = pal.muted;
         ctx.textAlign = "center";
         ctx.fillText(text, mx, my);
       });
 
       // Quiet center label
-      ctx.font = "italic 13.5px 'Iowan Old Style', Georgia, serif";
+      ctx.font = `italic ${centerPx.toFixed(1)}px 'Iowan Old Style', Georgia, serif`;
       ctx.fillStyle = pal.ink;
       ctx.textAlign = "center";
-      ctx.fillText("attractor", cx, cy - 2);
-      ctx.fillText("dynamics", cx, cy + 14);
+      ctx.fillText("attractor", cx, cy - 2 * s);
+      ctx.fillText("dynamics", cx, cy + 14 * s);
 
       // Vertices + labels
       verts.forEach((v, idx) => {
         ctx.fillStyle = pal.bg;
         ctx.beginPath();
-        ctx.arc(v.x, v.y, 5.5, 0, Math.PI * 2);
+        ctx.arc(v.x, v.y, 5.5 * s, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = pal.ink;
         ctx.lineWidth = 1.6;
@@ -1080,19 +1086,20 @@
 
         ctx.textAlign = "center";
         if (idx === 0) {
-          ctx.font = "500 16px 'Iowan Old Style', Georgia, serif";
+          ctx.font = `500 ${titlePx.toFixed(1)}px 'Iowan Old Style', Georgia, serif`;
           ctx.fillStyle = pal.ink;
-          ctx.fillText(v.label, v.x, v.y - 28);
-          ctx.font = "12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.fillText(v.label, v.x, v.y - 26 * s);
+          ctx.font = `${subPx.toFixed(1)}px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(v.sub, v.x, v.y - 12);
+          ctx.fillText(v.sub, v.x, v.y - 11 * s);
         } else {
-          ctx.font = "500 16px 'Iowan Old Style', Georgia, serif";
+          const lx = idx === 1 ? v.x - (1 - s) * 26 : v.x + (1 - s) * 26;
+          ctx.font = `500 ${titlePx.toFixed(1)}px 'Iowan Old Style', Georgia, serif`;
           ctx.fillStyle = pal.ink;
-          ctx.fillText(v.label, v.x, v.y + 24);
-          ctx.font = "12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.fillText(v.label, lx, v.y + 22 * s);
+          ctx.font = `${subPx.toFixed(1)}px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(v.sub, v.x, v.y + 40);
+          ctx.fillText(v.sub, lx, v.y + 36 * s);
         }
       });
     };
