@@ -155,6 +155,11 @@ cv:
         end_date: 2025-12
 
     Awards & Honors:
+      - name: Best Paper Award (1st Place, AI Theory Track)
+        date: 2026-12
+        location: Korea Software Congress (KSC 2026)
+        summary: Awarded for "Equilibrium-Point Control for Visuomotor Imitation Learning"
+
       - name: Best Paper Award (Top 1%)
         date: 2025-12
         location: Korea Software Congress (KSC 2025)
