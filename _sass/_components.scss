@@ -79,16 +79,72 @@ ul.task-list input[type="checkbox"] {
 }
 
 .about-page {
-  .clearfix {
-    margin-bottom: 2.5rem;
+  .about-photo {
+    float: right;
+    width: 13rem;
+    margin: 0.4rem 0 1rem 2.25rem;
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  .post-header {
+    margin-bottom: 1.25rem;
+
+    .desc {
+      margin-bottom: 0.15rem;
+    }
+  }
+
+  .about-contact {
+    font-size: 0.95rem;
+
+    p {
+      display: inline;
+      margin: 0;
+    }
+
+    p + p::before {
+      content: "\00b7";
+      margin: 0 0.5rem;
+      color: var(--global-text-color-light);
+    }
   }
 
   .about-section {
-    margin-top: 2.75rem;
+    clear: both;
+    padding-top: 1.75rem;
 
     h2 {
-      margin-bottom: 1rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.6rem;
     }
+  }
+}
+
+.news .table-sm {
+  margin-bottom: 0;
+
+  th,
+  td {
+    padding-top: 0.28rem;
+    padding-bottom: 0.28rem;
+  }
+
+  th {
+    width: 6.5rem;
+    padding-left: 0;
+    white-space: nowrap;
+    font-weight: 400;
+    color: var(--global-text-color-light);
   }
 }
 
@@ -130,46 +186,37 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-// Phones: smaller name with the photo beside it; contact lines below the name.
+// Phones: smaller name with a small photo beside it; one contact item per line.
 @media (max-width: 575.98px) {
   .about-page {
-    position: relative;
+    .about-photo {
+      width: 5.5rem;
+      margin: 0.3rem 0 0.75rem 1rem;
+    }
 
     .post-header {
-      margin-bottom: 0.6rem;
-      padding-right: 6.5rem;
+      margin-bottom: 1rem;
+
+      .desc {
+        font-size: 0.95rem;
+      }
     }
 
     .post-title {
       font-size: 2rem;
     }
 
-    .post-header .desc {
-      font-size: 0.95rem;
+    .about-contact p {
+      display: block;
+
+      + p::before {
+        content: none;
+      }
     }
   }
 
-  .profile,
-  .profile.float-right,
-  .profile.float-left {
-    float: none !important;
-    width: 100%;
-    min-height: 3.2rem;
-    margin: 0 0 1.25rem;
-    text-align: left;
-
-    figure {
-      position: absolute;
-      top: 0.3rem;
-      right: 0;
-      width: 5.5rem;
-      margin: 0;
-    }
-
-    // the school is already linked in the subtitle
-    .more-info p:first-child {
-      display: none !important;
-    }
+  .news .table-sm th {
+    width: 5.2rem;
   }
 }
 

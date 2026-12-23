@@ -6,11 +6,9 @@ subtitle: >
   MS Student in Artificial Intelligence at <a href="https://bi.snu.ac.kr/" target="_blank">Seoul National University</a>
 
 profile:
-  align: right
   image: wooyul-profile-oval.jpg
   image_circular: true
   more_info: >
-    <p>Seoul National University</p>
     <p>Seoul, South Korea</p>
     <p><a href="mailto:wjddnduf5730@snu.ac.kr">wjddnduf5730@snu.ac.kr</a></p>
     <p><a href="https://scholar.google.com/citations?user=fvwzgQMAAAAJ&hl=ko" target="_blank" rel="noopener noreferrer">Google Scholar</a></p>
