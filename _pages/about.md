@@ -15,7 +15,7 @@ profile:
     <p><a href="mailto:wjddnduf5730@snu.ac.kr">wjddnduf5730@snu.ac.kr</a></p>
     <p><a href="https://scholar.google.com/citations?user=fvwzgQMAAAAJ&hl=ko" target="_blank" rel="noopener noreferrer">Google Scholar</a></p>
 
-research_feed: true
+research_feed: false
 selected_papers: false
 social: false
 
