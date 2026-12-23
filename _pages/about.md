@@ -32,6 +32,4 @@ latest_posts:
 
 I am currently an M.S. student in Artificial Intelligence at Seoul National University, advised by Prof. Byoung-Tak Zhang. From January to June 2026, I was a visiting graduate student at the University of Toronto. I received my B.S. in Electronic Engineering from Hanyang University.
 
-I am interested in how neural circuits give rise to cognition and computation, and how their underlying representations and dynamics emerge through learning. My research draws on representational geometry, energy landscapes, and dynamical systems to investigate the mechanisms underlying memory, reasoning, and adaptive behavior in biological and artificial neural networks.
-
-Concretely, I study Hopfield-style associative memories and recurrent networks with attractor dynamics, asking how they store, preserve, and update information over long time horizons. I also bring this dynamical perspective to action generation in interactive settings such as robotic manipulation, where internal dynamics directly shape behavior.
+I am interested in how memory and computation emerge from the dynamics of biological and artificial neural networks. I mainly study associative memory and attractor networks, asking how attractors form during learning and how they shape learned representations. I also apply this perspective to robot control.
