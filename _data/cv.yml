@@ -124,7 +124,7 @@ cv:
           - Y. Joo
           - D. Yu
           - Byoung-Tak Zhang
-        journal: Korea Software Congress (Best Paper Award, Top 1%)
+        journal: Korea Software Congress (Best Paper Award, 1st Place, AI Theory Track)
         date: 2025
 
       - title: Robust Generalization in Classification through Low-rank Recurrent Dynamics
@@ -160,7 +160,7 @@ cv:
         location: Korea Software Congress (KSC 2026)
         summary: Awarded for "Equilibrium-Point Control for Visuomotor Imitation Learning"
 
-      - name: Best Paper Award (Top 1%)
+      - name: Best Paper Award (1st Place, AI Theory Track)
         date: 2025-12
         location: Korea Software Congress (KSC 2025)
         summary: Awarded for "Modern Hopfield Networks with Latent-Space Retrieval"
