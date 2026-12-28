@@ -125,6 +125,20 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   transition: filter 240ms ease, opacity 240ms ease;
 }
 
+.blog-card__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  color: inherit;
+  text-decoration: none !important;
+}
+
+.blog-card__main:hover {
+  color: inherit;
+  text-decoration: none !important;
+}
+
 .blog-cards:not(.is-gsap) .blog-card:hover .blog-card__content,
 .blog-cards:not(.is-gsap) .blog-card:focus-within .blog-card__content {
   filter: blur(2.8px);

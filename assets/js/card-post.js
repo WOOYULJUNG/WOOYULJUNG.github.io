@@ -38,6 +38,9 @@
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
     detailPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
     if (detailBox) detailBox.scrollTop = 0;
+    if (dir !== 0 && window.innerWidth <= 960) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
     if (dir !== 0 && !isArticle && hasGsap) {
       const { gsap } = window;

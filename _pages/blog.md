@@ -51,24 +51,26 @@ pagination:
           <span class="blog-card__page blog-card__page--1" data-page="1" aria-hidden="true"></span>
           <div class="blog-card__cover">
             <div class="blog-card__content">
-              {% if card_sketch != '' %}
-                <div class="blog-card__sketch">
-                  <canvas data-sketch="{{ card_sketch }}" aria-hidden="true"></canvas>
-                </div>
-              {% elsif card_visual %}
-                <figure class="blog-card__figure">
-                  <img src="{{ card_visual | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
-                </figure>
-              {% endif %}
-              <div class="blog-card__body">
-                <p class="blog-card__meta">
-                  {{ post.date | date: '%B %Y' }}{% if cut_count > 0 %} &middot; {{ cut_count }} pages{% endif %}
-                </p>
-                <h2 class="blog-card__title">{{ post.title }}</h2>
-                {% if post.description %}
-                  <p class="blog-card__desc">{{ post.description }}</p>
+              <a class="blog-card__main" href="{{ post.url | relative_url }}">
+                {% if card_sketch != '' %}
+                  <div class="blog-card__sketch">
+                    <canvas data-sketch="{{ card_sketch }}" aria-hidden="true"></canvas>
+                  </div>
+                {% elsif card_visual %}
+                  <figure class="blog-card__figure">
+                    <img src="{{ card_visual | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
+                  </figure>
                 {% endif %}
-              </div>
+                <div class="blog-card__body">
+                  <p class="blog-card__meta">
+                    {{ post.date | date: '%B %Y' }}{% if cut_count > 0 %} &middot; {{ cut_count }} pages{% endif %}
+                  </p>
+                  <h2 class="blog-card__title">{{ post.title }}</h2>
+                  {% if post.description %}
+                    <p class="blog-card__desc">{{ post.description }}</p>
+                  {% endif %}
+                </div>
+              </a>
               {% if cut_count > 0 %}
                 <div class="blog-card__footer blog-card__footer--touch">
                   <a href="{{ post.url | relative_url }}">Book</a>
