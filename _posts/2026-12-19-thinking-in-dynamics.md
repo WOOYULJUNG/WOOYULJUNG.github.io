@@ -2,7 +2,7 @@
 layout: card_post
 title: Thinking in Dynamics
 date: 2026-12-19 12:00:00+0900
-description: Attractors, neural dynamics, and how physics, neuroscience, and AI connect.
+description: Neural dynamics, attractors, and the shared structure of physics, neuroscience, and AI.
 cover_sketch: phase_cover
 tags: dynamicalism attractors hopfield-networks neuro-ai
 categories: research
@@ -52,70 +52,70 @@ references:
 cuts:
   - title: How does a brain think?
     sketch: dynamicalism
-    sketch_alt: Contrast between a static one-shot input-output map and a continuous state trajectory evolving in time
-    caption: Static input-output map (left) vs. a continuous state trajectory v(t) (right). Click the right panel to drop a new state.
+    sketch_alt: Contrast between a one-shot input-output mapping and a continuous state trajectory evolving in time
+    caption: One-shot input-output mapping (left) vs. a continuous state trajectory v(t) (right). Click the right panel to initialize a new state.
     refs: [vangelder1995]
     detail: |
-      For a long time, cognitive science modeled thinking after digital computers: discrete symbols updated by rules.
+      Classical cognitive science modeled cognition as symbolic computation: discrete states transformed step by step under fixed rules.
 
-      *Dynamicalism* starts from the physical brain itself. Billions of neurons fire together, and the population state keeps evolving continuously in time.
+      *Dynamicalism* starts from the physical system itself. A brain is a network of coupled neurons whose population activity evolves continuously in time.
 
-      In this view, a thought is a trajectory shaped by the circuit and its environment.
+      Cognition then takes the form of a trajectory in state space, driven by internal dynamics and external input.
 
   - title: Attractors in the brain
     sketch: brain_ring
-    sketch_alt: Ring of neurons tracking the heading direction of a rotating fruit fly
-    caption: A ring of 16 neurons tracking a fruit fly's heading angle with a moving bump of activity. Click around the ring to turn.
+    sketch_alt: Ring attractor of 16 neurons tracking the heading orientation of a fruit fly
+    caption: Ring attractor of 16 neurons tracking a fruit fly's heading via a localized activity bump. Click around the ring to steer.
     refs: [khona2022, zhang1996, kim2017]
     detail: |
-      If neural activity keeps changing, how does the brain hold onto a memory or a sense of direction?
+      If neural population activity is always evolving, how does the brain maintain a persistent memory or an internal sense of heading?
 
-      Dynamical systems get stability from **attractors**, regions of state space that nearby trajectories fall into. Discrete attractors hold distinct memories or choices; continuous ones, like lines or rings, let activity slide smoothly without decaying.
+      In dynamical systems, stability arises from **attractors**: regions of state space toward which nearby trajectories converge. Discrete fixed-point attractors store distinct memories or decisions, whereas continuous attractors form low-dimensional manifolds, such as lines or rings, along which activity can shift smoothly.
 
-      In the fruit fly brain, a ring of neurons holds a bump of activity that rotates as the fly turns, keeping track of its heading even in the dark.
+      A well-studied example is the *Drosophila* head-direction circuit. A ring of neurons sustains a localized bump of activity that rotates with the fly's turns, tracking its orientation even in darkness.
 
   - title: The classical Hopfield network
     sketch: hopfield
-    sketch_alt: 9 symmetric binary neurons synced with a 3x3 pattern relaxing into H as energy drops
-    caption: A 9-neuron symmetric network relaxing from a random state into the stored pattern H as energy E(σ) drops. Click to randomize.
+    sketch_alt: Nine binary units with symmetric weights relaxing asynchronously into H as energy decreases
+    caption: Nine binary units with symmetric weights relaxing asynchronously into the stored pattern H as E(σ) decreases. Click to randomize.
     refs: [hopfield1982]
     detail: |
-      In 1982, John Hopfield wrote down a simple circuit that builds attractors automatically. Binary neurons ($+1$ or $-1$) are connected with symmetric weights $W_{ij} = W_{ji}$, and each neuron flips to agree with its neighbors.
+      In 1982, John Hopfield introduced a recurrent network model that exhibits emergent fixed-point attractors. Binary units $\sigma_i \in \{-1, +1\}$ interact through symmetric weights $W_{ij} = W_{ji}$ with zero self-coupling ($W_{ii} = 0$).
 
-      Because the weights are symmetric, the network has a global energy, $E(\sigma) = -\frac{1}{2}\sigma^\top W \sigma$.
+      Updated asynchronously, each unit aligns its sign with the weighted sum of its inputs. Because $W$ is symmetric, the dynamics admit a global energy function, $E(\sigma) = -\frac{1}{2}\sigma^\top W \sigma$.
 
-      Every update either keeps the energy the same or lowers it, so the state always settles into a local minimum.
+      Every update is guaranteed not to increase $E(\sigma)$, forcing the network to converge to a local minimum.
 
   - title: Associative memory
     sketch: recall
-    sketch_alt: Double-well energy curve with a masked pixel cue recovering into a clean cat or house as the marble rolls downhill
-    caption: A masked cue rolling down a double-well energy curve to recover either the cat or house pattern. Click on the slope to drop a new cue.
+    sketch_alt: Corrupted cue relaxing downhill on a double-well energy landscape into a stored cat or house pattern
+    caption: A corrupted cue relaxing downhill on a double-well energy landscape into the nearest stored pattern. Click along the curve to drop a cue.
     refs: [hopfield1982]
     detail: |
-      Standard computer memory retrieves data by address: pass an index, get back what sits in that slot.
+      Conventional computer memory is address-based: retrieval requires knowing where data is stored.
 
-      A Hopfield network retrieves by content. Once the weights $W$ place stored patterns at the bottoms of energy valleys, you can initialize the network with a noisy or partially masked pattern and let it run.
+      A Hopfield network implements **content-addressable** (associative) memory. When $W$ is structured so that target patterns form local minima of $E(\sigma)$, each stored memory acquires a surrounding *basin of attraction*.
 
-      As the state rolls downhill into the nearest valley, the noise disappears and the missing pieces fill in.
+      Initialized from a noisy or partially masked cue inside that basin, the network relaxes downhill and recovers the complete pattern.
 
   - title: Inference as energy minimization
     sketch: descent
-    sketch_alt: Points descending along negative gradients across two-dimensional energy contour rings
-    caption: Iterative descent from an initial cue v₀ along −∇E(v) toward one of two energy minima. Click anywhere to drop a new point.
+    sketch_alt: Iterative descent from an initial state along negative energy gradients toward two local minima
+    caption: Iterative descent from an initial state v₀ along −∇E(v) toward one of two local energy minima. Click anywhere to place a new starting point.
     refs: [lecun2006, ramsauer2021]
     detail: |
-      The same energy picture extends beyond memory. Perception, pattern completion, and reasoning can all be framed as searching for an internal state that minimizes an energy given an observation.
+      This energy-based view extends well beyond memory recall. Perception, completion, and structured inference can each be framed as finding an internal state that minimizes an energy function conditioned on an observation.
 
-      Given an input, the system iteratively relaxes toward a state consistent with both the cue and what it has learned.
+      Given an observation, the system iteratively settles toward an internal state consistent with both the input and its learned parameters.
 
-      Modern Hopfield networks showed that one step of Transformer attention is mathematically the same as one step of energy minimization, connecting these classical physics models directly to deep learning.
+      Continuous modern Hopfield networks sharpened this link to deep learning, showing that Transformer attention is mathematically equivalent to a single update step on a smooth energy landscape.
 
   - title: AI, brain, and physics
     sketch: triangle
-    sketch_alt: Minimal triangle connecting Brain, AI, and Physics around attractor dynamics
-    caption: Attractor dynamics connecting neuroscience, AI, and physics.
+    sketch_alt: Triangle linking physics, neuroscience, and AI around attractor dynamics
+    caption: Attractor dynamics linking physics, neuroscience, and AI.
     detail: |
-      Physics gives the language of attractors, dynamics, and fields. Neuroscience gives real biological circuits that compute this way. AI gives trainable networks where we can watch attractors and representations form during learning.
+      Physics provides the mathematical language of energy landscapes, attractors, and collective dynamics. Neuroscience offers concrete biological circuits that compute through these mechanisms. AI supplies trainable networks in which attractor geometry and representations emerge directly from learning.
 
-      My research sits in the middle of this triangle, around *attractor dynamics*. On this blog, I write down the ideas and questions that come up there.
+      My research sits at the intersection of these three views, centered on **attractor dynamics**. This blog is a collection of notes on the ideas and open problems I work through along the way.
 ---
