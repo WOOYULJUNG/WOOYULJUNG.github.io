@@ -37,13 +37,6 @@
       <section class="cut-slide cut-slide--intro" id="slide-0" data-cut-slide>
         <div class="cut-slide__inner">
           <div class="cut-intro {% if page.cover_sketch %}cut-intro--split{% endif %}">
-            {% if page.cover_sketch %}
-              <div class="cut-intro__visual">
-                <div class="cut-row__sketch">
-                  <canvas data-sketch="{{ page.cover_sketch }}" aria-hidden="true"></canvas>
-                </div>
-              </div>
-            {% endif %}
             <div class="cut-intro__body">
               <a class="cut-strip__back" href="{{ '/blog/' | relative_url }}">&larr; Blog</a>
               <h1 class="cut-strip__title">{{ page.title }}</h1>
@@ -59,6 +52,13 @@
                 </button>
               {% endif %}
             </div>
+            {% if page.cover_sketch %}
+              <div class="cut-intro__visual">
+                <div class="cut-row__sketch">
+                  <canvas data-sketch="{{ page.cover_sketch }}" aria-hidden="true"></canvas>
+                </div>
+              </div>
+            {% endif %}
           </div>
         </div>
       </section>
@@ -70,24 +70,6 @@
           <section class="cut-slide" id="slide-{{ forloop.index }}" data-cut-slide>
             <div class="cut-slide__inner">
               <article class="cut-row">
-                <figure class="cut-row__left">
-                  {% if cut.sketch %}
-                    <div class="cut-row__sketch">
-                      <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
-                    </div>
-                  {% elsif cut.visual %}
-                    <div class="cut-row__figure">
-                      <img src="{{ cut.visual | relative_url }}" alt="{{ cut.visual_alt | default: cut.title | escape }}" loading="lazy">
-                    </div>
-                  {% endif %}
-
-                  {% if fig_caption %}
-                    <figcaption class="cut-row__caption">
-                      <span class="cut-row__fig-label">Fig. {{ forloop.index }}.</span> {{ fig_caption }}
-                    </figcaption>
-                  {% endif %}
-                </figure>
-
                 <div class="cut-row__right">
                   <p class="cut-row__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }} / {{ cut_count | prepend: '00' | slice: -2, 2 }}</p>
                   <h2 class="cut-row__title">{{ cut.title }}</h2>
@@ -116,6 +98,24 @@
                     </div>
                   {% endif %}
                 </div>
+
+                <figure class="cut-row__left">
+                  {% if cut.sketch %}
+                    <div class="cut-row__sketch">
+                      <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
+                    </div>
+                  {% elsif cut.visual %}
+                    <div class="cut-row__figure">
+                      <img src="{{ cut.visual | relative_url }}" alt="{{ cut.visual_alt | default: cut.title | escape }}" loading="lazy">
+                    </div>
+                  {% endif %}
+
+                  {% if fig_caption %}
+                    <figcaption class="cut-row__caption">
+                      <span class="cut-row__fig-label">Fig. {{ forloop.index }}.</span> {{ fig_caption }}
+                    </figcaption>
+                  {% endif %}
+                </figure>
               </article>
             </div>
           </section>

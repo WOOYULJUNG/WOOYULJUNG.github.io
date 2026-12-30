@@ -151,7 +151,7 @@ body.card-post-page {
 
 .cut-intro--split {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   column-gap: clamp(2.25rem, 4.5vw, 4.25rem);
   row-gap: 1.75rem;
   align-items: center;
@@ -227,7 +227,7 @@ body.card-post-page {
 
 .cut-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   column-gap: clamp(2.25rem, 4.5vw, 4.25rem);
   row-gap: 1.75rem;
   align-items: center;
