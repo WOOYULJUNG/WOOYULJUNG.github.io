@@ -22,8 +22,8 @@
     attributeFilter: ["data-theme", "data-theme-setting"],
   });
 
-  const labelFont = "11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  const serifFont = "italic 12px 'Iowan Old Style', Georgia, serif";
+  const labelFont = "12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  const serifFont = "italic 13.5px 'Iowan Old Style', Georgia, serif";
 
   // --- Cover: serene minimalist 2D phase-portrait streamlines (no anatomical outline) ---
   function initPhaseCover(canvas) {

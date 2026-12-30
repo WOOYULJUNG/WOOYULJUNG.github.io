@@ -137,23 +137,23 @@ body.card-post-page {
 
 .cut-slide__inner {
   width: 100%;
-  max-width: 930px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 2.25rem 15px;
+  padding: 2.5rem clamp(2.5rem, 5vw, 4.25rem);
   box-sizing: border-box;
 }
 
 /* Intro slide */
 
 .cut-intro {
-  max-width: 640px;
+  max-width: 720px;
 }
 
 .cut-intro--split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  column-gap: clamp(1.75rem, 3.8vw, 3.25rem);
-  row-gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: clamp(2.25rem, 4.5vw, 4.25rem);
+  row-gap: 1.75rem;
   align-items: center;
   max-width: none;
 }
@@ -168,9 +168,9 @@ body.card-post-page {
 
 .cut-strip__back {
   display: inline-block;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
   color: var(--global-text-color-light);
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   text-decoration: none;
   transition: color 140ms ease;
 }
@@ -181,38 +181,38 @@ body.card-post-page {
 }
 
 .cut-strip__title {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.7rem;
   font-family: $book-serif;
-  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
   font-weight: 500;
-  line-height: 1.16;
+  line-height: 1.14;
   letter-spacing: -0.015em;
 }
 
 .cut-strip__subtitle {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.95rem;
   color: var(--global-text-color-light);
   font-family: $book-serif;
-  font-size: 1.04rem;
-  line-height: 1.6;
+  font-size: clamp(1.1rem, 1.4vw, 1.24rem);
+  line-height: 1.58;
 }
 
 .cut-strip__meta {
   margin: 0;
   color: var(--global-text-color-light);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .cut-intro__start {
   display: inline-block;
-  margin-top: 1.65rem;
+  margin-top: 1.85rem;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--global-text-color-light);
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: color 140ms ease, transform 140ms ease;
@@ -227,9 +227,9 @@ body.card-post-page {
 
 .cut-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-  column-gap: clamp(1.75rem, 3.8vw, 3.25rem);
-  row-gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: clamp(2.25rem, 4.5vw, 4.25rem);
+  row-gap: 1.75rem;
   align-items: center;
 }
 
@@ -270,10 +270,10 @@ body.card-post-page {
 }
 
 .cut-row__caption {
-  margin: 0.65rem 0 0;
+  margin: 0.75rem 0 0;
   color: var(--global-text-color-light);
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: 0.88rem;
+  line-height: 1.58;
 }
 
 .cut-row__fig-label {
@@ -282,21 +282,21 @@ body.card-post-page {
 }
 
 .cut-row__num {
-  margin: 0 0 0.28rem;
+  margin: 0 0 0.32rem;
   color: var(--global-text-color-light);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .cut-row__title {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
   color: var(--global-text-color);
   font-family: $book-serif;
-  font-size: clamp(1.3rem, 1.75vw, 1.55rem);
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.24;
 }
 
 .cut-row__right {
@@ -306,22 +306,22 @@ body.card-post-page {
 .cut-row__detail {
   color: var(--global-text-color);
   font-family: $book-serif;
-  font-size: 1rem;
-  line-height: 1.78;
+  font-size: clamp(1.06rem, 1.2vw, 1.16rem);
+  line-height: 1.8;
 }
 
 .cut-row__detail p {
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.05rem;
 }
 
 .cut-row__detail ul,
 .cut-row__detail ol {
-  padding-left: 1.25rem;
-  margin-bottom: 0.9rem;
+  padding-left: 1.35rem;
+  margin-bottom: 1.05rem;
 }
 
 .cut-row__detail li {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 
 .cut-row__detail p:last-child,
@@ -333,8 +333,8 @@ body.card-post-page {
 /* Per-section citations */
 
 .cut-page-cites {
-  margin-top: 1.15rem;
-  padding-top: 0.7rem;
+  margin-top: 1.35rem;
+  padding-top: 0.8rem;
   border-top: 1px solid var(--global-divider-color);
 }
 
@@ -346,10 +346,10 @@ body.card-post-page {
 
 .cut-page-cites__item {
   display: flex;
-  gap: 0.45rem;
-  margin: 0 0 0.35rem;
-  font-size: 0.76rem;
-  line-height: 1.5;
+  gap: 0.5rem;
+  margin: 0 0 0.42rem;
+  font-size: 0.84rem;
+  line-height: 1.54;
 }
 
 .cut-page-cites__item:last-child {
@@ -377,21 +377,21 @@ body.card-post-page {
 /* References slide */
 
 .cut-refs {
-  max-width: 720px;
+  max-width: 820px;
 }
 
 .cut-refs__heading {
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   font-family: $book-serif;
-  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-size: clamp(1.65rem, 2.2vw, 2rem);
   font-weight: 500;
 }
 
 .cut-refs__list {
   margin: 0;
-  padding-left: 1.25rem;
-  font-size: 0.86rem;
-  line-height: 1.65;
+  padding-left: 1.35rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
 }
 
 .cut-refs__list li,
