@@ -1,4 +1,4 @@
-/* Lightweight blog index cards + row-by-row 2-column strip reader. */
+/* Lightweight blog index cards + full-viewport scroll-snap 2-column slide reader. */
 
 $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
 
@@ -109,19 +109,61 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   overflow: hidden;
 }
 
-/* ---- Card post: row-by-row 2-column strip (aligned with site 930px navbar container) ---- */
+/* ---- Scroll-snap slide deck (PPT-style one-screen-per-section on desktop) ---- */
 
-.cut-strip {
+@media (min-width: 821px) and (min-height: 620px) {
+  html.card-post-snap {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 57px;
+  }
+}
+
+body.card-post-page {
+  padding-bottom: 0;
+}
+
+.cut-slides {
   width: 100%;
-  max-width: 930px;
-  margin: 0 auto;
-  padding: 2.25rem 15px 4rem;
+}
+
+.cut-slide {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 57px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   box-sizing: border-box;
 }
 
-.cut-strip__header {
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid var(--global-divider-color);
+.cut-slide__inner {
+  width: 100%;
+  max-width: 930px;
+  margin: 0 auto;
+  padding: 2.25rem 15px;
+  box-sizing: border-box;
+}
+
+/* Intro slide */
+
+.cut-intro {
+  max-width: 640px;
+}
+
+.cut-intro--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: clamp(1.75rem, 3.8vw, 3.25rem);
+  row-gap: 1.5rem;
+  align-items: center;
+  max-width: none;
+}
+
+.cut-intro__visual {
+  min-width: 0;
+}
+
+.cut-intro__body {
+  min-width: 0;
 }
 
 .cut-strip__back {
@@ -139,53 +181,59 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 }
 
 .cut-strip__title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.6rem;
   font-family: $book-serif;
-  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.16;
   letter-spacing: -0.015em;
 }
 
 .cut-strip__subtitle {
-  max-width: 640px;
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.8rem;
   color: var(--global-text-color-light);
   font-family: $book-serif;
-  font-size: 1.02rem;
-  line-height: 1.58;
+  font-size: 1.04rem;
+  line-height: 1.6;
 }
 
 .cut-strip__meta {
   margin: 0;
   color: var(--global-text-color-light);
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.cut-strip__list {
-  display: flex;
-  flex-direction: column;
+.cut-intro__start {
+  display: inline-block;
+  margin-top: 1.65rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 140ms ease, transform 140ms ease;
 }
+
+.cut-intro__start:hover {
+  color: var(--global-text-color);
+  transform: translateY(2px);
+}
+
+/* 2-column content slide */
 
 .cut-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
   column-gap: clamp(1.75rem, 3.8vw, 3.25rem);
   row-gap: 1.5rem;
-  align-items: start;
-  padding: clamp(2.25rem, 4vw, 3rem) 0;
-  border-bottom: 1px solid var(--global-divider-color);
-}
-
-.cut-row:last-child {
-  border-bottom: 0;
+  align-items: center;
 }
 
 .cut-row__left {
-  position: sticky;
-  top: 84px;
   min-width: 0;
 }
 
@@ -234,18 +282,19 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 }
 
 .cut-row__num {
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.22rem;
   color: var(--global-text-color-light);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .cut-row__title {
   margin: 0 0 0.45rem;
   color: var(--global-text-color);
   font-family: $book-serif;
-  font-size: clamp(1.22rem, 1.6vw, 1.42rem);
+  font-size: clamp(1.24rem, 1.6vw, 1.44rem);
   font-weight: 500;
   line-height: 1.28;
 }
@@ -270,17 +319,17 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   color: var(--global-text-color);
   font-family: $book-serif;
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.78;
 }
 
 .cut-row__detail p {
-  margin-bottom: 0.95rem;
+  margin-bottom: 0.9rem;
 }
 
 .cut-row__detail ul,
 .cut-row__detail ol {
   padding-left: 1.25rem;
-  margin-bottom: 0.95rem;
+  margin-bottom: 0.9rem;
 }
 
 .cut-row__detail li {
@@ -296,8 +345,8 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 /* Per-section citations */
 
 .cut-page-cites {
-  margin-top: 1.25rem;
-  padding-top: 0.75rem;
+  margin-top: 1.15rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--global-divider-color);
 }
 
@@ -310,9 +359,9 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 .cut-page-cites__item {
   display: flex;
   gap: 0.45rem;
-  margin: 0 0 0.38rem;
-  font-size: 0.77rem;
-  line-height: 1.52;
+  margin: 0 0 0.35rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
 }
 
 .cut-page-cites__item:last-child {
@@ -337,27 +386,24 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   color: var(--global-theme-color);
 }
 
-/* Full references */
+/* References slide */
 
 .cut-refs {
-  margin-top: 1.25rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--global-divider-color);
   max-width: 720px;
 }
 
 .cut-refs__heading {
-  margin: 0 0 0.8rem;
+  margin: 0 0 1rem;
   font-family: $book-serif;
-  font-size: 1.18rem;
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
   font-weight: 500;
 }
 
 .cut-refs__list {
   margin: 0;
   padding-left: 1.25rem;
-  font-size: 0.84rem;
-  line-height: 1.62;
+  font-size: 0.86rem;
+  line-height: 1.65;
 }
 
 .cut-refs__list li,
@@ -366,7 +412,7 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 }
 
 .cut-refs__list li {
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.5rem;
 }
 
 .cut-refs__list li:last-child {
@@ -386,9 +432,127 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   color: var(--global-theme-color);
 }
 
+.cut-refs__footer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--global-divider-color);
+  max-width: 720px;
+}
+
+.cut-refs__footer .cut-strip__back {
+  margin-bottom: 0;
+}
+
+.cut-refs__top {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.cut-refs__top:hover {
+  color: var(--global-text-color);
+}
+
 .cut-strip__afterword {
   max-width: 720px;
-  margin-top: 2.25rem;
+  margin-top: 2rem;
+}
+
+/* ---- Right-side dot indicator + hover TOC rail ---- */
+
+.cut-rail {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.9rem, 2vw, 1.85rem);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  padding: 0.5rem 0.25rem;
+  transform: translateY(-50%);
+}
+
+.cut-rail__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.2rem 0.25rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.cut-rail__dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(130, 130, 138, 0.38);
+  transition:
+    height 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.cut-rail__item:hover .cut-rail__dot,
+.cut-rail__item:focus-visible .cut-rail__dot {
+  background: var(--global-text-color-light);
+  transform: scale(1.15);
+}
+
+.cut-rail__item.is-active .cut-rail__dot {
+  height: 20px;
+  background: var(--global-text-color);
+}
+
+.cut-rail__label {
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--global-bg-color);
+  color: var(--global-text-color-light);
+  font-size: 0.74rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    color 140ms ease;
+}
+
+.cut-rail__num {
+  margin-right: 0.4rem;
+  color: var(--global-text-color-light);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.cut-rail:hover .cut-rail__label,
+.cut-rail:focus-within .cut-rail__label {
+  opacity: 1;
+  transform: translateX(0);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.cut-rail__item.is-active .cut-rail__label {
+  color: var(--global-text-color);
+  font-weight: 500;
+}
+
+.cut-rail__item:hover .cut-rail__label,
+.cut-rail__item:focus-visible .cut-rail__label {
+  color: var(--global-text-color);
 }
 
 /* Defensive fallback for cached legacy HTML so canvases never grow unbounded */
@@ -412,14 +576,42 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
 
 /* ---- Responsive ---- */
 
-@media (max-width: 820px) {
-  .cut-row {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 2rem 0;
+@media (max-width: 1060px) {
+  .cut-rail {
+    right: 0.65rem;
   }
 
-  .cut-row__left {
-    position: static;
+  .cut-rail__label {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .cut-rail {
+    display: none;
+  }
+
+  .cut-slide {
+    min-height: auto;
+    scroll-snap-align: none;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .cut-slide:last-child {
+    border-bottom: 0;
+  }
+
+  .cut-slide__inner {
+    padding: 2rem 15px;
+  }
+
+  .cut-intro--split,
+  .cut-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cut-intro__start {
+    display: none;
   }
 }
 
@@ -434,14 +626,12 @@ $book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times N
   .blog-cards {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .cut-strip {
-    padding: 1.5rem 15px 3rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blog-card {
+  .blog-card,
+  .cut-rail__dot,
+  .cut-rail__label {
     transition: none;
   }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ site.lang }}" class="card-post-snap">
   <head>
     {% include head.liquid %}
   </head>
@@ -9,111 +9,166 @@
 
     {% assign cut_count = page.cuts | size %}
     {% assign ref_count = page.references | size %}
+    {% assign trimmed_content = content | strip %}
 
-    <main class="cut-strip" role="main">
-      <header class="cut-strip__header">
-        <a class="cut-strip__back" href="{{ '/blog/' | relative_url }}">&larr; Blog</a>
-        <h1 class="cut-strip__title">{{ page.title }}</h1>
-        {% if page.description %}
-          <p class="cut-strip__subtitle">{{ page.description }}</p>
+    {% if cut_count > 0 %}
+      <nav class="cut-rail" aria-label="Section navigation" data-cut-rail>
+        <button class="cut-rail__item is-active" type="button" data-slide-target="slide-0" aria-current="true" aria-label="{{ page.title | escape }}">
+          <span class="cut-rail__label">{{ page.title }}</span>
+          <span class="cut-rail__dot" aria-hidden="true"></span>
+        </button>
+        {% for cut in page.cuts %}
+          <button class="cut-rail__item" type="button" data-slide-target="slide-{{ forloop.index }}" aria-label="{{ forloop.index | prepend: '00' | slice: -2, 2 }} {{ cut.title | escape }}">
+            <span class="cut-rail__label"><span class="cut-rail__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>{{ cut.title }}</span>
+            <span class="cut-rail__dot" aria-hidden="true"></span>
+          </button>
+        {% endfor %}
+        {% if ref_count > 0 or trimmed_content != '' %}
+          <button class="cut-rail__item" type="button" data-slide-target="slide-refs" aria-label="References">
+            <span class="cut-rail__label">References</span>
+            <span class="cut-rail__dot" aria-hidden="true"></span>
+          </button>
         {% endif %}
-        <p class="cut-strip__meta">
-          {{ page.date | date: '%B %d, %Y' }}{% if cut_count > 0 %} &middot; {{ cut_count }} sections{% endif %}
-        </p>
-      </header>
+      </nav>
+    {% endif %}
+
+    <main class="cut-slides" role="main" data-cut-slides>
+      <!-- Slide 0: Title / Intro -->
+      <section class="cut-slide cut-slide--intro" id="slide-0" data-cut-slide>
+        <div class="cut-slide__inner">
+          <div class="cut-intro {% if page.cover_sketch %}cut-intro--split{% endif %}">
+            {% if page.cover_sketch %}
+              <div class="cut-intro__visual">
+                <div class="cut-row__sketch">
+                  <canvas data-sketch="{{ page.cover_sketch }}" aria-hidden="true"></canvas>
+                </div>
+              </div>
+            {% endif %}
+            <div class="cut-intro__body">
+              <a class="cut-strip__back" href="{{ '/blog/' | relative_url }}">&larr; Blog</a>
+              <h1 class="cut-strip__title">{{ page.title }}</h1>
+              {% if page.description %}
+                <p class="cut-strip__subtitle">{{ page.description }}</p>
+              {% endif %}
+              <p class="cut-strip__meta">
+                {{ page.date | date: '%B %d, %Y' }}{% if cut_count > 0 %} &middot; {{ cut_count }} sections{% endif %}
+              </p>
+              {% if cut_count > 0 %}
+                <button class="cut-intro__start" type="button" data-slide-target="slide-1">
+                  Scroll to read &darr;
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {% if cut_count > 0 %}
-        <div class="cut-strip__list">
-          {% for cut in page.cuts %}
-            {% assign page_ref_count = cut.refs | size %}
-            <article class="cut-row" id="section-{{ forloop.index }}">
-              <div class="cut-row__left">
-                {% if cut.sketch %}
-                  <div class="cut-row__visual">
-                    <div class="cut-row__sketch">
-                      <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
+        {% for cut in page.cuts %}
+          {% assign page_ref_count = cut.refs | size %}
+          <section class="cut-slide" id="slide-{{ forloop.index }}" data-cut-slide>
+            <div class="cut-slide__inner">
+              <article class="cut-row">
+                <div class="cut-row__left">
+                  {% if cut.sketch %}
+                    <div class="cut-row__visual">
+                      <div class="cut-row__sketch">
+                        <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
+                      </div>
+                      {% if cut.sketch_hint %}
+                        <p class="cut-row__hint">{{ cut.sketch_hint }}</p>
+                      {% endif %}
                     </div>
-                    {% if cut.sketch_hint %}
-                      <p class="cut-row__hint">{{ cut.sketch_hint }}</p>
+                  {% elsif cut.visual %}
+                    <figure class="cut-row__figure">
+                      <img src="{{ cut.visual | relative_url }}" alt="{{ cut.visual_alt | default: cut.title | escape }}" loading="lazy">
+                    </figure>
+                  {% endif %}
+
+                  <div class="cut-row__intro">
+                    <p class="cut-row__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }} / {{ cut_count | prepend: '00' | slice: -2, 2 }}</p>
+                    <h2 class="cut-row__title">{{ cut.title }}</h2>
+                    {% if cut.summary %}
+                      <div class="cut-row__summary">{{ cut.summary | markdownify }}</div>
                     {% endif %}
                   </div>
-                {% elsif cut.visual %}
-                  <figure class="cut-row__figure">
-                    <img src="{{ cut.visual | relative_url }}" alt="{{ cut.visual_alt | default: cut.title | escape }}" loading="lazy">
-                  </figure>
-                {% endif %}
-
-                <div class="cut-row__intro">
-                  <p class="cut-row__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</p>
-                  <h2 class="cut-row__title">{{ cut.title }}</h2>
-                  {% if cut.summary %}
-                    <div class="cut-row__summary">{{ cut.summary | markdownify }}</div>
-                  {% endif %}
-                </div>
-              </div>
-
-              <div class="cut-row__right">
-                <div class="cut-row__detail">
-                  {{ cut.detail | markdownify }}
                 </div>
 
-                {% if page_ref_count > 0 and ref_count > 0 %}
-                  <div class="cut-page-cites" aria-label="Citations in this section">
-                    {% for ref in page.references %}
-                      {% if cut.refs contains ref.id %}
-                        <p class="cut-page-cites__item">
-                          <span class="cut-page-cites__num">[{{ forloop.index }}]</span>
-                          <span>
-                            {{ ref.authors }} ({{ ref.year }}).
-                            {% if ref.url %}
-                              <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer"><em>{{ ref.title }}</em></a>.
-                            {% else %}
-                              <em>{{ ref.title }}</em>.
-                            {% endif %}
-                            {{ ref.venue }}.
-                          </span>
-                        </p>
-                      {% endif %}
-                    {% endfor %}
+                <div class="cut-row__right">
+                  <div class="cut-row__detail">
+                    {{ cut.detail | markdownify }}
                   </div>
-                {% endif %}
-              </div>
-            </article>
-          {% endfor %}
-        </div>
 
-        {% if ref_count > 0 %}
-          <section class="cut-refs" id="references" aria-label="References">
-            <h2 class="cut-refs__heading">References</h2>
-            <ol class="cut-refs__list">
-              {% for ref in page.references %}
-                <li>
-                  {{ ref.authors }} ({{ ref.year }}).
-                  {% if ref.url %}
-                    <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer"><em>{{ ref.title }}</em></a>.
-                  {% else %}
-                    <em>{{ ref.title }}</em>.
+                  {% if page_ref_count > 0 and ref_count > 0 %}
+                    <div class="cut-page-cites" aria-label="Citations in this section">
+                      {% for ref in page.references %}
+                        {% if cut.refs contains ref.id %}
+                          <p class="cut-page-cites__item">
+                            <span class="cut-page-cites__num">[{{ forloop.index }}]</span>
+                            <span>
+                              {{ ref.authors }} ({{ ref.year }}).
+                              {% if ref.url %}
+                                <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer"><em>{{ ref.title }}</em></a>.
+                              {% else %}
+                                <em>{{ ref.title }}</em>.
+                              {% endif %}
+                              {{ ref.venue }}.
+                            </span>
+                          </p>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
                   {% endif %}
-                  {{ ref.venue }}.
-                </li>
-              {% endfor %}
-            </ol>
+                </div>
+              </article>
+            </div>
+          </section>
+        {% endfor %}
+
+        {% if ref_count > 0 or trimmed_content != '' %}
+          <section class="cut-slide cut-slide--refs" id="slide-refs" data-cut-slide>
+            <div class="cut-slide__inner">
+              {% if ref_count > 0 %}
+                <div class="cut-refs" aria-label="References">
+                  <p class="cut-row__num">Bibliography</p>
+                  <h2 class="cut-refs__heading">References</h2>
+                  <ol class="cut-refs__list">
+                    {% for ref in page.references %}
+                      <li>
+                        {{ ref.authors }} ({{ ref.year }}).
+                        {% if ref.url %}
+                          <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer"><em>{{ ref.title }}</em></a>.
+                        {% else %}
+                          <em>{{ ref.title }}</em>.
+                        {% endif %}
+                        {{ ref.venue }}.
+                      </li>
+                    {% endfor %}
+                  </ol>
+                </div>
+              {% endif %}
+
+              {% if trimmed_content != '' %}
+                <article class="post-content cut-strip__afterword">
+                  <div id="markdown-content">
+                    {{ content }}
+                  </div>
+                </article>
+              {% endif %}
+
+              <div class="cut-refs__footer">
+                <a class="cut-strip__back" href="{{ '/blog/' | relative_url }}">&larr; Back to Blog</a>
+                <button class="cut-refs__top" type="button" data-slide-target="slide-0">Back to top &uarr;</button>
+              </div>
+            </div>
           </section>
         {% endif %}
-      {% endif %}
-
-      {% assign trimmed_content = content | strip %}
-      {% if trimmed_content != '' %}
-        <article class="post-content cut-strip__afterword">
-          <div id="markdown-content">
-            {{ content }}
-          </div>
-        </article>
       {% endif %}
     </main>
 
     {% include footer.liquid %}
     {% include scripts.liquid %}
     <script src="{{ '/assets/js/cut-sketches.js' | relative_url | bust_file_cache }}" defer></script>
+    <script src="{{ '/assets/js/strip-nav.js' | relative_url | bust_file_cache }}" defer></script>
   </body>
 </html>
