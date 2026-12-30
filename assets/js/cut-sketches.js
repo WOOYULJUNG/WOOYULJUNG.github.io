@@ -1121,7 +1121,11 @@
       const type = canvas.dataset.sketch;
       const build = builders[type];
       if (!build) return null;
-      return { canvas, ctx: canvas.getContext("2d"), draw: build(canvas) };
+      const host = canvas.parentElement || canvas;
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      canvas.style.display = "block";
+      return { canvas, host, ctx: canvas.getContext("2d"), draw: build(canvas) };
     })
     .filter(Boolean);
 
@@ -1136,9 +1140,9 @@
       const vh = window.innerHeight;
 
       for (const inst of instances) {
-        const rect = inst.canvas.getBoundingClientRect();
-        const cw = inst.canvas.clientWidth;
-        const ch = inst.canvas.clientHeight;
+        const rect = inst.host.getBoundingClientRect();
+        const cw = Math.min(inst.host.clientWidth, vw);
+        const ch = Math.min(inst.host.clientHeight, Math.max(120, Math.round(cw * 0.75)));
         if (
           cw < 10 ||
           ch < 10 ||
@@ -1150,8 +1154,8 @@
           continue;
         }
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const pw = Math.round(cw * dpr);
-        const ph = Math.round(ch * dpr);
+        const pw = Math.min(2400, Math.round(cw * dpr));
+        const ph = Math.min(1800, Math.round(ch * dpr));
         if (Math.abs(inst.canvas.width - pw) > 1 || Math.abs(inst.canvas.height - ph) > 1) {
           inst.canvas.width = pw;
           inst.canvas.height = ph;

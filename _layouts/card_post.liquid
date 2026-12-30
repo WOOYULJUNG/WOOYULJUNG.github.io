@@ -29,10 +29,12 @@
             <article class="cut-row" id="section-{{ forloop.index }}">
               <div class="cut-row__left">
                 {% if cut.sketch %}
-                  <div class="cut-row__sketch">
-                    <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
+                  <div class="cut-row__visual">
+                    <div class="cut-row__sketch">
+                      <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
+                    </div>
                     {% if cut.sketch_hint %}
-                      <span class="cut-row__hint">{{ cut.sketch_hint }}</span>
+                      <p class="cut-row__hint">{{ cut.sketch_hint }}</p>
                     {% endif %}
                   </div>
                 {% elsif cut.visual %}
