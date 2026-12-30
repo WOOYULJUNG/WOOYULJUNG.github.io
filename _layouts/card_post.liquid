@@ -66,35 +66,31 @@
       {% if cut_count > 0 %}
         {% for cut in page.cuts %}
           {% assign page_ref_count = cut.refs | size %}
+          {% assign fig_caption = cut.caption | default: cut.summary %}
           <section class="cut-slide" id="slide-{{ forloop.index }}" data-cut-slide>
             <div class="cut-slide__inner">
               <article class="cut-row">
-                <div class="cut-row__left">
+                <figure class="cut-row__left">
                   {% if cut.sketch %}
-                    <div class="cut-row__visual">
-                      <div class="cut-row__sketch">
-                        <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
-                      </div>
-                      {% if cut.sketch_hint %}
-                        <p class="cut-row__hint">{{ cut.sketch_hint }}</p>
-                      {% endif %}
+                    <div class="cut-row__sketch">
+                      <canvas data-sketch="{{ cut.sketch }}" aria-label="{{ cut.sketch_alt | default: cut.title | escape }}"></canvas>
                     </div>
                   {% elsif cut.visual %}
-                    <figure class="cut-row__figure">
+                    <div class="cut-row__figure">
                       <img src="{{ cut.visual | relative_url }}" alt="{{ cut.visual_alt | default: cut.title | escape }}" loading="lazy">
-                    </figure>
+                    </div>
                   {% endif %}
 
-                  <div class="cut-row__intro">
-                    <p class="cut-row__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }} / {{ cut_count | prepend: '00' | slice: -2, 2 }}</p>
-                    <h2 class="cut-row__title">{{ cut.title }}</h2>
-                    {% if cut.summary %}
-                      <div class="cut-row__summary">{{ cut.summary | markdownify }}</div>
-                    {% endif %}
-                  </div>
-                </div>
+                  {% if fig_caption %}
+                    <figcaption class="cut-row__caption">
+                      <span class="cut-row__fig-label">Fig. {{ forloop.index }}.</span> {{ fig_caption }}
+                    </figcaption>
+                  {% endif %}
+                </figure>
 
                 <div class="cut-row__right">
+                  <p class="cut-row__num">{{ forloop.index | prepend: '00' | slice: -2, 2 }} / {{ cut_count | prepend: '00' | slice: -2, 2 }}</p>
+                  <h2 class="cut-row__title">{{ cut.title }}</h2>
                   <div class="cut-row__detail">
                     {{ cut.detail | markdownify }}
                   </div>
